@@ -51,7 +51,7 @@ jobs:
             esac
           fi
           validated_version=$(./tools/validate-release-version.sh "$version")
-          printf 'version=%s\\n' "$validated_version" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "version=$validated_version" >> "$GITHUB_OUTPUT"
 
       - name: بناء النسخة المحمولة
         env:
