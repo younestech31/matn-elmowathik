@@ -11,6 +11,7 @@
 | أركّب على ويندوز مكتب واحد | [`docs/WINDOWS-AR.md`](docs/WINDOWS-AR.md) — ثم `make delivery` (حزمة قابلة لإعادة الإنتاج) |
 | أركّب نسخة خادم متعددة المستخدمين | [`docs/INSTALL-PLAN-AR.md`](docs/INSTALL-PLAN-AR.md) §7 |
 | أفهم حالة المستودع ومشاكله | [`docs/REVIEW-AR.md`](docs/REVIEW-AR.md) |
+| أقرأ الدراسة المعمارية التفصيلية | [`uploads/00-deep-study-and-architecture.md`](uploads/00-deep-study-and-architecture.md) — النسخة الأحدث المصححة |
 | أتحقق من سلامة ما لديّ | `tools/verify-repo.sh` |
 | أراجع الكود في Git | `src/` (مرآة نصّية للحزم) — [`src/README-AR.md`](src/README-AR.md) |
 | أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
