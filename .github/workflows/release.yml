@@ -29,6 +29,12 @@ jobs:
         with:
           node-version: "22"
 
+      - name: أدوات النظام
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq unzip >/dev/null
+
+      - name: فحص سلامة المستودع قبل الإصدار
+        run: ./tools/verify-repo.sh
+
       - name: تحديد الإصدار
         id: v
         run: |
