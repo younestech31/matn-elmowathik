@@ -47,7 +47,7 @@ KEEP_EXT = {
 # مسارات لا تُنسخ: عيّنات، تقارير، مخرجات بناء
 DROP_PREFIX = (
     "examples/", "samples/", "reports/", "captures/",
-    "public/desk/assets/", "public/build/", "node_modules/", "vendor/",
+    "public/desk/", "public/build/", "node_modules/", "vendor/",
 )
 MAX_BYTES = 512_000          # فوقه: ملف بيانات/أصل ثنائي لا يُراجَع في Git
 
@@ -147,6 +147,19 @@ def build() -> int:
     return 0
 
 
+def tracked() -> set[str] | None:
+    """ملفات src/ المتتبَّعة في Git (إن كان المجلد مستودعًا)."""
+    try:
+        import subprocess
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "src"],
+            cwd=ROOT, capture_output=True, check=True,
+        ).stdout
+    except Exception:
+        return None
+    return {p.decode("utf8", "replace") for p in out.split(b"\0") if p}
+
+
 def check() -> int:
     if not MANIFEST.exists():
         print("لا يوجد src/MANIFEST.json — شغّل tools/src-unpack.py أولًا", file=sys.stderr)
@@ -154,6 +167,7 @@ def check() -> int:
     manifest = json.loads(MANIFEST.read_text("utf8"))
     problems, n = [], 0
     listed = set()
+    in_git = tracked()
     for kit in manifest["kits"]:
         kit_path = ROOT / kit["file"]
         if not kit_path.exists():
@@ -174,6 +188,8 @@ def check() -> int:
             if not f.exists():
                 problems.append(f"ناقص: {f.relative_to(ROOT)}")
                 continue
+            if in_git is not None and f.relative_to(ROOT).as_posix() not in in_git:
+                problems.append(f"غير متتبَّع في Git (مُهمَل بـ.gitignore؟): {f.relative_to(ROOT)}")
             if digest(f.read_bytes()) != meta["sha256"]:
                 problems.append(f"معدَّل: {f.relative_to(ROOT)}")
             elif kit_path.exists() and fresh.get(rel, (None,))[0] != meta["sha256"]:

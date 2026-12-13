@@ -41,7 +41,7 @@
    "samples/",
    "reports/",
    "captures/",
-   "public/desk/assets/",
+   "public/desk/",
    "public/build/",
    "node_modules/",
    "vendor/"
@@ -576,10 +576,6 @@
      "sha256": "4f37d14bb0c4cae8bc2795a641880ef0ae2e1e5f3e27945b0d136d84474f7474",
      "size": 816
     },
-    "public/desk/index.html": {
-     "sha256": "a744397230824c587b3853fc6b8d5686cc6e6eddd26d75710f548ecaeeee73e9",
-     "size": 711
-    },
     "public/index.php": {
      "sha256": "8364bbb019d2f96e05ea3beb38b208271f7cf2a0be239ecb9ecd43e24490168f",
      "size": 200
@@ -913,9 +909,9 @@
      "size": 39190
     }
    },
-   "entry_count": 162,
-   "dropped_count": 84,
-   "dropped_bytes": 8274119
+   "entry_count": 161,
+   "dropped_count": 85,
+   "dropped_bytes": 8274830
   },
   {
    "file": "ActaNext-Matn-Press.zip",
@@ -2052,10 +2048,6 @@
      "sha256": "bf52cb82c2613977cfa1a5f84961e19498f140d8ff644145a706d14c021bdf8e",
      "size": 679
     },
-    "public/desk/index.html": {
-     "sha256": "dc988df1bf2c1b5cf8b16495180daa2c716c76b2d09a7e62f04dd3a287729e07",
-     "size": 711
-    },
     "public/index.php": {
      "sha256": "8364bbb019d2f96e05ea3beb38b208271f7cf2a0be239ecb9ecd43e24490168f",
      "size": 200
@@ -2237,9 +2229,9 @@
      "size": 28012
     }
    },
-   "entry_count": 94,
-   "dropped_count": 48,
-   "dropped_bytes": 6411026
+   "entry_count": 93,
+   "dropped_count": 49,
+   "dropped_bytes": 6411737
   },
   {
    "file": "ActaNext-Matn-Studio.zip",
@@ -2461,10 +2453,6 @@
     "package.json": {
      "sha256": "897c3f7c41d462eb785c38e70abb748633d96271face59e91ab2e7b364fe98eb",
      "size": 724
-    },
-    "public/desk/index.html": {
-     "sha256": "e514a6f74d91c86748f6b2d90e16a5ff453b8f22ad97b56a37fec1a61482433e",
-     "size": 711
     },
     "public/index.php": {
      "sha256": "8364bbb019d2f96e05ea3beb38b208271f7cf2a0be239ecb9ecd43e24490168f",
@@ -2703,9 +2691,9 @@
      "size": 39190
     }
    },
-   "entry_count": 114,
-   "dropped_count": 54,
-   "dropped_bytes": 6029352
+   "entry_count": 113,
+   "dropped_count": 55,
+   "dropped_bytes": 6030063
   },
   {
    "file": "ActaNext-Matn-Design-Kit.zip",
