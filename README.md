@@ -15,6 +15,7 @@
 | أراجع الكود في Git | `src/` (مرآة نصّية للحزم) — [`src/README-AR.md`](src/README-AR.md) |
 | أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
 | أُدير إصدارًا أو أتراجع عنه | [`docs/MAINTENANCE-AR.md`](docs/MAINTENANCE-AR.md) |
+| أعرف ما القادم في 0.3 | [`docs/ROADMAP-AR.md`](docs/ROADMAP-AR.md) |
 | أراجع جودة كود النواة | [`docs/CODE-REVIEW-AR.md`](docs/CODE-REVIEW-AR.md) |
 | أبلّغ عن ثغرة | [`SECURITY.md`](SECURITY.md) |
 
@@ -45,4 +46,6 @@ tools/build.sh serve    # معاينة على 127.0.0.1:8080
 ./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ56
 python3 tools/check-sync.py     # لا انحراف بين الجذر والحزم
 ./tools/apply-patches.sh --check # رقع التحصين تُطبَّق على المصادر الحالية
+python3 tools/audit-zips.py     # أمن الأرشيفات (zip-slip/تشفير/روابط)
+python3 tools/audit-html.py     # CSP/شبكة/RTL في التطبيقات المحمولة
 ```

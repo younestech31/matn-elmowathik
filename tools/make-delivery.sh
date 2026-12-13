@@ -32,7 +32,6 @@ say "تجهيز $STAGE"
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp "$APP" "$STAGE/ActaNext-Desk-AR.html"
 cp tools/windows/verify-and-open.ps1 tools/windows/START-AR.bat "$STAGE/"
-printf '%s  ActaNext-Desk-AR.html\n' "$GOT" > "$STAGE/SHA256.txt"
 
 cat > "$STAGE/README-AR.txt" <<'TXT'
 مَتْن × ActaNext — النسخة المحمولة (ويندوز)
@@ -62,14 +61,15 @@ cat > "$STAGE/README-AR.txt" <<'TXT'
   Windows 10/11 · Chrome أو Edge حديث · 4 غيغابايت ذاكرة أو أكثر.
 
 التحديث
-  استبدل الملف بآخر من المصدر الرسمي، وتأكد أن بصمته تطابق SHA256.txt المرفق.
+  استبدل الملف بآخر من المصدر الرسمي، وشغّل START-AR.bat ليتحقق من بصمات
+  كل ملفات الحزمة مقابل SHA256.txt المرفق.
   في حال اختلاف البصمة: لا تشغّل الملف، واطلب نسخة جديدة.
 
 الملفات
   ActaNext-Desk-AR.html   البرنامج (4.30 MiB)
   START-AR.bat            مشغّل بنقرة مزدوجة
-  verify-and-open.ps1     فحص البصمة والفتح (PowerShell)
-  SHA256.txt              البصمة المنشورة
+  verify-and-open.ps1     فحص بصمات كل الملفات ثم الفتح (PowerShell)
+  SHA256.txt              بصمات كل ملفات الحزمة (يفحصها المشغّل تلقائيًا)
   README-FR.txt           ملخص فرنسي
 TXT
 
@@ -95,6 +95,10 @@ Vérification manuelle
   PowerShell> Get-FileHash .\ActaNext-Desk-AR.html -Algorithm SHA256
   Comparer avec SHA256.txt.
 TXT
+
+# بصمات كل ملفات الحزمة (عدا SHA256.txt نفسه) ليفحصها verify-and-open.ps1 كاملة
+( cd "$STAGE" && find . -type f ! -name SHA256.txt -printf '%P\n' | sort | xargs -d '\n' sha256sum > SHA256.txt )
+say "بصمات الحزمة: $(wc -l < "$STAGE/SHA256.txt") ملفًا"
 
 say "ضغط الحزمة"
 python3 - "$STAGE" "$DIST/$NAME.zip" <<'PY'

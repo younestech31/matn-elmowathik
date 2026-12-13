@@ -129,6 +129,39 @@ for s in tools/*.sh tools/windows/*.ps1; do
 done
 if python3 -m py_compile tools/*.py 2>/dev/null; then pass "tools/*.py"; else bad "خطأ صياغة في tools/*.py"; fi
 
+say "== 11) تدقيق أمني للأرشيفات (zip-slip/تشفير/روابط) =="
+if [ -f tools/audit-zips.py ]; then
+  if out=$(python3 tools/audit-zips.py --quiet 2>&1); then
+    pass "$(printf '%s\n' "$out" | tail -1 | sed 's/^النتيجة: //')"
+  else
+    bad "عيب حرج في الأرشيفات"; printf '%s\n' "$out" | sed 's/^/      /' | tail -8
+  fi
+else
+  warn "tools/audit-zips.py غير موجود"
+fi
+
+say "== 12) تدقيق تطبيقات HTML (CSP/شبكة/RTL) =="
+if [ -f tools/audit-html.py ]; then
+  if out=$(python3 tools/audit-html.py --quiet 2>&1); then
+    pass "$(printf '%s\n' "$out" | tail -1 | sed 's/^النتيجة: //')"
+  else
+    bad "عيب حرج في تطبيق HTML"; printf '%s\n' "$out" | sed 's/^/      /' | tail -10
+  fi
+else
+  warn "tools/audit-html.py غير موجود"
+fi
+
+say "== 13) اختبار ذاتي للأدوات =="
+if [ -f tests/tools-selftest.sh ]; then
+  if out=$(bash tests/tools-selftest.sh 2>&1); then
+    pass "$(printf '%s\n' "$out" | tail -1)"
+  else
+    bad "اختبار الأدوات فشل"; printf '%s\n' "$out" | sed 's/^/      /' | tail -10
+  fi
+else
+  warn "tests/tools-selftest.sh غير موجود"
+fi
+
 printf '\n'
 if [ "$fail" -eq 0 ]; then
   printf '\033[32mالنتيجة: كل الفحوص الإلزامية ناجحة\033[0m\n'

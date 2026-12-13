@@ -15,6 +15,7 @@ param(
   [string] $Path = '',
   [string] $Expected = '168A93639ABB649CF44092DEF913DF20C09D5596AD0C0F6BF20C6AE0CC070108',
   [switch] $CheckOnly,
+  [switch] $SkipFolder,
   [switch] $Force
 )
 
@@ -54,6 +55,28 @@ if ($hash -ne $Expected.ToUpper()) {
   $ok = $false
 } else {
   Write-Ok 'البصمة مطابقة للملف المنشور.'
+}
+
+# فحص كل ملفات المجلد إن وُجد SHA256.txt بجوار البرنامج
+if (-not $SkipFolder) {
+  $sums = Join-Path (Split-Path -Parent $file.FullName) 'SHA256.txt'
+  if (Test-Path -LiteralPath $sums) {
+    Write-Head 'فحص ملفات المجلد (SHA256.txt)'
+    $checked = 0; $bad = 0
+    foreach ($line in Get-Content -LiteralPath $sums -Encoding UTF8) {
+      if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+?)\s*$') {
+        $want = $Matches[1].ToUpper(); $name = $Matches[2]
+        $target = Join-Path (Split-Path -Parent $file.FullName) $name
+        if (-not (Test-Path -LiteralPath $target)) { Write-Bad "ناقص: $name"; $bad++; continue }
+        $got = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+        if ($got -eq $want) { Write-Ok $name } else { Write-Bad "بصمة مختلفة: $name"; $bad++ }
+        $checked++
+      }
+    }
+    if ($bad -gt 0) { $ok = $false } else { Write-Info "$checked ملفًا مطابقًا" }
+  } else {
+    Write-Info 'لا يوجد SHA256.txt — تم تخطّي فحص المجلد.'
+  }
 }
 
 if (-not $ok) {
