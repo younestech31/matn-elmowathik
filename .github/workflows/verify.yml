@@ -59,6 +59,27 @@ jobs:
           fi
           unzip -l dist/*.zip
 
+  verify-delivery:
+    name: التحقق من بصمات حزمة ويندوز
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: integrity
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: فحص بصمات ملفات الحزمة والأرشيف
+        run: |
+          set -euo pipefail
+          stage=$(find dist -mindepth 1 -maxdepth 1 -type d -name 'Matn-Desk-Windows-v*' -print -quit)
+          test -n "$stage"
+          (
+            cd "$stage"
+            sha256sum --check --strict SHA256.txt
+          )
+          archive="${stage}.zip"
+          test -s "$archive"
+          unzip -tqq "$archive"
+
   build-portable:
     name: بناء النسخة المحمولة والاختبارات
     # فشل البناء أو اختبارات الوحدات يجب أن يفشل سير CI.

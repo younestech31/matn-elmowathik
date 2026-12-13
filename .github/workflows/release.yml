@@ -43,6 +43,11 @@ jobs:
           WORK: ${{ runner.temp }}/matn-build
         run: ./tools/build.sh ui --clean
 
+      - name: اختبارات الوحدة قبل الإصدار
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: ./tools/build.sh test
+
       - name: حزمة التوزيع
         env:
           WORK: ${{ runner.temp }}/matn-build
@@ -52,11 +57,22 @@ jobs:
       - name: تحقّق نهائي
         env:
           WORK: ${{ runner.temp }}/matn-build
+          VERSION: ${{ steps.v.outputs.version }}
         run: |
+          set -euo pipefail
           app="$WORK/desk-ui/ActaNext-Desk-AR.html"
+          stage="dist/Matn-Desk-Windows-v$VERSION"
+          archive="$stage.zip"
+          test -s "$app"
           echo "SHA-256: $(sha256sum "$app" | awk '{print $1}')"
-          sha256sum -c dist/*/SHA256.txt --ignore-missing 2>/dev/null || true
-          ls -l dist/
+          test -d "$stage"
+          (
+            cd "$stage"
+            sha256sum --check --strict SHA256.txt
+          )
+          test -s "$archive"
+          unzip -tqq "$archive"
+          ls -lh "$archive"
 
       - name: نشر الإصدار
         env:
