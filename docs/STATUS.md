@@ -3,7 +3,7 @@
 **آخر تحديث:** 13 ديسمبر 2026 (UTC)  
 **المستودع:** `younestech31/matn-elmowathik`  
 **الفرع المرجعي:** `main`  
-**HEAD عند إعداد هذا السجل:** `da058d97f7018308bd57d81c64695893989d239b`
+**آخر HEAD تحققنا منه:** `239852c361d04d415aeae2d56ca455234ed39b0b` (بعد دمج PR #10).
 
 > هذا السجل يصف حالة المستودع والأدلة المتاحة، ولا يحوّل النسخة التدريبية إلى منتج إنتاجي أو نظام معتمد.
 
@@ -29,6 +29,7 @@
 | [#5](https://github.com/younestech31/matn-elmowathik/pull/5) | مدمج | manifest، CI fail-closed، فحص تسليم Windows، تحذير npm start، والتحقق من رقم الإصدار |
 | [#6](https://github.com/younestech31/matn-elmowathik/pull/6) | مدمج | تصحيح معنى SHA-256، وحدود Roadmap 0.3، وتوثيق موانع الإنتاج والبيع |
 | [#9](https://github.com/younestech31/matn-elmowathik/pull/9) | مدمج | إظهار الدراسة المعمارية الأحدث وتحديث مرجع التصحيح الحسابي |
+| [#10](https://github.com/younestech31/matn-elmowathik/pull/10) | مدمج | إضافة سجلات STATUS وDECISIONS وTEST-EVIDENCE وربطها من README |
 
 ## العمل التالي حسب الأولوية
 
