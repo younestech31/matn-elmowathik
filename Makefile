@@ -20,9 +20,11 @@ seal: ## إعادة ختم بصمات المخرجات (بعد أي تغيير �
 src-check: ## مطابقة مرآة src/ للحزم
 	@python3 tools/src-unpack.py --check
 
-audits: ## تدقيق أمني للأرشيفات وتطبيقات HTML
+audits: ## تدقيق أمني شامل (أرشيفات · HTML · أسرار · روابط)
 	@python3 tools/audit-zips.py --quiet
 	@python3 tools/audit-html.py --quiet
+	@python3 tools/audit-secrets.py --quiet
+	@python3 tools/check-links.py --quiet
 
 selftest: ## اختبار ذاتي لأدوات الحوكمة
 	@./tests/tools-selftest.sh

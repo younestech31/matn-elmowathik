@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # اختبار ذاتي لأدوات الحوكمة على مستودعات وهمية:
-#   seal.sh · check-sync.py · src-unpack.py · apply-patches.sh · audit-zips.py · audit-html.py · check-links.py
+#   seal.sh · check-sync.py · src-unpack.py · apply-patches.sh · audit-zips.py · audit-html.py · check-links.py · audit-secrets.py
 # لا يلمس مستودع المشروع، ولا يحتاج شبكة. يعمل في CI.
 set -uo pipefail
 
@@ -25,7 +25,7 @@ printf '<!doctype html><title>x</title>\n' > "$R/artifact.html"
 cp "$R/artifact.html" "$R/kits/artifact.html"
 ( cd "$R/kits" && zip -q "$R/kit.zip" artifact.html )
 cp "$SRC"/tools/seal.sh "$SRC"/tools/check-sync.py "$SRC"/tools/src-unpack.py \
-   "$SRC"/tools/audit-zips.py "$SRC"/tools/audit-html.py "$SRC"/tools/check-links.py "$R/tools/"
+   "$SRC"/tools/audit-zips.py "$SRC"/tools/audit-html.py "$SRC"/tools/check-links.py "$SRC"/tools/audit-secrets.py "$R/tools/"
 cp "$SRC"/tools/apply-patches.sh "$R/tools/" 2>/dev/null || true
 git -C "$R" init -q
 git -C "$R" add -A >/dev/null 2>&1
@@ -103,6 +103,17 @@ printf '# د\n\n[مفقود](docs/غائب.md)\n' > "$L/README.md"
 ( cd "$L" && python3 tools/check-links.py --quiet >/dev/null 2>&1 ); check "كشف رابط داخلي مكسور" 1 $?
 printf '# د\n\n[هروب](../../etc/passwd)\n' > "$L/README.md"
 ( cd "$L" && python3 tools/check-links.py --quiet >/dev/null 2>&1 ); check "كشف رابط خارج المستودع" 1 $?
+
+# ---------------------------------------------------------------- أسرار مضمّنة
+echo "== audit-secrets.py =="
+S="$TMP/secrets"; mkdir -p "$S/tools"; cp "$SRC/tools/audit-secrets.py" "$S/tools/"
+printf 'export APP_ENV=production\n' > "$S/clean.env"
+git -C "$S" init -q; git -C "$S" add -A >/dev/null 2>&1
+git -C "$S" -c user.name=t -c user.email=t@t commit -qm init >/dev/null 2>&1
+( cd "$S" && python3 tools/audit-secrets.py --quiet >/dev/null 2>&1 ); check "شجرة نظيفة ⇒ نجاح" 0 $?
+printf 'db: postgres://user:SuperSecret123@host/db\n' > "$S/compose.yml"
+git -C "$S" add -A >/dev/null 2>&1; git -C "$S" -c user.name=t -c user.email=t@t commit -qm add >/dev/null 2>&1
+( cd "$S" && python3 tools/audit-secrets.py --quiet >/dev/null 2>&1 ); check "كشف رابط قاعدة بيانات بكلمة مرور" 1 $?
 
 printf '\nالنتيجة: %d ناجح · %d فاشل\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

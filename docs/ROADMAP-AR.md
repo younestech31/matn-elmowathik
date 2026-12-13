@@ -64,7 +64,7 @@
 
 | البوابة | الأمر | شرط |
 |---|---|---|
-| G0 | `tools/verify-repo.sh` | 14/14 |
+| G0 | `tools/verify-repo.sh` | 15/15 |
 | G1 | `tools/build.sh ui` | مطابقة بايتية للبصمة الجديدة |
 | G2 | `tools/build.sh test` | 80 + 51 + اختبارات CR-01/02 |
 | G3 | `proof.py --full --compare` | على جهاز QA |
