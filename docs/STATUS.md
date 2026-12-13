@@ -3,7 +3,7 @@
 **آخر تحديث:** 13 ديسمبر 2026 (UTC)  
 **المستودع:** `younestech31/matn-elmowathik`  
 **الفرع المرجعي:** `main`  
-**آخر HEAD تحققنا منه:** `4dcc88f84d5ce6e9fbdeb21797e340f344e1d179` (بعد دمج PR #11).
+**آخر commit تطبيقي تحققنا منه:** `da20ba1ee31804adec6a820c63a97e5e9ada401e` (بعد دمج PR #12).
 
 > هذا السجل يصف حالة المستودع والأدلة المتاحة، ولا يحوّل النسخة التدريبية إلى منتج إنتاجي أو نظام معتمد.
 
@@ -32,6 +32,7 @@
 | [#9](https://github.com/younestech31/matn-elmowathik/pull/9) | مدمج | إظهار الدراسة المعمارية الأحدث وتحديث مرجع التصحيح الحسابي |
 | [#10](https://github.com/younestech31/matn-elmowathik/pull/10) | مدمج | إضافة سجلات STATUS وDECISIONS وTEST-EVIDENCE وربطها من README |
 | [#11](https://github.com/younestech31/matn-elmowathik/pull/11) | مدمج | تحديث HEAD المرجعي ودليل CI بعد إضافة سجلات الحالة |
+| [#12](https://github.com/younestech31/matn-elmowathik/pull/12) | مدمج | ربط خادم التدريب على loopback افتراضيًا وإضافة فحص npm lint |
 
 ## العمل التالي حسب الأولوية
 

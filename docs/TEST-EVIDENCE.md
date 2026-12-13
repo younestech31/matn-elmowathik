@@ -12,6 +12,7 @@
 | `da058d97f7018308bd57d81c64695893989d239b` | [49153448279](https://github.com/younestech31/matn-elmowathik/actions/runs/49153448279) | push | ✅ success | إعادة نجاح الفحص والبناء والاختبارات بعد ربط الدراسة المعمارية |
 | `239852c361d04d415aeae2d56ca455234ed39b0b` | [49153818869](https://github.com/younestech31/matn-elmowathik/actions/runs/49153818869) | push | ✅ success | نجاح الفحص والبناء والاختبارات بعد إضافة سجلات الحالة والقرارات والأدلة |
 | `4dcc88f84d5ce6e9fbdeb21797e340f344e1d179` | [49154196141](https://github.com/younestech31/matn-elmowathik/actions/runs/49154196141) | push | ✅ success | نجاح الفحص والبناء والاختبارات بعد تحديث سجلات الحالة والأدلة |
+| `da20ba1ee31804adec6a820c63a97e5e9ada401e` | [49154858350](https://github.com/younestech31/matn-elmowathik/actions/runs/49154858350) | push | ✅ success | نجاح فحص المستودع والبصمات و`npm run lint` والبناء واختبارات Office/Press بعد ربط خادم التدريب محليًا |
 
 ## الوظائف والأوامر التي ينفذها CI
 
