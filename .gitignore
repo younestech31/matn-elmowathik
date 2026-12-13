@@ -1,0 +1,10 @@
+# مخرجات البناء — تُبنى من الحزم ولا تُحفظ في Git
+.work/
+/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# إعدادات عميل Subversion — ليست جزءًا من المنتج
+.subversion/
