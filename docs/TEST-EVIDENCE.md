@@ -10,6 +10,7 @@
 | `036d60a662191b7e04c959a2bde1cca7962bf8ec` | [49152129371](https://github.com/younestech31/matn-elmowathik/actions/runs/49152129371) | push | ✅ success | فحص المستودع، الختم، مرآة src، تزامن الجذر والحزم، الرقع، حزم التوزيع، البناء واختبارات Office/Press |
 | `2003b5541ef9f625731d6f512641e22b250296fd` | [49152894502](https://github.com/younestech31/matn-elmowathik/actions/runs/49152894502) | push | ✅ success | إعادة نجاح الفحص والبناء والاختبارات بعد تحديثات الوثائق |
 | `da058d97f7018308bd57d81c64695893989d239b` | [49153448279](https://github.com/younestech31/matn-elmowathik/actions/runs/49153448279) | push | ✅ success | إعادة نجاح الفحص والبناء والاختبارات بعد ربط الدراسة المعمارية |
+| `239852c361d04d415aeae2d56ca455234ed39b0b` | [49153818869](https://github.com/younestech31/matn-elmowathik/actions/runs/49153818869) | push | ✅ success | نجاح الفحص والبناء والاختبارات بعد إضافة سجلات الحالة والقرارات والأدلة |
 
 ## الوظائف والأوامر التي ينفذها CI
 
