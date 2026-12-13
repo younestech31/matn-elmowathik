@@ -1,0 +1,5 @@
+d89edebf3be062ffc49dcc2c02eec26ad50d6d469cfaae5af1de088acc867d41  ActaNext-Archive-AR.html
+17ae75c0d952529e092553abd0360da64536e2aa6caa1f40b3bc49749f27bd99  ActaNext-Archive-Guide-AR.pdf
+8d28ecf588e9314963d3b3c244d01e4f2c6a6880bb59f40419fc575f2555666d  ActaNext-Archive-Review-AR.xlsx
+b4e24f55be3f9915c8778bfa2011471b29dbbd811369b155284ac83c527a7277  ActaNext-Archive-Pairs-AR.zip
+f636ac06a444c59ab665e1b307c998884d0e27e8420f9c77f3c5cc60440438c4  ActaNext-Matn-Archive.zip
