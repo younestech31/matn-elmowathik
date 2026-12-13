@@ -1,0 +1,142 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "DEMO-LAB",
+  "title": {
+    "ar": "تجربة ربط المتغيرات"
+  },
+  "testOnly": true,
+  "templateVersionId": null,
+  "roles": [],
+  "assets": [],
+  "fields": [
+    {
+      "id": "name",
+      "kind": "person",
+      "required": true,
+      "group": "بيانات الاختبار",
+      "value": "طرف تجريبي ألف",
+      "labels": {
+        "ar": "اسم الطرف"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "reference",
+      "kind": "code",
+      "required": true,
+      "group": "بيانات الاختبار",
+      "value": "REF-01",
+      "labels": {
+        "ar": "مرجع الملف"
+      },
+      "roleId": null,
+      "assetId": null
+    }
+  ],
+  "clauses": [
+    {
+      "uid": "attend",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "حضر",
+          "runs": [
+            {
+              "type": "text",
+              "text": "الطرف التجريبي: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.1",
+              "key": "name",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "define",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "التعيين",
+          "runs": [
+            {
+              "type": "text",
+              "text": "مرجع التجربة: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.2",
+              "key": "reference",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "review",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "المراجعة",
+          "runs": [
+            {
+              "type": "text",
+              "text": "الطرف: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.3",
+              "key": "name",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، المرجع: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.4",
+              "key": "reference",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ". بيانات افتراضية لا تُعتمد.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "study.35",
+    "typeId": "sale.v1",
+    "reference": "STUDY-3.5",
+    "scope": "training-only",
+    "scheme": "study",
+    "validFrom": "2020-01-01",
+    "validTo": "2036-01-01",
+    "currency": "DZD",
+    "rounding": "half-up-line",
+    "lines": [
+      {
+        "code": "fee",
+        "label": {
+          "ar": "الأتعاب",
+          "fr": "Honoraires"
+        },
+        "bucket": "office",
+        "ref": "STUDY-3.5#fee",
+        "basis": "price",
+        "floor": "200000",
+        "op": "percent",
+        "bps": 150
+      },
+      {
+        "code": "tva",
+        "label": {
+          "ar": "القيمة المضافة",
+          "fr": "TVA"
+        },
+        "bucket": "third",
+        "ref": "STUDY-3.5#tva",
+        "basis": "fee",
+        "op": "percent",
+        "bps": 1900
+      },
+      {
+        "code": "stamp",
+        "label": {
+          "ar": "الطابع",
+          "fr": "Timbre"
+        },
+        "bucket": "third",
+        "ref": "STUDY-3.5#stamp",
+        "op": "flat",
+        "amount": "20000"
+      },
+      {
+        "code": "registration",
+        "label": {
+          "ar": "التسجيل",
+          "fr": "Enregistrement"
+        },
+        "bucket": "third",
+        "ref": "STUDY-3.5#registration",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "cap": "15000000"
+      },
+      {
+        "code": "publication",
+        "label": {
+          "ar": "الشهر العقاري",
+          "fr": "Publicité foncière"
+        },
+        "bucket": "third",
+        "ref": "STUDY-3.5#publication",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "floor": "200000"
+      },
+      {
+        "code": "unit",
+        "label": {
+          "ar": "وحدات العمل",
+          "fr": "Unités de travail"
+        },
+        "bucket": "office",
+        "ref": "STUDY-3.5#unit",
+        "op": "units",
+        "price": null
+      }
+    ]
+  },
+  {
+    "id": "lab.a",
+    "typeId": "sale.v1",
+    "reference": "LAB-A",
+    "scope": "training-only",
+    "scheme": "lab",
+    "validFrom": "2020-01-01",
+    "validTo": "2026-07-01",
+    "currency": "DZD",
+    "rounding": "half-up-line",
+    "lines": [
+      {
+        "code": "fee",
+        "label": {
+          "ar": "الأتعاب",
+          "fr": "Honoraires"
+        },
+        "bucket": "office",
+        "ref": "LAB-A#fee",
+        "basis": "price",
+        "floor": "200000",
+        "op": "progressive",
+        "tiers": [
+          {
+            "to": "100000000",
+            "bps": 200
+          },
+          {
+            "to": null,
+            "bps": 150
+          }
+        ]
+      },
+      {
+        "code": "tva",
+        "label": {
+          "ar": "القيمة المضافة",
+          "fr": "TVA"
+        },
+        "bucket": "third",
+        "ref": "LAB-A#tva",
+        "basis": "fee",
+        "op": "percent",
+        "bps": 1000
+      },
+      {
+        "code": "stamp",
+        "label": {
+          "ar": "الطابع",
+          "fr": "Timbre"
+        },
+        "bucket": "third",
+        "ref": "LAB-A#stamp",
+        "op": "flat",
+        "amount": "20000"
+      },
+      {
+        "code": "registration",
+        "label": {
+          "ar": "التسجيل",
+          "fr": "Enregistrement"
+        },
+        "bucket": "third",
+        "ref": "LAB-A#registration",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "cap": "15000000"
+      },
+      {
+        "code": "publication",
+        "label": {
+          "ar": "الشهر العقاري",
+          "fr": "Publicité foncière"
+        },
+        "bucket": "third",
+        "ref": "LAB-A#publication",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "floor": "200000"
+      },
+      {
+        "code": "unit",
+        "label": {
+          "ar": "وحدات العمل",
+          "fr": "Unités de travail"
+        },
+        "bucket": "office",
+        "ref": "LAB-A#unit",
+        "op": "units",
+        "price": "25000"
+      }
+    ]
+  },
+  {
+    "id": "lab.b",
+    "typeId": "sale.v1",
+    "reference": "LAB-B",
+    "scope": "training-only",
+    "scheme": "lab",
+    "validFrom": "2026-07-01",
+    "validTo": "2036-01-01",
+    "currency": "DZD",
+    "rounding": "half-up-line",
+    "lines": [
+      {
+        "code": "fee",
+        "label": {
+          "ar": "الأتعاب",
+          "fr": "Honoraires"
+        },
+        "bucket": "office",
+        "ref": "LAB-B#fee",
+        "basis": "price",
+        "floor": "200000",
+        "op": "progressive",
+        "tiers": [
+          {
+            "to": "100000000",
+            "bps": 200
+          },
+          {
+            "to": null,
+            "bps": 150
+          }
+        ]
+      },
+      {
+        "code": "tva",
+        "label": {
+          "ar": "القيمة المضافة",
+          "fr": "TVA"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#tva",
+        "basis": "fee",
+        "op": "percent",
+        "bps": 1000
+      },
+      {
+        "code": "stamp",
+        "label": {
+          "ar": "الطابع",
+          "fr": "Timbre"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#stamp",
+        "op": "flat",
+        "amount": "20000"
+      },
+      {
+        "code": "registration",
+        "label": {
+          "ar": "التسجيل",
+          "fr": "Enregistrement"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#registration",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "cap": "15000000"
+      },
+      {
+        "code": "publication",
+        "label": {
+          "ar": "الشهر العقاري",
+          "fr": "Publicité foncière"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#publication",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "floor": "200000"
+      },
+      {
+        "code": "unit",
+        "label": {
+          "ar": "وحدات العمل",
+          "fr": "Unités de travail"
+        },
+        "bucket": "office",
+        "ref": "LAB-B#unit",
+        "op": "units",
+        "price": "35000"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+# Optional test and documentation dependencies. No Python package is needed for the HTML.
+playwright==1.63.0
+PyMuPDF==1.26.7
+Pillow==13.0.0
+openpyxl==3.1.5
+python-docx==1.1.2
+requests==2.33.0
+jsonschema==4.26.0

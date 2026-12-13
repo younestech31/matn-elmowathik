@@ -45,7 +45,7 @@ done
 say "== 4) تغطية ملفات SHA256 مقابل الملفات المتتبَّعة =="
 if git rev-parse --git-dir >/dev/null 2>&1; then
   cat -- *-SHA256.txt 2>/dev/null | awk '{print $2}' | sort -u > /tmp/verify-manifest.txt
-  git ls-files | grep -vE '(^\.subversion/|^docs/|^tools/|^README\.md$|^\uploads/|-SHA256\.txt$)' | sort > /tmp/verify-tracked.txt
+  git ls-files | grep -vE '(^\.subversion/|^\.gitignore$|^docs/|^tools/|^src/|^README\.md$|^uploads/|-SHA256\.txt$)' | sort > /tmp/verify-tracked.txt
   uncovered=$(comm -23 /tmp/verify-tracked.txt /tmp/verify-manifest.txt)
   n_uncovered=$(printf '%s\n' "$uncovered" | grep -c . || true)
   n_total=$(wc -l < /tmp/verify-tracked.txt)
@@ -115,6 +115,17 @@ for z in *.zip; do
     bad "$z: readme=$has_readme sums=$has_sums (حزمة عيّنة أو ناقصة التوثيق)"
   fi
 done
+
+say "== 8) مطابقة مرآة المصادر src/ للحزم =="
+if [ -f tools/src-unpack.py ]; then
+  if python3 tools/src-unpack.py --check >/tmp/verify-src.txt 2>&1; then
+    pass "$(tail -1 /tmp/verify-src.txt)"
+  else
+    bad "src/ لا يطابق الحزم"; sed 's/^/      /' /tmp/verify-src.txt | head -12
+  fi
+else
+  say "  (تخطّي: tools/src-unpack.py غير موجود)"
+fi
 
 say ""
 if [ "$fail" -eq 0 ]; then say "النتيجة: كل الفحوص ناجحة"; else say "النتيجة: توجد فحوص فاشلة"; fi

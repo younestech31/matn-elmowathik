@@ -1,0 +1,826 @@
+{
+  "schema": "AXF-BUNDLE/1",
+  "trainingOnly": true,
+  "currency": "DZD",
+  "office": "oran",
+  "ref": "ACT-2026-0007",
+  "actId": "act_93975640881b89ccd2532786",
+  "typeId": "sale.v1",
+  "entries": [
+    {
+      "at": "2026-12-11T22:05:14+00:00",
+      "by": "writer2",
+      "id": "m_18e1a14361707659b811f549",
+      "ref": "ACT-2026-0007",
+      "seq": 1,
+      "sha": "64ec2a2f12972e5c3d08f33c1ce4a4659eadc241ef6217483c431739b76e412c",
+      "data": {
+        "quoteId": "m_18e1a14361707659b811f549",
+        "quoteSha": "8050b81d7133a12480dab8153d7d0ae218ebcc33ed42b5f916f953d863d48613",
+        "calculation": {
+          "actId": "act_93975640881b89ccd2532786",
+          "lines": [
+            {
+              "op": "progressive",
+              "ref": "LAB-B#fee",
+              "code": "fee",
+              "basis": "price",
+              "floor": "200000",
+              "label": {
+                "ar": "الأتعاب",
+                "fr": "Honoraires"
+              },
+              "limit": null,
+              "steps": [
+                {
+                  "bps": 200,
+                  "sliceMinor": "100000000"
+                },
+                {
+                  "bps": 150,
+                  "sliceMinor": "795000000"
+                }
+              ],
+              "tiers": [
+                {
+                  "to": "100000000",
+                  "bps": 200
+                },
+                {
+                  "to": null,
+                  "bps": 150
+                }
+              ],
+              "units": null,
+              "bucket": "office",
+              "basisMinor": "895000000",
+              "amountMinor": "13925000",
+              "roundedMinor": "13925000"
+            },
+            {
+              "op": "percent",
+              "bps": 1000,
+              "ref": "LAB-B#tva",
+              "code": "tva",
+              "basis": "fee",
+              "label": {
+                "ar": "القيمة المضافة",
+                "fr": "TVA"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "13925000",
+              "amountMinor": "1392500",
+              "roundedMinor": "1392500"
+            },
+            {
+              "op": "flat",
+              "ref": "LAB-B#stamp",
+              "code": "stamp",
+              "label": {
+                "ar": "الطابع",
+                "fr": "Timbre"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "amount": "20000",
+              "bucket": "third",
+              "basisMinor": null,
+              "amountMinor": "20000",
+              "roundedMinor": "20000"
+            },
+            {
+              "op": "percent",
+              "bps": 100,
+              "cap": "15000000",
+              "ref": "LAB-B#registration",
+              "code": "registration",
+              "basis": "price",
+              "label": {
+                "ar": "التسجيل",
+                "fr": "Enregistrement"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "895000000",
+              "amountMinor": "8950000",
+              "roundedMinor": "8950000"
+            },
+            {
+              "op": "percent",
+              "bps": 100,
+              "ref": "LAB-B#publication",
+              "code": "publication",
+              "basis": "price",
+              "floor": "200000",
+              "label": {
+                "ar": "الشهر العقاري",
+                "fr": "Publicité foncière"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "895000000",
+              "amountMinor": "8950000",
+              "roundedMinor": "8950000"
+            },
+            {
+              "op": "units",
+              "ref": "LAB-B#unit",
+              "code": "unit",
+              "label": {
+                "ar": "وحدات العمل",
+                "fr": "Unités de travail"
+              },
+              "limit": null,
+              "price": "35000",
+              "steps": [],
+              "units": 1,
+              "bucket": "office",
+              "basisMinor": null,
+              "amountMinor": "35000",
+              "roundedMinor": "35000"
+            }
+          ],
+          "units": 1,
+          "words": {
+            "ar": "ثلاثمائة واثنان وثلاثون ألفًا وسبعمائة وخمسة وعشرون دينارًا",
+            "fr": "trois cent trente-deux mille sept cent vingt-cinq dinars"
+          },
+          "schema": "AXF/1",
+          "scheme": "lab",
+          "typeId": "sale.v1",
+          "fieldId": "price",
+          "missing": [],
+          "ordinal": 2,
+          "ruleSha": "ef612196d49b734d9dba8c1f3633e61822b31f4cd59b523fa797a48cabfb4e90",
+          "rulesId": "lab.b",
+          "validTo": "2036-01-01",
+          "currency": "DZD",
+          "rounding": "half-up-line",
+          "reference": "LAB-B",
+          "validFrom": "2026-07-01",
+          "basisMinor": "895000000",
+          "basisWords": {
+            "ar": "ثمانية ملايين وتسعمائة وخمسون ألف دينار",
+            "fr": "huit millions neuf cent cinquante mille dinars"
+          },
+          "revisionId": "r_38e6306fab59963fe5fbaf96",
+          "thirdMinor": "19312500",
+          "totalMinor": "33272500",
+          "officeMinor": "13960000",
+          "trainingOnly": true,
+          "contentSha256": "19337c68302e35efc7e09a0f2bb5e8c46c1883358388a3a5b0b8c840dfc0fe29",
+          "effectiveDate": "2026-12-11",
+          "subtotalMinor": "33272500"
+        }
+      },
+      "kind": "quote",
+      "role": "writer",
+      "actId": "act_93975640881b89ccd2532786",
+      "office": "oran",
+      "command": "cmd_9b12f84a49e9d9ab0fc0ac69bbcb26a7942f",
+      "previous": null
+    },
+    {
+      "at": "2026-12-11T22:05:26+00:00",
+      "by": "writer2",
+      "id": "m_bc886728b20ae0aaf268287f",
+      "ref": "ACT-2026-0007",
+      "seq": 2,
+      "sha": "498df31feec4bfbb74a75131c0964e5cec0bf8dff41d581ad70d81ec7dc5473d",
+      "data": {
+        "quoteId": "m_18e1a14361707659b811f549",
+        "quoteSha": "8050b81d7133a12480dab8153d7d0ae218ebcc33ed42b5f916f953d863d48613",
+        "totalMinor": "33272500"
+      },
+      "kind": "post",
+      "role": "writer",
+      "actId": "act_93975640881b89ccd2532786",
+      "office": "oran",
+      "command": "cmd_ac2e29b17f80b97cab79c8c75ca9df3aa187",
+      "previous": "64ec2a2f12972e5c3d08f33c1ce4a4659eadc241ef6217483c431739b76e412c"
+    },
+    {
+      "at": "2026-12-11T22:05:38+00:00",
+      "by": "writer2",
+      "id": "m_e5e138dca94325e5f4ab3bc6",
+      "ref": "ACT-2026-0007",
+      "seq": 3,
+      "sha": "a0fd907a47959f8901148f777aec34533fb855cbd5c02b2f376e31a20fe50ec6",
+      "data": {
+        "due": "2026-12-12",
+        "delta": "0",
+        "state": "pending",
+        "method": "cheque",
+        "origin": "writer2",
+        "reason": null,
+        "against": null,
+        "quoteId": "m_18e1a14361707659b811f549",
+        "version": 1,
+        "evidence": null,
+        "paymentId": "m_e5e138dca94325e5f4ab3bc6",
+        "receiptNo": null,
+        "instrument": "SIM-CH-07",
+        "thirdMinor": "0",
+        "amountMinor": "8400000",
+        "officeMinor": "8400000"
+      },
+      "kind": "pay",
+      "role": "writer",
+      "actId": "act_93975640881b89ccd2532786",
+      "office": "oran",
+      "command": "cmd_326844bf75d5439ceb645b3903db4693459c",
+      "previous": "498df31feec4bfbb74a75131c0964e5cec0bf8dff41d581ad70d81ec7dc5473d"
+    },
+    {
+      "at": "2026-12-11T22:05:50+00:00",
+      "by": "writer2",
+      "id": "m_bfbe6c4a6dc4c59db822e652",
+      "ref": "ACT-2026-0007",
+      "seq": 4,
+      "sha": "8dfa5c179198d8a9a5495680e069866cc7fc5427a739eaac6095e3657f495db7",
+      "data": {
+        "due": "2026-12-12",
+        "delta": "0",
+        "state": "rejected",
+        "method": "cheque",
+        "origin": "writer2",
+        "reason": "رفض تدريبي من البنك",
+        "against": null,
+        "quoteId": "m_18e1a14361707659b811f549",
+        "version": 2,
+        "evidence": "QA-RET-07",
+        "paymentId": "m_e5e138dca94325e5f4ab3bc6",
+        "receiptNo": null,
+        "instrument": "SIM-CH-07",
+        "thirdMinor": "0",
+        "amountMinor": "8400000",
+        "officeMinor": "8400000"
+      },
+      "kind": "reject",
+      "role": "writer",
+      "actId": "act_93975640881b89ccd2532786",
+      "office": "oran",
+      "command": "cmd_1b0dd8b855ba175dd3b8bdedbd8eec38a41e",
+      "previous": "a0fd907a47959f8901148f777aec34533fb855cbd5c02b2f376e31a20fe50ec6"
+    },
+    {
+      "at": "2026-12-11T22:06:02+00:00",
+      "by": "writer2",
+      "id": "m_f5bf15006b6e406fba39d131",
+      "ref": "ACT-2026-0007",
+      "seq": 5,
+      "sha": "3ec0015004d707477871d86a391b870ba4ba721afafa7797ec7e873bc44a5ce0",
+      "data": {
+        "due": null,
+        "delta": "0",
+        "state": "pending",
+        "method": "transfer",
+        "origin": "writer2",
+        "reason": null,
+        "against": null,
+        "quoteId": "m_18e1a14361707659b811f549",
+        "version": 1,
+        "evidence": null,
+        "paymentId": "m_f5bf15006b6e406fba39d131",
+        "receiptNo": null,
+        "instrument": "SIM-VIR-07",
+        "thirdMinor": "0",
+        "amountMinor": "8400000",
+        "officeMinor": "8400000"
+      },
+      "kind": "pay",
+      "role": "writer",
+      "actId": "act_93975640881b89ccd2532786",
+      "office": "oran",
+      "command": "cmd_c650bf4d32e6a93ae3b46d4e1cefe31c44da",
+      "previous": "8dfa5c179198d8a9a5495680e069866cc7fc5427a739eaac6095e3657f495db7"
+    }
+  ],
+  "ledger": {
+    "seq": 5,
+    "last": "3ec0015004d707477871d86a391b870ba4ba721afafa7797ec7e873bc44a5ce0",
+    "quotes": [
+      {
+        "quoteId": "m_18e1a14361707659b811f549",
+        "quoteSha": "8050b81d7133a12480dab8153d7d0ae218ebcc33ed42b5f916f953d863d48613",
+        "calculation": {
+          "actId": "act_93975640881b89ccd2532786",
+          "lines": [
+            {
+              "op": "progressive",
+              "ref": "LAB-B#fee",
+              "code": "fee",
+              "basis": "price",
+              "floor": "200000",
+              "label": {
+                "ar": "الأتعاب",
+                "fr": "Honoraires"
+              },
+              "limit": null,
+              "steps": [
+                {
+                  "bps": 200,
+                  "sliceMinor": "100000000"
+                },
+                {
+                  "bps": 150,
+                  "sliceMinor": "795000000"
+                }
+              ],
+              "tiers": [
+                {
+                  "to": "100000000",
+                  "bps": 200
+                },
+                {
+                  "to": null,
+                  "bps": 150
+                }
+              ],
+              "units": null,
+              "bucket": "office",
+              "basisMinor": "895000000",
+              "amountMinor": "13925000",
+              "roundedMinor": "13925000"
+            },
+            {
+              "op": "percent",
+              "bps": 1000,
+              "ref": "LAB-B#tva",
+              "code": "tva",
+              "basis": "fee",
+              "label": {
+                "ar": "القيمة المضافة",
+                "fr": "TVA"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "13925000",
+              "amountMinor": "1392500",
+              "roundedMinor": "1392500"
+            },
+            {
+              "op": "flat",
+              "ref": "LAB-B#stamp",
+              "code": "stamp",
+              "label": {
+                "ar": "الطابع",
+                "fr": "Timbre"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "amount": "20000",
+              "bucket": "third",
+              "basisMinor": null,
+              "amountMinor": "20000",
+              "roundedMinor": "20000"
+            },
+            {
+              "op": "percent",
+              "bps": 100,
+              "cap": "15000000",
+              "ref": "LAB-B#registration",
+              "code": "registration",
+              "basis": "price",
+              "label": {
+                "ar": "التسجيل",
+                "fr": "Enregistrement"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "895000000",
+              "amountMinor": "8950000",
+              "roundedMinor": "8950000"
+            },
+            {
+              "op": "percent",
+              "bps": 100,
+              "ref": "LAB-B#publication",
+              "code": "publication",
+              "basis": "price",
+              "floor": "200000",
+              "label": {
+                "ar": "الشهر العقاري",
+                "fr": "Publicité foncière"
+              },
+              "limit": null,
+              "steps": [],
+              "units": null,
+              "bucket": "third",
+              "basisMinor": "895000000",
+              "amountMinor": "8950000",
+              "roundedMinor": "8950000"
+            },
+            {
+              "op": "units",
+              "ref": "LAB-B#unit",
+              "code": "unit",
+              "label": {
+                "ar": "وحدات العمل",
+                "fr": "Unités de travail"
+              },
+              "limit": null,
+              "price": "35000",
+              "steps": [],
+              "units": 1,
+              "bucket": "office",
+              "basisMinor": null,
+              "amountMinor": "35000",
+              "roundedMinor": "35000"
+            }
+          ],
+          "units": 1,
+          "words": {
+            "ar": "ثلاثمائة واثنان وثلاثون ألفًا وسبعمائة وخمسة وعشرون دينارًا",
+            "fr": "trois cent trente-deux mille sept cent vingt-cinq dinars"
+          },
+          "schema": "AXF/1",
+          "scheme": "lab",
+          "typeId": "sale.v1",
+          "fieldId": "price",
+          "missing": [],
+          "ordinal": 2,
+          "ruleSha": "ef612196d49b734d9dba8c1f3633e61822b31f4cd59b523fa797a48cabfb4e90",
+          "rulesId": "lab.b",
+          "validTo": "2036-01-01",
+          "currency": "DZD",
+          "rounding": "half-up-line",
+          "reference": "LAB-B",
+          "validFrom": "2026-07-01",
+          "basisMinor": "895000000",
+          "basisWords": {
+            "ar": "ثمانية ملايين وتسعمائة وخمسون ألف دينار",
+            "fr": "huit millions neuf cent cinquante mille dinars"
+          },
+          "revisionId": "r_38e6306fab59963fe5fbaf96",
+          "thirdMinor": "19312500",
+          "totalMinor": "33272500",
+          "officeMinor": "13960000",
+          "trainingOnly": true,
+          "contentSha256": "19337c68302e35efc7e09a0f2bb5e8c46c1883358388a3a5b0b8c840dfc0fe29",
+          "effectiveDate": "2026-12-11",
+          "subtotalMinor": "33272500"
+        },
+        "seq": 1,
+        "by": "writer2",
+        "at": "2026-12-11T22:05:14+00:00"
+      }
+    ],
+    "posted": {
+      "quoteId": "m_18e1a14361707659b811f549",
+      "quoteSha": "8050b81d7133a12480dab8153d7d0ae218ebcc33ed42b5f916f953d863d48613",
+      "calculation": {
+        "actId": "act_93975640881b89ccd2532786",
+        "lines": [
+          {
+            "op": "progressive",
+            "ref": "LAB-B#fee",
+            "code": "fee",
+            "basis": "price",
+            "floor": "200000",
+            "label": {
+              "ar": "الأتعاب",
+              "fr": "Honoraires"
+            },
+            "limit": null,
+            "steps": [
+              {
+                "bps": 200,
+                "sliceMinor": "100000000"
+              },
+              {
+                "bps": 150,
+                "sliceMinor": "795000000"
+              }
+            ],
+            "tiers": [
+              {
+                "to": "100000000",
+                "bps": 200
+              },
+              {
+                "to": null,
+                "bps": 150
+              }
+            ],
+            "units": null,
+            "bucket": "office",
+            "basisMinor": "895000000",
+            "amountMinor": "13925000",
+            "roundedMinor": "13925000"
+          },
+          {
+            "op": "percent",
+            "bps": 1000,
+            "ref": "LAB-B#tva",
+            "code": "tva",
+            "basis": "fee",
+            "label": {
+              "ar": "القيمة المضافة",
+              "fr": "TVA"
+            },
+            "limit": null,
+            "steps": [],
+            "units": null,
+            "bucket": "third",
+            "basisMinor": "13925000",
+            "amountMinor": "1392500",
+            "roundedMinor": "1392500"
+          },
+          {
+            "op": "flat",
+            "ref": "LAB-B#stamp",
+            "code": "stamp",
+            "label": {
+              "ar": "الطابع",
+              "fr": "Timbre"
+            },
+            "limit": null,
+            "steps": [],
+            "units": null,
+            "amount": "20000",
+            "bucket": "third",
+            "basisMinor": null,
+            "amountMinor": "20000",
+            "roundedMinor": "20000"
+          },
+          {
+            "op": "percent",
+            "bps": 100,
+            "cap": "15000000",
+            "ref": "LAB-B#registration",
+            "code": "registration",
+            "basis": "price",
+            "label": {
+              "ar": "التسجيل",
+              "fr": "Enregistrement"
+            },
+            "limit": null,
+            "steps": [],
+            "units": null,
+            "bucket": "third",
+            "basisMinor": "895000000",
+            "amountMinor": "8950000",
+            "roundedMinor": "8950000"
+          },
+          {
+            "op": "percent",
+            "bps": 100,
+            "ref": "LAB-B#publication",
+            "code": "publication",
+            "basis": "price",
+            "floor": "200000",
+            "label": {
+              "ar": "الشهر العقاري",
+              "fr": "Publicité foncière"
+            },
+            "limit": null,
+            "steps": [],
+            "units": null,
+            "bucket": "third",
+            "basisMinor": "895000000",
+            "amountMinor": "8950000",
+            "roundedMinor": "8950000"
+          },
+          {
+            "op": "units",
+            "ref": "LAB-B#unit",
+            "code": "unit",
+            "label": {
+              "ar": "وحدات العمل",
+              "fr": "Unités de travail"
+            },
+            "limit": null,
+            "price": "35000",
+            "steps": [],
+            "units": 1,
+            "bucket": "office",
+            "basisMinor": null,
+            "amountMinor": "35000",
+            "roundedMinor": "35000"
+          }
+        ],
+        "units": 1,
+        "words": {
+          "ar": "ثلاثمائة واثنان وثلاثون ألفًا وسبعمائة وخمسة وعشرون دينارًا",
+          "fr": "trois cent trente-deux mille sept cent vingt-cinq dinars"
+        },
+        "schema": "AXF/1",
+        "scheme": "lab",
+        "typeId": "sale.v1",
+        "fieldId": "price",
+        "missing": [],
+        "ordinal": 2,
+        "ruleSha": "ef612196d49b734d9dba8c1f3633e61822b31f4cd59b523fa797a48cabfb4e90",
+        "rulesId": "lab.b",
+        "validTo": "2036-01-01",
+        "currency": "DZD",
+        "rounding": "half-up-line",
+        "reference": "LAB-B",
+        "validFrom": "2026-07-01",
+        "basisMinor": "895000000",
+        "basisWords": {
+          "ar": "ثمانية ملايين وتسعمائة وخمسون ألف دينار",
+          "fr": "huit millions neuf cent cinquante mille dinars"
+        },
+        "revisionId": "r_38e6306fab59963fe5fbaf96",
+        "thirdMinor": "19312500",
+        "totalMinor": "33272500",
+        "officeMinor": "13960000",
+        "trainingOnly": true,
+        "contentSha256": "19337c68302e35efc7e09a0f2bb5e8c46c1883358388a3a5b0b8c840dfc0fe29",
+        "effectiveDate": "2026-12-11",
+        "subtotalMinor": "33272500"
+      },
+      "seq": 1,
+      "by": "writer2",
+      "at": "2026-12-11T22:05:14+00:00",
+      "postedBy": "writer2",
+      "postedAt": "2026-12-11T22:05:26+00:00",
+      "postedSeq": 2
+    },
+    "payments": [
+      {
+        "due": null,
+        "delta": "0",
+        "state": "pending",
+        "method": "transfer",
+        "origin": "writer2",
+        "reason": null,
+        "against": null,
+        "quoteId": "m_18e1a14361707659b811f549",
+        "version": 1,
+        "evidence": null,
+        "paymentId": "m_f5bf15006b6e406fba39d131",
+        "receiptNo": null,
+        "instrument": "SIM-VIR-07",
+        "thirdMinor": "0",
+        "amountMinor": "8400000",
+        "officeMinor": "8400000",
+        "seq": 5,
+        "by": "writer2",
+        "at": "2026-12-11T22:06:02+00:00",
+        "history": [
+          {
+            "due": null,
+            "delta": "0",
+            "state": "pending",
+            "method": "transfer",
+            "origin": "writer2",
+            "reason": null,
+            "against": null,
+            "quoteId": "m_18e1a14361707659b811f549",
+            "version": 1,
+            "evidence": null,
+            "paymentId": "m_f5bf15006b6e406fba39d131",
+            "receiptNo": null,
+            "instrument": "SIM-VIR-07",
+            "thirdMinor": "0",
+            "amountMinor": "8400000",
+            "officeMinor": "8400000",
+            "seq": 5,
+            "by": "writer2",
+            "at": "2026-12-11T22:06:02+00:00",
+            "kind": "pay",
+            "sha": "3ec0015004d707477871d86a391b870ba4ba721afafa7797ec7e873bc44a5ce0"
+          }
+        ]
+      },
+      {
+        "due": "2026-12-12",
+        "delta": "0",
+        "state": "rejected",
+        "method": "cheque",
+        "origin": "writer2",
+        "reason": "رفض تدريبي من البنك",
+        "against": null,
+        "quoteId": "m_18e1a14361707659b811f549",
+        "version": 2,
+        "evidence": "QA-RET-07",
+        "paymentId": "m_e5e138dca94325e5f4ab3bc6",
+        "receiptNo": null,
+        "instrument": "SIM-CH-07",
+        "thirdMinor": "0",
+        "amountMinor": "8400000",
+        "officeMinor": "8400000",
+        "seq": 4,
+        "by": "writer2",
+        "at": "2026-12-11T22:05:50+00:00",
+        "history": [
+          {
+            "due": "2026-12-12",
+            "delta": "0",
+            "state": "pending",
+            "method": "cheque",
+            "origin": "writer2",
+            "reason": null,
+            "against": null,
+            "quoteId": "m_18e1a14361707659b811f549",
+            "version": 1,
+            "evidence": null,
+            "paymentId": "m_e5e138dca94325e5f4ab3bc6",
+            "receiptNo": null,
+            "instrument": "SIM-CH-07",
+            "thirdMinor": "0",
+            "amountMinor": "8400000",
+            "officeMinor": "8400000",
+            "seq": 3,
+            "by": "writer2",
+            "at": "2026-12-11T22:05:38+00:00",
+            "kind": "pay",
+            "sha": "a0fd907a47959f8901148f777aec34533fb855cbd5c02b2f376e31a20fe50ec6"
+          },
+          {
+            "due": "2026-12-12",
+            "delta": "0",
+            "state": "rejected",
+            "method": "cheque",
+            "origin": "writer2",
+            "reason": "رفض تدريبي من البنك",
+            "against": null,
+            "quoteId": "m_18e1a14361707659b811f549",
+            "version": 2,
+            "evidence": "QA-RET-07",
+            "paymentId": "m_e5e138dca94325e5f4ab3bc6",
+            "receiptNo": null,
+            "instrument": "SIM-CH-07",
+            "thirdMinor": "0",
+            "amountMinor": "8400000",
+            "officeMinor": "8400000",
+            "seq": 4,
+            "by": "writer2",
+            "at": "2026-12-11T22:05:50+00:00",
+            "kind": "reject",
+            "sha": "8dfa5c179198d8a9a5495680e069866cc7fc5427a739eaac6095e3657f495db7"
+          }
+        ]
+      }
+    ],
+    "balance": {
+      "total": {
+        "total": "33272500",
+        "paid": "0",
+        "pending": "8400000",
+        "outstanding": "33272500",
+        "available": "24872500"
+      },
+      "office": {
+        "total": "13960000",
+        "paid": "0",
+        "pending": "8400000",
+        "outstanding": "13960000",
+        "available": "5560000"
+      },
+      "third": {
+        "total": "19312500",
+        "paid": "0",
+        "pending": "0",
+        "outstanding": "19312500",
+        "available": "19312500"
+      }
+    },
+    "summary": {
+      "seq": 5,
+      "quotes": 1,
+      "posted": true,
+      "amounts": {
+        "total": "33272500",
+        "paid": "0",
+        "pending": "8400000",
+        "outstanding": "33272500",
+        "available": "24872500"
+      },
+      "office": {
+        "total": "13960000",
+        "paid": "0",
+        "pending": "8400000",
+        "outstanding": "13960000",
+        "available": "5560000"
+      },
+      "third": {
+        "total": "19312500",
+        "paid": "0",
+        "pending": "0",
+        "outstanding": "19312500",
+        "available": "19312500"
+      },
+      "pending": 1,
+      "cheques": [],
+      "rejected": 1
+    }
+  },
+  "sha": "cd4679415f412c39b3ab1e40d3ae9b2f3be70a26056cb59b0c71b682ae25cfd7"
+}

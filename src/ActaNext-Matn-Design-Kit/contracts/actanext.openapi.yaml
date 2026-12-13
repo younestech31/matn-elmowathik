@@ -1,0 +1,2970 @@
+openapi: 3.1.0
+info:
+  title: ActaNext + Matn | proposed implementation boundary
+  version: 1.0.0-design
+  description: Design only. No public service. The server obtains office, member and file assignments from authenticated context
+    and authorizes every request including replays. Authentication exchange, direct byte uploads, hardware and government-specific
+    connectors are outside this contract.
+servers:
+- url: /api/v1
+security:
+- accessToken: []
+paths:
+  /act-types:
+    get:
+      operationId: listActTypes
+      summary: قائمة إصدارات أنواع العقود ومتطلبات الوثائق
+      tags:
+      - Catalog
+      parameters:
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /act-types/{typeId}/templates:
+    get:
+      operationId: listTemplates
+      summary: نماذج المحتوى المعتمدة لهذا النوع
+      tags:
+      - Catalog
+      parameters:
+      - in: path
+        name: typeId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /persons:
+    post:
+      operationId: createPartyVersion
+      summary: إنشاء نسخة طرف داخل المكتب
+      tags:
+      - Directory
+      parameters:
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartyVersion'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /assets:
+    post:
+      operationId: createAssetVersion
+      summary: إنشاء نسخة أصل عقاري أو مركبة
+      tags:
+      - Directory
+      parameters:
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetVersion'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /dossiers:
+    post:
+      operationId: openDossier
+      summary: استقبال ملف باشتراطات نوع مثبتة
+      tags:
+      - Dossier
+      parameters:
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDossier'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /dossiers/{dossierId}/acts:
+    post:
+      operationId: openAct
+      summary: إنشاء مسودة أولى تحت ملف واحد
+      tags:
+      - Dossier
+      parameters:
+      - in: path
+        name: dossierId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAct'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevisionReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}:
+    get:
+      operationId: readAct
+      summary: حالة المسودة وآخر مراجعة ورقم الحالة لاتخاذ القرار
+      tags:
+      - Dossier
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - id
+                - dossierId
+                - editorialState
+                - stateVersion
+                - approvalId
+                - locales
+                - head
+                properties:
+                  id:
+                    type: string
+                    pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                  dossierId:
+                    type: string
+                    pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                  editorialState:
+                    type: string
+                    enum:
+                    - draft
+                    - review
+                    - approved
+                    - sealed
+                    - cancelled
+                  stateVersion:
+                    type: integer
+                    minimum: 1
+                  approvalId:
+                    anyOf:
+                    - type: string
+                      pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                    - type: 'null'
+                  locales:
+                    uniqueItems: true
+                    type: array
+                    maxItems: 2
+                    minItems: 1
+                    items:
+                      type: string
+                      enum:
+                      - ar
+                      - fr
+                  head:
+                    $ref: '#/components/schemas/Pin'
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/document:
+    get:
+      operationId: readDocument
+      summary: قراءة شجرة العقد الحالية دون تاريخ أو حقول صلاحية
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      description: 'The response carries ETag, X-Revision-Id and X-Content-SHA256. Send Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CDM'
+          headers:
+            ETag:
+              required: true
+              schema:
+                type: string
+              description: Strong opaque tag of the exact current representation.
+            X-Revision-Id:
+              required: true
+              schema:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            X-Content-SHA256:
+              required: true
+              schema:
+                type: string
+                pattern: ^[a-f0-9]{64}$
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+    put:
+      operationId: replaceDocument
+      summary: تغيير المحتوى دون السماح بتجاوز قفل بند
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      - $ref: '#/components/parameters/Match'
+      description: For edits only. Reject changed protected nodes unless an authorized exception matches the change. Read the
+        head again to obtain its strong tag after normalization.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CDM'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevisionReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '412':
+          $ref: '#/components/responses/E412'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '428':
+          $ref: '#/components/responses/E428'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+    patch:
+      operationId: applyBindings
+      summary: توحيد القيم أو رفض الدفعة كاملة
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      - $ref: '#/components/parameters/Match'
+      description: Blank is no proposal. Only clear[] requests deletion. A non-empty proposal and explicit clear for the same
+        field conflict.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BindingBatch'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevisionReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '412':
+          $ref: '#/components/responses/E412'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '428':
+          $ref: '#/components/responses/E428'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/document/validate:
+    post:
+      operationId: validateDocument
+      summary: تقرير تحقق لمراجعة محدّدة
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Check'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Validation'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/revisions:
+    get:
+      operationId: listRevisions
+      summary: عرض معلومات الإصدارات دون النصوص
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevisionList'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/revisions/{revisionId}:
+    get:
+      operationId: readRevision
+      summary: استرجاع المحتوى التاريخي المصرّح به
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - in: path
+        name: revisionId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CDM'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/restorations:
+    post:
+      operationId: restoreAsNew
+      summary: إنشاء مراجعة جديدة من محتوى سابق
+      tags:
+      - Matn
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      description: The pin identifies the expected current head. Never move the pointer back.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - revisionId
+              - contentSha256
+              - fromRevisionId
+              - reason
+              properties:
+                revisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                contentSha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                fromRevisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                reason:
+                  type: string
+                  minLength: 1
+                  maxLength: 600
+              additionalProperties: false
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevisionReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/reviews:
+    post:
+      operationId: reviewDocument
+      summary: إرسال أو إعادة أو اعتماد داخلي أو فتح مسودة لاحقة
+      tags:
+      - Review
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/comments:
+    post:
+      operationId: addComment
+      summary: تعليق مرتبط بمراجعة وبند وموضع اختياري
+      tags:
+      - Review
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - revisionId
+              - contentSha256
+              - clauseId
+              - body
+              properties:
+                revisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                contentSha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                clauseId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                occurrenceId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                body:
+                  type: string
+                  minLength: 1
+                  maxLength: 2000
+              additionalProperties: false
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/lock-exceptions:
+    post:
+      operationId: authorizeException
+      summary: استثناء محدود بسبب وبصمة تغيير متوقع
+      tags:
+      - Review
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - revisionId
+              - contentSha256
+              - clauseId
+              - changeDigest
+              - reason
+              - expiresAt
+              properties:
+                revisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                contentSha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                clauseId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                changeDigest:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                reason:
+                  type: string
+                  minLength: 1
+                  maxLength: 600
+                expiresAt:
+                  type: string
+                  format: date-time
+              additionalProperties: false
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/quotes:
+    post:
+      operationId: priceRevision
+      summary: احتساب من الحقل المثبت وإصدار القواعد النافذ
+      tags:
+      - Finance
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      description: The client never supplies rates, computed sums or an arbitrary ruleset. Incomplete rules cannot be posted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteInput'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/quotes/{quoteId}/postings:
+    post:
+      operationId: postQuote
+      summary: ترحيل تقدير مكتمل للمحاسبة بعد المراجعة
+      tags:
+      - Finance
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - in: path
+        name: quoteId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - revisionId
+              - contentSha256
+              - expectedQuoteDigest
+              properties:
+                revisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                contentSha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                expectedQuoteDigest:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+              additionalProperties: false
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/payments:
+    post:
+      operationId: registerPayment
+      summary: تسجيل تحصيل لا يضاعف الرصيد عند إعادة الإرسال
+      tags:
+      - Finance
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /payments/{paymentId}:
+    get:
+      operationId: readPayment
+      summary: حالة دفعة مسجلة ورقمها المشروط
+      tags:
+      - Finance
+      parameters:
+      - in: path
+        name: paymentId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - id
+                - quoteId
+                - amountMinor
+                - state
+                - stateVersion
+                properties:
+                  id:
+                    type: string
+                    pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                  quoteId:
+                    type: string
+                    pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                  amountMinor:
+                    type: string
+                    pattern: ^(0|[1-9][0-9]{0,17})$
+                    description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+                  state:
+                    type: string
+                    enum:
+                    - pending
+                    - cleared
+                    - rejected
+                    - reversed
+                  stateVersion:
+                    type: integer
+                    minimum: 1
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /payments/{paymentId}/transitions:
+    post:
+      operationId: decidePayment
+      summary: تسوية أو رفض أو عكس بقيد مقابل
+      tags:
+      - Finance
+      parameters:
+      - in: path
+        name: paymentId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentTransition'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/renders:
+    post:
+      operationId: requestRender
+      summary: تثبيت مهمة إخراج لمراجعة ولغة وتخطيط
+      tags:
+      - Documents
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      description: Final purpose requires a matching internal approval and final archive profile. Editable DOCX is never considered
+        signed evidence.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutputRequest'
+      responses:
+        '202':
+          description: Accepted, not yet delivered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /jobs/{jobId}:
+    get:
+      operationId: readJob
+      summary: التحقق من حالة مهمة ضمن المكتب
+      tags:
+      - Documents
+      parameters:
+      - in: path
+        name: jobId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /artifacts/{artifactId}:
+    get:
+      operationId: downloadArtifact
+      summary: تنزيل بعد إعادة التفويض وفحص البصمة
+      tags:
+      - Documents
+      parameters:
+      - in: path
+        name: artifactId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      responses:
+        '200':
+          description: Authorized, verified, immutable bytes. Report SHA-256 of the bytes, not the CDM.
+          headers:
+            X-Content-SHA256:
+              required: true
+              schema:
+                type: string
+                pattern: ^[a-f0-9]{64}$
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /artifacts/{artifactId}/attestations:
+    post:
+      operationId: requestAttestation
+      summary: طلب اعتماد خارجي مشروط بموافقة وتكامل رسمي مفعّل
+      tags:
+      - Documents
+      parameters:
+      - in: path
+        name: artifactId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtifactAttestation'
+      responses:
+        '202':
+          description: Accepted, not yet delivered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/filings:
+    post:
+      operationId: recordFiling
+      summary: تسجيل عمل إداري مستقل مع دليله وإرجاعاته
+      tags:
+      - Formalities
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Filing'
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /dossiers/{dossierId}/uploads:
+    post:
+      operationId: requestUpload
+      summary: حجز رفع معزول مرتبط بملف الاستقبال
+      tags:
+      - Archive
+      parameters:
+      - in: path
+        name: dossierId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - kind
+              - mediaType
+              - sizeBytes
+              - sha256
+              properties:
+                kind:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                mediaType:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                sizeBytes:
+                  type: integer
+                  minimum: 1
+                sha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+              additionalProperties: false
+      responses:
+        '201':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /uploads/{uploadId}/checks:
+    post:
+      operationId: verifyUpload
+      summary: فحص مرفق معزول قبل الفهرسة
+      tags:
+      - Archive
+      parameters:
+      - in: path
+        name: uploadId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - sha256
+              - ocr
+              properties:
+                sha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                ocr:
+                  type: boolean
+              additionalProperties: false
+      responses:
+        '202':
+          description: Accepted, not yet delivered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/analysis-jobs:
+    post:
+      operationId: queueAnalysis
+      summary: اقتراح غير ملزم لا يُدمج في العقد تلقائيًا
+      tags:
+      - AI
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Analysis'
+      responses:
+        '202':
+          description: Accepted, not yet delivered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /analysis-jobs/{jobId}/decisions:
+    post:
+      operationId: decideAnalysis
+      summary: قرار إنساني لا يغيّر المراجعة بذاته
+      tags:
+      - AI
+      parameters:
+      - in: path
+        name: jobId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - revisionId
+              - contentSha256
+              - action
+              - reason
+              properties:
+                revisionId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                contentSha256:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                action:
+                  type: string
+                  enum:
+                  - approve_suggestion
+                  - reject
+                reason:
+                  type: string
+                  minLength: 1
+                  maxLength: 400
+              additionalProperties: false
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntityReceipt'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /acts/{actId}/audit:
+    get:
+      operationId: readAudit
+      summary: أثر محجوب القيم الحساسة لمستخدم مخول
+      tags:
+      - Governance
+      parameters:
+      - in: path
+        name: actId
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditPage'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /portability-jobs:
+    post:
+      operationId: requestBundle
+      summary: نقل بيانات ضمن النطاق المصرح به
+      tags:
+      - Governance
+      parameters:
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - scope
+              - scopeId
+              - purpose
+              properties:
+                scope:
+                  type: string
+                  enum:
+                  - dossier
+                  - office
+                scopeId:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                purpose:
+                  type: string
+                  minLength: 1
+                  maxLength: 160
+              additionalProperties: false
+      responses:
+        '202':
+          description: Accepted, not yet delivered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+components:
+  securitySchemes:
+    accessToken:
+      type: http
+      scheme: bearer
+  parameters:
+    Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      description: Unique per actor and office. Fingerprint includes method, operation, resource, condition and canonical body.
+    Match:
+      name: If-Match
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^"[a-zA-Z0-9._:-]{1,160}"$
+      description: This adapter accepts exactly one strong document tag. Weak, list or wildcard tags are not accepted.
+  responses:
+    E400:
+      description: Invalid shape or unsupported operation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E401:
+      description: Authentication required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E403:
+      description: Denied by membership, assignment or duty separation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E404:
+      description: No resource in the authorized scope.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E409:
+      description: KEY_REUSE, WRONG_STATE, STALE_PIN or duplicate external reference.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E412:
+      description: ETAG_STALE on the document resource.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E413:
+      description: Payload too large.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E422:
+      description: CONFLICT, INVALID_BINDING, LOCKED_CHANGE or NOT_READY. Nothing partially applied.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E428:
+      description: A strong If-Match is required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E429:
+      description: Rate limit. Retry only under policy.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E503:
+      description: Dependency unavailable. Retry the same logical command with the same key and precondition.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    CDM:
+      type: object
+      required:
+      - format
+      - version
+      - ref
+      - title
+      - testOnly
+      - templateVersionId
+      - roles
+      - assets
+      - fields
+      - clauses
+      properties:
+        format:
+          const: actanext.cdm
+        version:
+          const: 2
+        ref:
+          type: string
+          minLength: 0
+          maxLength: 60
+        title:
+          type: object
+          required:
+          - ar
+          properties:
+            ar:
+              type: string
+              minLength: 0
+              maxLength: 130
+            fr:
+              type: string
+              minLength: 0
+              maxLength: 130
+          additionalProperties: false
+        testOnly:
+          type: boolean
+        templateVersionId:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+          - type: 'null'
+        roles:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            type: object
+            required:
+            - id
+            - role
+            - partyVersionId
+            - capacity
+            - representsRoleId
+            - mandateVersionId
+            properties:
+              id:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              role:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              partyVersionId:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              capacity:
+                type: string
+                enum:
+                - self
+                - representative
+                - guardian
+                - other
+              representsRoleId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+              mandateVersionId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+            additionalProperties: false
+        assets:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            type: object
+            required:
+            - id
+            - assetVersionId
+            - scope
+            - evidenceId
+            - shares
+            properties:
+              id:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              assetVersionId:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              scope:
+                type: string
+                enum:
+                - whole
+                - partial
+                - unspecified
+              evidenceId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+              shares:
+                type: array
+                maxItems: 200
+                minItems: 0
+                items:
+                  type: object
+                  required:
+                  - roleId
+                  - numerator
+                  - denominator
+                  properties:
+                    roleId:
+                      type: string
+                      pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                    numerator:
+                      type: integer
+                      minimum: 1
+                      maximum: 1000000000
+                    denominator:
+                      type: integer
+                      minimum: 1
+                      maximum: 1000000000
+                  additionalProperties: false
+            additionalProperties: false
+        fields:
+          type: array
+          maxItems: 350
+          minItems: 0
+          items:
+            type: object
+            required:
+            - id
+            - kind
+            - required
+            - group
+            - value
+            - labels
+            - roleId
+            - assetId
+            properties:
+              id:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+              kind:
+                type: string
+                enum:
+                - person
+                - text
+                - code
+                - money
+                - area
+                - number
+                - duration
+                - date
+              required:
+                type: boolean
+              group:
+                type: string
+                minLength: 1
+                maxLength: 40
+              value:
+                type: string
+                minLength: 0
+                maxLength: 400
+              labels:
+                type: object
+                required:
+                - ar
+                properties:
+                  ar:
+                    type: string
+                    minLength: 1
+                    maxLength: 70
+                  fr:
+                    type: string
+                    minLength: 1
+                    maxLength: 70
+                additionalProperties: false
+              roleId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+              assetId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+            additionalProperties: false
+        clauses:
+          type: array
+          maxItems: 150
+          minItems: 1
+          items:
+            type: object
+            required:
+            - uid
+            - originVersionId
+            - lock
+            - align
+            - variants
+            properties:
+              uid:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+              originVersionId:
+                anyOf:
+                - type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                - type: 'null'
+              lock:
+                type: string
+                enum:
+                - open
+                - protected
+              align:
+                type: string
+                enum:
+                - right
+                - left
+                - center
+                - justify
+              variants:
+                type: object
+                required:
+                - ar
+                properties:
+                  ar:
+                    type: object
+                    required:
+                    - title
+                    - runs
+                    properties:
+                      title:
+                        type: string
+                        minLength: 0
+                        maxLength: 150
+                      runs:
+                        type: array
+                        maxItems: 10000
+                        minItems: 0
+                        items:
+                          oneOf:
+                          - type: object
+                            required:
+                            - type
+                            - text
+                            - bold
+                            properties:
+                              type:
+                                const: text
+                              text:
+                                type: string
+                                minLength: 0
+                                maxLength: 30000
+                              bold:
+                                type: boolean
+                            additionalProperties: false
+                          - type: object
+                            required:
+                            - type
+                            - uid
+                            - key
+                            - bold
+                            - format
+                            properties:
+                              type:
+                                const: fieldRef
+                              uid:
+                                type: string
+                                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                              key:
+                                type: string
+                                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                                not:
+                                  enum:
+                                  - prototype
+                                  - __proto__
+                                  - constructor
+                              bold:
+                                type: boolean
+                              format:
+                                type: string
+                                enum:
+                                - display
+                                - words-ar
+                                - words-fr
+                            additionalProperties: false
+                    additionalProperties: false
+                  fr:
+                    type: object
+                    required:
+                    - title
+                    - runs
+                    properties:
+                      title:
+                        type: string
+                        minLength: 0
+                        maxLength: 150
+                      runs:
+                        type: array
+                        maxItems: 10000
+                        minItems: 0
+                        items:
+                          oneOf:
+                          - type: object
+                            required:
+                            - type
+                            - text
+                            - bold
+                            properties:
+                              type:
+                                const: text
+                              text:
+                                type: string
+                                minLength: 0
+                                maxLength: 30000
+                              bold:
+                                type: boolean
+                            additionalProperties: false
+                          - type: object
+                            required:
+                            - type
+                            - uid
+                            - key
+                            - bold
+                            - format
+                            properties:
+                              type:
+                                const: fieldRef
+                              uid:
+                                type: string
+                                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+                              key:
+                                type: string
+                                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                                not:
+                                  enum:
+                                  - prototype
+                                  - __proto__
+                                  - constructor
+                              bold:
+                                type: boolean
+                              format:
+                                type: string
+                                enum:
+                                - display
+                                - words-ar
+                                - words-fr
+                            additionalProperties: false
+                    additionalProperties: false
+                additionalProperties: false
+            additionalProperties: false
+      additionalProperties: false
+      description: Draft interchange, NOT an approval. Order of clauses = array order. No office, author, history, generated
+        totals or signature in this payload. The server must also verify tenant references, stable IDs, protected clauses, authority,
+        types, aggregate limits, workflow and locale-specific readiness.
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - traceId
+          properties:
+            code:
+              type: string
+              pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            message:
+              type: string
+              minLength: 1
+              maxLength: 450
+            traceId:
+              type: string
+              pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            fields:
+              type: array
+              maxItems: 350
+              minItems: 0
+              items:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+            currentRevisionId:
+              type: string
+              pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+          additionalProperties: false
+      additionalProperties: false
+    EntityReceipt:
+      type: object
+      required:
+      - id
+      - state
+      - eventId
+      properties:
+        id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        state:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        eventId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    Pin:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      additionalProperties: false
+    RevisionReceipt:
+      type: object
+      required:
+      - actId
+      - revisionId
+      - contentSha256
+      - ordinal
+      - changed
+      properties:
+        actId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        ordinal:
+          type: integer
+          minimum: 1
+        changed:
+          type: boolean
+      additionalProperties: false
+    RevisionList:
+      type: object
+      required:
+      - items
+      - next
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/RevisionReceipt'
+        next:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 512
+          - type: 'null'
+      additionalProperties: false
+    BindingBatch:
+      type: object
+      required:
+      - entries
+      properties:
+        entries:
+          type: array
+          maxItems: 2500
+          minItems: 0
+          items:
+            type: object
+            required:
+            - key
+            - value
+            properties:
+              key:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+              value:
+                type: string
+                minLength: 0
+                maxLength: 400
+              occurrenceId:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            additionalProperties: false
+        clear:
+          uniqueItems: true
+          type: array
+          maxItems: 350
+          minItems: 0
+          items:
+            type: string
+            pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+            not:
+              enum:
+              - prototype
+              - __proto__
+              - constructor
+      additionalProperties: false
+    Review:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - action
+      - expectedStateVersion
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        action:
+          type: string
+          enum:
+          - submit
+          - return
+          - approve
+          - reopen
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 700
+        expectedStateVersion:
+          type: integer
+          minimum: 1
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            action:
+              type: string
+              enum:
+              - reopen
+              - return
+        then:
+          required:
+          - reason
+    Check:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - locales
+      - purpose
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        locales:
+          uniqueItems: true
+          type: array
+          maxItems: 2
+          minItems: 1
+          items:
+            type: string
+            enum:
+            - ar
+            - fr
+        purpose:
+          type: string
+          enum:
+          - draft
+          - review
+          - final
+      additionalProperties: false
+    Validation:
+      type: object
+      required:
+      - ready
+      - errors
+      - warnings
+      - rulesDigest
+      - revisionId
+      - contentSha256
+      properties:
+        ready:
+          type: boolean
+        errors:
+          type: array
+          maxItems: 5000
+          minItems: 0
+          items:
+            type: object
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              fieldId:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+              clauseId:
+                type: string
+                pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+                not:
+                  enum:
+                  - prototype
+                  - __proto__
+                  - constructor
+            additionalProperties: false
+        warnings:
+          type: array
+          maxItems: 500
+          minItems: 0
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        rulesDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      additionalProperties: false
+    CreateDossier:
+      type: object
+      required:
+      - typeVersionId
+      - reference
+      - ownerId
+      properties:
+        typeVersionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        reference:
+          type: string
+          minLength: 1
+          maxLength: 60
+        ownerId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    CreateAct:
+      type: object
+      required:
+      - templateVersionId
+      - ref
+      - locales
+      properties:
+        templateVersionId:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+          - type: 'null'
+        ref:
+          type: string
+          minLength: 1
+          maxLength: 60
+        locales:
+          uniqueItems: true
+          type: array
+          maxItems: 2
+          minItems: 1
+          items:
+            type: string
+            enum:
+            - ar
+            - fr
+      additionalProperties: false
+    PartyVersion:
+      type: object
+      required:
+      - kind
+      - name
+      - localKey
+      properties:
+        kind:
+          type: string
+          enum:
+          - person
+          - organization
+        name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        localKey:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    AssetVersion:
+      type: object
+      required:
+      - kind
+      - label
+      - registryReference
+      properties:
+        kind:
+          type: string
+          enum:
+          - real_estate
+          - vehicle
+          - other
+        label:
+          type: string
+          minLength: 1
+          maxLength: 240
+        registryReference:
+          type: string
+          minLength: 1
+          maxLength: 100
+      additionalProperties: false
+    Catalog:
+      type: object
+      required:
+      - items
+      - next
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - version
+            - requiredEvidence
+            properties:
+              id:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              title:
+                type: object
+                required:
+                - ar
+                properties:
+                  ar:
+                    type: string
+                    minLength: 1
+                    maxLength: 200
+                  fr:
+                    type: string
+                    minLength: 1
+                    maxLength: 200
+                additionalProperties: false
+              version:
+                type: string
+                minLength: 1
+                maxLength: 36
+              requiredEvidence:
+                type: array
+                maxItems: 120
+                minItems: 0
+                items:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            additionalProperties: false
+        next:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 512
+          - type: 'null'
+      additionalProperties: false
+    OutputRequest:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - layoutVersionId
+      - locales
+      - format
+      - purpose
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        layoutVersionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        locales:
+          uniqueItems: true
+          type: array
+          maxItems: 2
+          minItems: 1
+          items:
+            type: string
+            enum:
+            - ar
+            - fr
+        format:
+          type: string
+          enum:
+          - docx
+          - pdf
+          - pdfa-3b
+        purpose:
+          type: string
+          enum:
+          - draft
+          - review
+          - final
+        approvalId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            purpose:
+              const: final
+          required:
+          - purpose
+        then:
+          required:
+          - approvalId
+          properties:
+            format:
+              const: pdfa-3b
+    Job:
+      type: object
+      required:
+      - id
+      - state
+      properties:
+        id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        state:
+          type: string
+          enum:
+          - pending
+          - running
+          - awaiting_review
+          - done
+          - refused
+          - failed
+        resultId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        digest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        code:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    QuoteInput:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - effectiveDate
+      - basisFieldId
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        effectiveDate:
+          type: string
+          format: date
+        basisFieldId:
+          type: string
+          pattern: ^[a-zA-Z][a-zA-Z0-9._-]{0,79}$
+          not:
+            enum:
+            - prototype
+            - __proto__
+            - constructor
+      additionalProperties: false
+    Quote:
+      type: object
+      required:
+      - id
+      - revisionId
+      - contentSha256
+      - status
+      - currency
+      - ruleSetVersionId
+      - subtotalMinor
+      - totalMinor
+      - lines
+      - missing
+      - quoteDigest
+      properties:
+        id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        status:
+          type: string
+          enum:
+          - blocked
+          - estimated
+          - posted
+        currency:
+          const: DZD
+        ruleSetVersionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        subtotalMinor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,17})$
+          description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+        totalMinor:
+          anyOf:
+          - type: string
+            pattern: ^(0|[1-9][0-9]{0,17})$
+            description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+          - type: 'null'
+        lines:
+          type: array
+          maxItems: 300
+          minItems: 0
+          items:
+            type: object
+            required:
+            - code
+            - amountMinor
+            - ruleRef
+            properties:
+              code:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              amountMinor:
+                type: string
+                pattern: ^(0|[1-9][0-9]{0,17})$
+                description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+              ruleRef:
+                type: string
+                minLength: 1
+                maxLength: 160
+            additionalProperties: false
+        missing:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        quoteDigest:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            status:
+              const: blocked
+        then:
+          properties:
+            missing:
+              type: array
+              maxItems: 200
+              minItems: 1
+              items:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            totalMinor:
+              type: 'null'
+        else:
+          properties:
+            missing:
+              type: array
+              maxItems: 0
+              minItems: 0
+              items:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+            totalMinor:
+              type: string
+              pattern: ^(0|[1-9][0-9]{0,17})$
+              description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+    Payment:
+      type: object
+      required:
+      - quoteId
+      - method
+      - amountMinor
+      properties:
+        quoteId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        method:
+          type: string
+          enum:
+          - cash
+          - cheque
+          - transfer
+        amountMinor:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,17})$
+          description: Nonnegative centimes of DZD encoded as digits only; not a JSON float.
+          not:
+            const: '0'
+        instrumentReference:
+          type: string
+          minLength: 1
+          maxLength: 100
+        dueDate:
+          type: string
+          format: date
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            method:
+              type: string
+              enum:
+              - cheque
+              - transfer
+        then:
+          required:
+          - instrumentReference
+      - if:
+          properties:
+            method:
+              type: string
+              enum:
+              - cheque
+        then:
+          required:
+          - dueDate
+    PaymentTransition:
+      type: object
+      required:
+      - action
+      - expectedStateVersion
+      - reason
+      properties:
+        action:
+          type: string
+          enum:
+          - clear
+          - reject
+          - reverse
+        expectedStateVersion:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 450
+      additionalProperties: false
+    Filing:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - channel
+      - action
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        channel:
+          type: string
+          enum:
+          - registration
+          - publication
+          - land_registry
+          - fiscal_h
+          - other
+        action:
+          type: string
+          enum:
+          - prepare
+          - submit
+          - acknowledge
+          - return
+          - waive
+        evidenceId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      additionalProperties: false
+    Analysis:
+      type: object
+      required:
+      - revisionId
+      - contentSha256
+      - task
+      - inputIds
+      - promptVersionId
+      - useAuthorizationId
+      properties:
+        revisionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        contentSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        task:
+          type: string
+          enum:
+          - summarize
+          - ocr_review
+          - propose_clause
+        inputIds:
+          type: array
+          maxItems: 20
+          minItems: 1
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        promptVersionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        useAuthorizationId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    ArtifactAttestation:
+      type: object
+      required:
+      - artifactSha256
+      - authorizationId
+      - profileVersionId
+      properties:
+        artifactSha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        authorizationId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+        profileVersionId:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+      additionalProperties: false
+    AuditPage:
+      type: object
+      required:
+      - items
+      - next
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          minItems: 0
+          items:
+            type: object
+            required:
+            - eventId
+            - entity
+            - actor
+            - at
+            - action
+            - digest
+            properties:
+              eventId:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              entity:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              actor:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              at:
+                type: string
+                format: date-time
+              action:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$
+              digest:
+                type: string
+                pattern: ^[a-f0-9]{64}$
+            additionalProperties: false
+        next:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 512
+          - type: 'null'
+      additionalProperties: false

@@ -9,3 +9,4 @@ Thumbs.db
 # إعدادات عميل Subversion — ليست جزءًا من المنتج
 .subversion/
 /.preview/
+/dist/

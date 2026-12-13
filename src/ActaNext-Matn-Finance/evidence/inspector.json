@@ -1,0 +1,87 @@
+{
+  "browser": "153.0.8010.12",
+  "tests": [
+    "Offline start without previous data and disabled actions until a supported file is chosen",
+    "Built-in example: incomplete quote, 11 events, 2 matching register rows, 3 exact Word files, partial report and no assumed pin",
+    "Live downloads from shared: ledger alone then separately held end hash, statement and Word outputs match CLI",
+    "Live downloads from local: ledger alone then separately held end hash, statement and Word outputs match CLI",
+    "Invalid / mismatched pin blocks export; removing a file clears the result and requires a new match",
+    "One surplus byte in a card is detected; unchanged renamed Word passes and exact duplicates are refused",
+    "Modified balance, duplicate JSON field, missing or ambiguous ledger and statement from another run refused",
+    "Extension and size guards, multi-file drag and drop, explicit clearing and empty reload without stored data",
+    "CLI help plus nine rejection cases: missing/unknown arguments, pin, damaged Word, foreign statement, malformed JSON and altered amounts",
+    "Opaque allow-scripts frame: embedded case still verifies with no external requests, page exceptions or console warnings"
+  ],
+  "passed": 10,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    560,
+    680,
+    768,
+    820,
+    960,
+    1024,
+    1160,
+    1280,
+    1440,
+    1680
+  ],
+  "layouts": {
+    "start": 14,
+    "verified": 14,
+    "events": 14,
+    "refusal": 14
+  },
+  "layoutChecks": 56,
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "htmlSha256": "46f65e8c40f380098c285ccf8421e25bc95e322cbaed5c4fb85d1bdda879b765",
+  "sample": {
+    "schema": "AXF-CHECK/1",
+    "trainingOnly": true,
+    "example": true,
+    "consistency": true,
+    "signatureVerified": false,
+    "pinMatched": false,
+    "reference": "ACT-2026-0014",
+    "count": 11,
+    "last": "6b75ab38eeca632a7c23ac856659e1222681cfa0ed782e8339f805128ef51ed3",
+    "bundle": "407ef59e7e35e15c3c2a251bdcf84e1726ac7646f713e0d07a0c97c78c740150",
+    "posted": true,
+    "totalsMinor": {
+      "total": "1000000",
+      "paid": "400000",
+      "pending": "0",
+      "outstanding": "600000",
+      "available": "600000"
+    },
+    "registers": [
+      {
+        "matched": 2,
+        "statementRows": 2,
+        "matchedNet": "0",
+        "from": "2026-11-14",
+        "to": "2026-12-13",
+        "method": "transfer",
+        "sha256": "ceaecad0260d2d4d00379aa432025fc8d0609427f53d06a1bc424893cb9b799e"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "receipt:10",
+        "sha256": "4ebc05dd2d28114fc238171e3d8f4902ed8bffc03eb03d3fe635270cf0d2ef17"
+      },
+      {
+        "type": "receipt:11",
+        "sha256": "58b13a146ea4279c6512a0cc42ccf4f3c459cc916200c7fcd7b3e28cfbbbe3fc"
+      },
+      {
+        "type": "card:11",
+        "sha256": "d1c53bde91f7f6ea57bc1395a30687be4c06cdc64f95db9cc19ae845e3781eb1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "DEMO-DUPLICATE-NAMES",
+  "title": {
+    "ar": "تجربة صفات مستقلة — ليست عقدًا",
+    "fr": "Test de représentation — données fictives"
+  },
+  "testOnly": true,
+  "templateVersionId": "sale.v3",
+  "roles": [
+    {
+      "id": "seller.A",
+      "role": "seller",
+      "partyVersionId": "person.A.v1",
+      "capacity": "self",
+      "representsRoleId": null,
+      "mandateVersionId": null
+    },
+    {
+      "id": "seller.B",
+      "role": "seller",
+      "partyVersionId": "person.B.v1",
+      "capacity": "self",
+      "representsRoleId": null,
+      "mandateVersionId": null
+    },
+    {
+      "id": "buyer.C",
+      "role": "buyer",
+      "partyVersionId": "person.C.v2",
+      "capacity": "self",
+      "representsRoleId": null,
+      "mandateVersionId": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "land",
+      "assetVersionId": "land.v2",
+      "scope": "whole",
+      "evidenceId": "proof.A",
+      "shares": [
+        {
+          "roleId": "seller.A",
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "roleId": "seller.B",
+          "numerator": 2,
+          "denominator": 3
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "seller",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "سمير نوري",
+      "labels": {
+        "ar": "اسم البائع",
+        "fr": "Vendeur A"
+      },
+      "roleId": "seller.A",
+      "assetId": null
+    },
+    {
+      "id": "buyer",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "ليلى مراد",
+      "labels": {
+        "ar": "اسم المشتري",
+        "fr": "Acheteur"
+      },
+      "roleId": "buyer.C",
+      "assetId": null
+    },
+    {
+      "id": "seller2",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "سمير نوري",
+      "labels": {
+        "ar": "البائع الثاني",
+        "fr": "Vendeur B"
+      },
+      "roleId": "seller.B",
+      "assetId": null
+    }
+  ],
+  "clauses": [
+    {
+      "uid": "c1",
+      "align": "right",
+      "originVersionId": "intro.v2",
+      "lock": "protected",
+      "variants": {
+        "ar": {
+          "title": "تجربة أسماء متطابقة",
+          "runs": [
+            {
+              "type": "text",
+              "text": "البائعان في هذا الاختبار: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "seller",
+              "uid": "xA",
+              "format": "display",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " و",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "seller2",
+              "uid": "xB",
+              "format": "display",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": "، والمشتري: ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "buyer",
+              "uid": "xC",
+              "format": "display",
+              "bold": false
+            }
+          ]
+        },
+        "fr": {
+          "title": "Essai de rôles distincts",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Vendeurs : ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "seller",
+              "uid": "yA",
+              "format": "display",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " et ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "seller2",
+              "uid": "yB",
+              "format": "display",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " ; acheteur : ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "key": "buyer",
+              "uid": "yC",
+              "format": "display",
+              "bold": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

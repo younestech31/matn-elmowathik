@@ -1,0 +1,38 @@
+{
+  "passed": 23,
+  "tests": [
+    "Unauthenticated access, duplicate escaped JSON keys, non-profile numbers and NUL rejected",
+    "Two offices, active demo members, manifests, mandatory RLS and empty default scope",
+    "Replay create, different intent blocked and cross-file visibility absent",
+    "Intake version conflict, mismatched model, invalid shares and second act rejected",
+    "Two sellers with the same name, exact 1/3 + 2/3, three distinct party-version links",
+    "Strong If-Match enforced; read and no-op write add no revision",
+    "Protected clause, forged trust flag and repeated occurrence id cannot be persisted",
+    "Conflicting batch B/C rejected atomically in both orders",
+    "Required proof withdrawal blocks submission; detached item no longer downloadable",
+    "A: save despite missing evidence, linked changes, retry after lost reply and projection consistency",
+    "Revocation enforced even before replay; read-only grant never permits writing",
+    "Actual synthetic PNG ingress, MIME filtering, file ACL, byte hash and revalidation",
+    "Two observed simultaneous PostgreSQL writers from one head → one 200, one 412",
+    "Two observed simultaneous equivalent requests → one change and one immutable receipt",
+    "Injected receipt failure rolls back head, revision, projection, audit and outbox",
+    "Retry after rollback; append-only restore with older content digest, no history rewrite",
+    "Frozen review, writer self-approval refused, stale state refused, revision-bound comment and no final output",
+    "Pinned Word r7 executed after head r8: all 14 body paragraphs, XML, CRC, footer, RTL, hash and ACL",
+    "Artifact reuse and worker re-authorization after withdrawal, then controlled retry",
+    "Independent acceptance, explicit reopening, archive lock and return",
+    "Immutable revisions, decisions and audit events, one outbox item per event",
+    "Second office repeats missing proof, stale edit, revocation, review, acceptance, Word and reverse isolation",
+    "Logout invalidates server session"
+  ],
+  "word": {
+    "pinned": 7,
+    "headAtExecution": 8,
+    "sha256": "a47318a929bad97053610b0ba2d5223277a1d724a8c4fab35b0f73ba18f9456b",
+    "checkedParagraphs": 14,
+    "bytes": 21414
+  },
+  "postgres": "17.12 (Debian 17.12-0+deb13u1)",
+  "php": "8.4.27",
+  "node": "v20.20.2"
+}

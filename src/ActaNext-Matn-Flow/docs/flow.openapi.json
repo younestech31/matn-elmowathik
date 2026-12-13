@@ -1,0 +1,2704 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ActaNext × مَتْن | المتابعة والمطابقة · Flow",
+    "description": "إضافة التمرين فقط: ثماني عمليات. اعتمد على حالة العقد والتكليف والتوقيت وأعد القراءة. القيود الزمنية وفصل الواجبات واشتراط موعد عند تأكيد آخر قناة لا تستنتج من المخطط وحده. لا بيانات حقيقية، لا إيداع أو تصريح.",
+    "version": "1.0.0-training"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "labSession": []
+    }
+  ],
+  "paths": {
+    "/flow": {
+      "get": {
+        "operationId": "axBoard",
+        "summary": "لوحة العقود المسندة بما فيها المؤرشفة",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flow/period": {
+      "post": {
+        "operationId": "axPeriod",
+        "summary": "استعلام فترة للقراءة دون مفتاح كتابة",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Period"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/{act}/flow": {
+      "get": {
+        "operationId": "axTracking",
+        "summary": "سجلّ المتابعة وحالته الحالية",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                },
+                "description": "وسم المتابعة"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/File"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/{act}/flow/prints/{num}/{kind}/{extension}": {
+      "get": {
+        "operationId": "axCopy",
+        "summary": "نسخة مطبوعة تخص القراءة الحالية فقط",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          },
+          {
+            "$ref": "#/components/parameters/num"
+          },
+          {
+            "$ref": "#/components/parameters/kind"
+          },
+          {
+            "$ref": "#/components/parameters/extension"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {
+              "X-Bytes-SHA256": {
+                "schema": {
+                  "$ref": "#/components/schemas/Digest"
+                },
+                "description": "بصمة البايتات المرسلة"
+              }
+            },
+            "content": {
+              "application/pdf": {},
+              "application/zip": {},
+              "text/plain": {},
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {}
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/{act}/register": {
+      "post": {
+        "operationId": "axRegister",
+        "summary": "التسجيل وفتح الدورة وإيقافها",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          },
+          {
+            "$ref": "#/components/parameters/If-Match"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency-Key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "غاب وسم المتابعة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "تغيّر الأساس أو الوسم أو الورقة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/{act}/publication": {
+      "post": {
+        "operationId": "axPublish",
+        "summary": "تدوين الشهر أو النشرة أو الجريدة ومراجعتها",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          },
+          {
+            "$ref": "#/components/parameters/If-Match"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency-Key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "غاب وسم المتابعة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "تغيّر الأساس أو الوسم أو الورقة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publish"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/{act}/fiscal/situation-h": {
+      "post": {
+        "operationId": "axWork",
+        "summary": "إحالة ورقة العمل الداخلية ومراجعتها",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          },
+          {
+            "$ref": "#/components/parameters/If-Match"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency-Key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "غاب وسم المتابعة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "تغيّر الأساس أو الوسم أو الورقة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Work"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "axPaper",
+        "summary": "قراءة ورقة مُراجَعة وسارية، لا تصريح",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/act"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قراءة ناجحة أو إيصال قصد كتابة",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                },
+                "description": "وسم المتابعة"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reviewed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "النقل أو المفتاح أو تنسيق الوسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الصلاحية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "المورد أو التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "حالة أو مرجع أو مفتاح متعارض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "المدخلات أو القيود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "تعذّر إتمام الطلب؛ راجع آخر حالة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "labSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "جلسة تدريب قصيرة الأجل؛ نقطة session في المكتب الأساسي."
+      }
+    },
+    "parameters": {
+      "act": {
+        "in": "path",
+        "name": "act",
+        "required": true,
+        "description": "معرّف العقد الداخلي، وليس الرقم المقروء.",
+        "schema": {
+          "$ref": "#/components/schemas/Id"
+        }
+      },
+      "num": {
+        "in": "path",
+        "name": "num",
+        "required": true,
+        "description": "آخر قيد، نص عشري دون أصفار بادئة. لا مسار تاريخي هنا.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,2}$"
+        }
+      },
+      "kind": {
+        "in": "path",
+        "name": "kind",
+        "required": true,
+        "description": "ورقة مُراجَعة أو نسخة المراجع.",
+        "schema": {
+          "enum": [
+            "work",
+            "refs"
+          ],
+          "type": "string"
+        }
+      },
+      "extension": {
+        "in": "path",
+        "name": "extension",
+        "required": true,
+        "description": "صيغة النسخة.",
+        "schema": {
+          "enum": [
+            "docx",
+            "pdf",
+            "txt",
+            "zip"
+          ],
+          "type": "string"
+        }
+      },
+      "If-Match": {
+        "in": "header",
+        "name": "If-Match",
+        "required": true,
+        "description": "وسم واحد من قراءة المتابعة، مع علامتي التنصيص.",
+        "schema": {
+          "$ref": "#/components/schemas/Tag"
+        }
+      },
+      "Idempotency-Key": {
+        "in": "header",
+        "name": "Idempotency-Key",
+        "required": true,
+        "description": "قصد فريد. أعد إرسال الطلب المطابق فقط بنفس المفتاح.",
+        "schema": {
+          "$ref": "#/components/schemas/Id"
+        }
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][A-Za-z0-9_.-]{0,79}$"
+      },
+      "Digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Tag": {
+        "type": "string",
+        "pattern": "^\"fl1\\.[a-f0-9]{64}\"$"
+      },
+      "Office": {
+        "enum": [
+          "oran",
+          "tlemcen"
+        ],
+        "type": "string"
+      },
+      "Date": {
+        "type": "string",
+        "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+        "format": "date"
+      },
+      "Ref": {
+        "type": "string",
+        "pattern": "^SIM-[A-Z0-9]{2,8}(-[A-Z0-9]{1,12}){1,3}$",
+        "maxLength": 30
+      },
+      "Index": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,7}(/[1-9][0-9]{0,5})?$"
+      },
+      "Stage": {
+        "enum": [
+          "ready",
+          "blocked",
+          "registration",
+          "publication",
+          "worksheet",
+          "stale",
+          "done"
+        ],
+        "type": "string"
+      },
+      "Track": {
+        "enum": [
+          "registration",
+          "chahr",
+          "nrg",
+          "press",
+          "fiscal"
+        ],
+        "type": "string"
+      },
+      "ReportKind": {
+        "enum": [
+          "registration",
+          "publication",
+          "chahr",
+          "nrg",
+          "press",
+          "fiscal"
+        ],
+        "type": "string"
+      },
+      "Channels": {
+        "enum": [
+          [
+            "chahr"
+          ],
+          [
+            "chahr",
+            "nrg"
+          ],
+          [
+            "chahr",
+            "press"
+          ],
+          [
+            "chahr",
+            "nrg",
+            "press"
+          ]
+        ]
+      },
+      "Minor": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)$"
+      },
+      "Open": {
+        "type": "object",
+        "required": [
+          "channels",
+          "due",
+          "checked"
+        ],
+        "properties": {
+          "channels": {
+            "$ref": "#/components/schemas/Channels"
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "checked": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Deposit": {
+        "type": "object",
+        "required": [
+          "day",
+          "ref",
+          "desk",
+          "due"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "desk": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 58,
+            "description": "جهة تدريبية تبدأ بحرف. راجع validDest وNFC."
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Return": {
+        "type": "object",
+        "required": [
+          "day",
+          "reason",
+          "due"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 180,
+            "description": "سبب واضح يتضمن حرفًا، دون فراغ حَدي أو محارف تحكّم. يطبّق الخادم المزيد من القيود."
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Record": {
+        "type": "object",
+        "required": [
+          "day",
+          "ref",
+          "index",
+          "due"
+        ],
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "index": {
+            "$ref": "#/components/schemas/Index"
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Review": {
+        "type": "object",
+        "required": [
+          "checked"
+        ],
+        "properties": {
+          "checked": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Advance": {
+        "type": "object",
+        "required": [
+          "checked",
+          "due"
+        ],
+        "properties": {
+          "checked": {
+            "const": true
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Correction": {
+        "type": "object",
+        "required": [
+          "reason",
+          "due"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 180,
+            "description": "سبب واضح يتضمن حرفًا، دون فراغ حَدي أو محارف تحكّم. يطبّق الخادم المزيد من القيود."
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Stop": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 180,
+            "description": "سبب واضح يتضمن حرفًا، دون فراغ حَدي أو محارف تحكّم. يطبّق الخادم المزيد من القيود."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Draft": {
+        "type": "object",
+        "required": [
+          "checked",
+          "due",
+          "paperSha",
+          "ref"
+        ],
+        "properties": {
+          "checked": {
+            "const": true
+          },
+          "due": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "paperSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Register": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "file"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Deposit"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "returned"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Return"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "record"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Record"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "open"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Open"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "withdraw"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Stop"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "correct"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "verify"
+              },
+              "track": {
+                "const": "registration"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Advance"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Publish": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "file"
+              },
+              "track": {
+                "enum": [
+                  "chahr",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Deposit"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "returned"
+              },
+              "track": {
+                "enum": [
+                  "chahr",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Return"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "record"
+              },
+              "track": {
+                "enum": [
+                  "chahr",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Record"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "correct"
+              },
+              "track": {
+                "enum": [
+                  "chahr",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "verify"
+              },
+              "track": {
+                "enum": [
+                  "chahr",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "data": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Advance"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Review"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Work": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "draft"
+              },
+              "track": {
+                "const": "fiscal"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "correct"
+              },
+              "track": {
+                "const": "fiscal"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "track",
+              "data"
+            ],
+            "properties": {
+              "action": {
+                "const": "verify"
+              },
+              "track": {
+                "const": "fiscal"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Review"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Query": {
+        "type": "object",
+        "required": [
+          "kind",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ReportKind"
+          },
+          "from": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Date"
+          }
+        },
+        "additionalProperties": false,
+        "description": "1–366 يومًا مع الطرفين، حسب Africa/Algiers. التسجيل للورقة، ويوم الرد لبقية الكشوف."
+      },
+      "Amounts": {
+        "type": "object",
+        "required": [
+          "price",
+          "fee",
+          "unit",
+          "tva",
+          "stamp",
+          "registration",
+          "publication",
+          "officeTotal",
+          "thirdTotal",
+          "total"
+        ],
+        "properties": {
+          "price": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "tva": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "stamp": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "registration": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "officeTotal": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "thirdTotal": {
+            "$ref": "#/components/schemas/Minor"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Minor"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "schema",
+          "trainingOnly",
+          "seq",
+          "eventSha",
+          "stage",
+          "tag"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXL-RECEIPT/1"
+          },
+          "trainingOnly": {
+            "const": true
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "eventSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          },
+          "tag": {
+            "$ref": "#/components/schemas/Tag"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "schema",
+          "act",
+          "office",
+          "id",
+          "command",
+          "by",
+          "duty",
+          "at",
+          "track",
+          "action",
+          "data",
+          "seq",
+          "sourceSha",
+          "sha",
+          "previous",
+          "origin"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXL-EVENT/1"
+          },
+          "act": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "office": {
+            "$ref": "#/components/schemas/Office"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "command": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "by": {
+            "enum": [
+              "writer",
+              "writer2",
+              "reviewer"
+            ],
+            "type": "string"
+          },
+          "duty": {
+            "enum": [
+              "writer",
+              "reviewer"
+            ],
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "action": {
+            "enum": [
+              "open",
+              "file",
+              "returned",
+              "record",
+              "verify",
+              "correct",
+              "draft",
+              "withdraw"
+            ],
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "sha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "previous": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Source": {
+        "type": "object",
+        "required": [
+          "office",
+          "ref",
+          "act",
+          "caseId",
+          "asset",
+          "ordinal",
+          "revision",
+          "content",
+          "version",
+          "state",
+          "ready",
+          "ledger"
+        ],
+        "properties": {
+          "office": {
+            "$ref": "#/components/schemas/Office"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "act": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "asset": {
+            "enum": [
+              "house",
+              "flat",
+              "land"
+            ],
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "content": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "ledger": {
+            "type": "object",
+            "required": [
+              "seq",
+              "tip",
+              "posted",
+              "pending",
+              "outstanding",
+              "paid",
+              "quote"
+            ],
+            "properties": {
+              "seq": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tip": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Digest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "posted": {
+                "type": "boolean"
+              },
+              "pending": {
+                "$ref": "#/components/schemas/Minor"
+              },
+              "outstanding": {
+                "$ref": "#/components/schemas/Minor"
+              },
+              "paid": {
+                "$ref": "#/components/schemas/Minor"
+              },
+              "quote": {
+                "oneOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Paper": {
+        "type": "object",
+        "required": [
+          "schema",
+          "trainingOnly",
+          "officialForm",
+          "signature",
+          "ordinal",
+          "cycle",
+          "sourceSha",
+          "tip",
+          "sha",
+          "period",
+          "quote",
+          "registration",
+          "publications"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXL-WORK/1"
+          },
+          "trainingOnly": {
+            "const": true
+          },
+          "officialForm": {
+            "const": false
+          },
+          "signature": {
+            "const": false
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "cycle": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "tip": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "sha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$"
+          },
+          "quote": {
+            "type": "object"
+          },
+          "registration": {
+            "type": "object"
+          },
+          "publications": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "File": {
+        "type": "object",
+        "required": [
+          "schema",
+          "trainingOnly",
+          "official",
+          "signature",
+          "source",
+          "sourceSha",
+          "archived",
+          "today",
+          "stamp",
+          "last",
+          "seq",
+          "etag",
+          "cycles",
+          "stage",
+          "holds",
+          "drift",
+          "jobs",
+          "log",
+          "current",
+          "paperReady"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXL-FILE/1"
+          },
+          "trainingOnly": {
+            "const": true
+          },
+          "official": {
+            "const": false
+          },
+          "signature": {
+            "const": false
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "today": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "stamp": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "etag": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "cycles": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          },
+          "holds": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "approval",
+                "proofs",
+                "posting",
+                "balance",
+                "pending",
+                "future"
+              ],
+              "type": "string"
+            }
+          },
+          "drift": {
+            "type": "boolean"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            }
+          },
+          "log": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "maxItems": 240
+          },
+          "current": {
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paperReady": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Paper"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Card": {
+        "type": "object",
+        "required": [
+          "schema",
+          "trainingOnly",
+          "official",
+          "signature",
+          "source",
+          "sourceSha",
+          "archived",
+          "today",
+          "stamp",
+          "last",
+          "seq",
+          "etag",
+          "cycles",
+          "stage",
+          "holds",
+          "drift",
+          "jobs",
+          "jobInfo",
+          "verified",
+          "trackCount"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXL-CARD/1"
+          },
+          "trainingOnly": {
+            "const": true
+          },
+          "official": {
+            "const": false
+          },
+          "signature": {
+            "const": false
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "today": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "stamp": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "etag": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "cycles": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          },
+          "holds": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "approval",
+                "proofs",
+                "posting",
+                "balance",
+                "pending",
+                "future"
+              ],
+              "type": "string"
+            }
+          },
+          "drift": {
+            "type": "boolean"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            }
+          },
+          "jobInfo": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "track",
+                "due",
+                "state"
+              ],
+              "properties": {
+                "track": {
+                  "$ref": "#/components/schemas/Track"
+                },
+                "due": {
+                  "$ref": "#/components/schemas/Date"
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "trackCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "Board": {
+        "type": "object",
+        "required": [
+          "items",
+          "office",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "maxItems": 100
+          },
+          "office": {
+            "$ref": "#/components/schemas/Office"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Reviewed": {
+        "type": "object",
+        "required": [
+          "paper",
+          "workRef",
+          "etag",
+          "day",
+          "seq",
+          "last"
+        ],
+        "properties": {
+          "paper": {
+            "$ref": "#/components/schemas/Paper"
+          },
+          "workRef": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "etag": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "last": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReferenceRow": {
+        "type": "object",
+        "required": [
+          "act",
+          "ref",
+          "asset",
+          "ordinal",
+          "seq",
+          "tip",
+          "sourceSha",
+          "archived",
+          "channel",
+          "desk",
+          "deposit",
+          "filed",
+          "reference",
+          "index",
+          "day",
+          "reviewed",
+          "event"
+        ],
+        "properties": {
+          "act": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "tip": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "channel": {
+            "enum": [
+              "registration",
+              "chahr",
+              "press",
+              "nrg"
+            ],
+            "type": "string"
+          },
+          "desk": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 58,
+            "description": "جهة تدريبية تبدأ بحرف. راجع validDest وNFC."
+          },
+          "deposit": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "filed": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "index": {
+            "$ref": "#/components/schemas/Index"
+          },
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "reviewed": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "event": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          }
+        },
+        "additionalProperties": false
+      },
+      "AmountRow": {
+        "type": "object",
+        "required": [
+          "act",
+          "ref",
+          "asset",
+          "ordinal",
+          "seq",
+          "tip",
+          "sourceSha",
+          "archived",
+          "channel",
+          "desk",
+          "deposit",
+          "filed",
+          "reference",
+          "index",
+          "day",
+          "reviewed",
+          "event",
+          "paperSha",
+          "workRef",
+          "confirmation",
+          "quoteHash",
+          "amounts"
+        ],
+        "properties": {
+          "act": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "tip": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "sourceSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "channel": {
+            "const": "registration"
+          },
+          "desk": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 58,
+            "description": "جهة تدريبية تبدأ بحرف. راجع validDest وNFC."
+          },
+          "deposit": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "filed": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "index": {
+            "$ref": "#/components/schemas/Index"
+          },
+          "day": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "reviewed": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "event": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "paperSha": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "workRef": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "confirmation": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "quoteHash": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "amounts": {
+            "$ref": "#/components/schemas/Amounts"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Period": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "schema",
+              "trainingOnly",
+              "signature",
+              "official",
+              "scope",
+              "office",
+              "asOf",
+              "from",
+              "to",
+              "sha",
+              "count",
+              "kind",
+              "basis",
+              "rows",
+              "totals"
+            ],
+            "properties": {
+              "schema": {
+                "const": "AXL-PERIOD/1"
+              },
+              "trainingOnly": {
+                "const": true
+              },
+              "signature": {
+                "const": false
+              },
+              "official": {
+                "const": false
+              },
+              "scope": {
+                "const": "assigned-only"
+              },
+              "office": {
+                "$ref": "#/components/schemas/Office"
+              },
+              "asOf": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "from": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "to": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "sha": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "kind": {
+                "const": "fiscal"
+              },
+              "basis": {
+                "const": "verified-registration-day"
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AmountRow"
+                },
+                "maxItems": 100
+              },
+              "totals": {
+                "$ref": "#/components/schemas/Amounts"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "schema",
+              "trainingOnly",
+              "signature",
+              "official",
+              "scope",
+              "office",
+              "asOf",
+              "from",
+              "to",
+              "sha",
+              "count",
+              "kind",
+              "basis",
+              "rows",
+              "totals"
+            ],
+            "properties": {
+              "schema": {
+                "const": "AXL-PERIOD/1"
+              },
+              "trainingOnly": {
+                "const": true
+              },
+              "signature": {
+                "const": false
+              },
+              "official": {
+                "const": false
+              },
+              "scope": {
+                "const": "assigned-only"
+              },
+              "office": {
+                "$ref": "#/components/schemas/Office"
+              },
+              "asOf": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "from": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "to": {
+                "$ref": "#/components/schemas/Date"
+              },
+              "sha": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "kind": {
+                "enum": [
+                  "registration",
+                  "chahr",
+                  "publication",
+                  "nrg",
+                  "press"
+                ],
+                "type": "string"
+              },
+              "basis": {
+                "const": "result-day"
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ReferenceRow"
+                },
+                "maxItems": 300
+              },
+              "totals": {
+                "type": "null"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "trace",
+          "fields"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "trace": {
+            "type": "string"
+          },
+          "fields": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

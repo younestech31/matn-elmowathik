@@ -1,0 +1,440 @@
+TAP version 13
+# Subtest: sale templates are distinct, well formed and pin their sources
+ok 1 - sale templates are distinct, well formed and pin their sources
+  ---
+  duration_ms: 10.076574
+  ...
+# Subtest: two people with equal names have distinct roles, versions and shares
+ok 2 - two people with equal names have distinct roles, versions and shares
+  ---
+  duration_ms: 1.067156
+  ...
+# Subtest: integer fraction algebra and invalid shares
+ok 3 - integer fraction algebra and invalid shares
+  ---
+  duration_ms: 0.814834
+  ...
+# Subtest: Arabic digits and centimes normalized without floats
+ok 4 - Arabic digits and centimes normalized without floats
+  ---
+  duration_ms: 0.261706
+  ...
+# Subtest: zero, invalid calendar day and reversed delivery fail readiness not draft
+ok 5 - zero, invalid calendar day and reversed delivery fail readiness not draft
+  ---
+  duration_ms: 9.469084
+  ...
+# Subtest: A: a single non-empty proposal updates three linked occurrences not its namesake
+ok 6 - A: a single non-empty proposal updates three linked occurrences not its namesake
+  ---
+  duration_ms: 2.403432
+  ...
+# Subtest: B and C: order-independent conflict; no unrelated value is applied
+ok 7 - B and C: order-independent conflict; no unrelated value is applied
+  ---
+  duration_ms: 1.147792
+  ...
+# Subtest: matching numerics coalesce; clearing is explicit and atomic
+ok 8 - matching numerics coalesce; clearing is explicit and atomic
+  ---
+  duration_ms: 6.809362
+  ...
+# Subtest: reject wrong key for known slot; stable slot may move, not be reused twice
+ok 9 - reject wrong key for known slot; stable slot may move, not be reused twice
+  ---
+  duration_ms: 4.874389
+  ...
+# Subtest: a fresh slot can reference an existing field without changing party data
+ok 10 - a fresh slot can reference an existing field without changing party data
+  ---
+  duration_ms: 2.232261
+  ...
+# Subtest: protected clause cannot be moved, removed, retitled or unlocked
+ok 11 - protected clause cannot be moved, removed, retitled or unlocked
+  ---
+  duration_ms: 3.151483
+  ...
+# Subtest: server owns model identity, metadata, generators and field definitions
+ok 12 - server owns model identity, metadata, generators and field definitions
+  ---
+  duration_ms: 6.154695
+  ...
+# Subtest: empty text, orphan field and raw braces cannot pass review
+ok 13 - empty text, orphan field and raw braces cannot pass review
+  ---
+  duration_ms: 4.280016
+  ...
+# Subtest: clause move and field update diff show semantic changes
+ok 14 - clause move and field update diff show semantic changes
+  ---
+  duration_ms: 2.496496
+  ...
+# Subtest: normalization, key sorting, ordered arrays and integer profile
+ok 15 - normalization, key sorting, ordered arrays and integer profile
+  ---
+  duration_ms: 2.197944
+  ...
+# Subtest: document transport controls and text boundaries
+ok 16 - document transport controls and text boundaries
+  ---
+  duration_ms: 3.161049
+  ...
+# Subtest: restore rehydrates the old projection and pins under its own digest
+ok 17 - restore rehydrates the old projection and pins under its own digest
+  ---
+  duration_ms: 3.539824
+  ...
+# Subtest: reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+ok 18 - reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+  ---
+  duration_ms: 9.709925
+  ...
+# Subtest: replay recorded input vectors A/B/C on a two-key demonstration
+ok 19 - replay recorded input vectors A/B/C on a two-key demonstration
+  ---
+  duration_ms: 2.189062
+  ...
+# Subtest: co-owned sale fractions are pinned projections, not arbitrary editable labels
+ok 20 - co-owned sale fractions are pinned projections, not arbitrary editable labels
+  ---
+  duration_ms: 3.018456
+  ...
+# Subtest: Portable proposal uses structural placeholders, not file values or identities; it can bind to a new property
+ok 21 - Portable proposal uses structural placeholders, not file values or identities; it can bind to a new property
+  ---
+  duration_ms: 25.182217
+  ...
+# Subtest: Co-owner references are abstracted only for complete ordered name and share groups, independent of namesakes
+ok 22 - Co-owner references are abstracted only for complete ordered name and share groups, independent of namesakes
+  ---
+  duration_ms: 3.111453
+  ...
+# Subtest: Reject protected sections, edition-only and mandate-only keys, and typed pseudo-tokens instead of leaking a literal
+ok 23 - Reject protected sections, edition-only and mandate-only keys, and typed pseudo-tokens instead of leaking a literal
+  ---
+  duration_ms: 2.163449
+  ...
+# Subtest: Known values in free title or text block proposals, including split bold runs, folded Arabic and localised digits
+ok 24 - Known values in free title or text block proposals, including split bold runs, folded Arabic and localised digits
+  ---
+  duration_ms: 3.435696
+  ...
+# Subtest: Re-proposing a linked snippet keeps bold bindings and the original condition without the release or occurrence IDs
+ok 25 - Re-proposing a linked snippet keeps bold bindings and the original condition without the release or occurrence IDs
+  ---
+  duration_ms: 6.998335
+  ...
+# Subtest: Synthetic G01 · أساس صفري
+ok 26 - Synthetic G01 · أساس صفري
+  ---
+  duration_ms: 15.369707
+  ...
+# Subtest: Synthetic G02 · قيمة عادية
+ok 27 - Synthetic G02 · قيمة عادية
+  ---
+  duration_ms: 5.791817
+  ...
+# Subtest: Synthetic G03 · دون الحد الأدنى
+ok 28 - Synthetic G03 · دون الحد الأدنى
+  ---
+  duration_ms: 2.786063
+  ...
+# Subtest: Synthetic G04 · عند الحد الأدنى
+ok 29 - Synthetic G04 · عند الحد الأدنى
+  ---
+  duration_ms: 4.172691
+  ...
+# Subtest: Synthetic G05 · فوق الحد الأدنى
+ok 30 - Synthetic G05 · فوق الحد الأدنى
+  ---
+  duration_ms: 2.602624
+  ...
+# Subtest: Synthetic G06 · قبل تغيّر الشريحة
+ok 31 - Synthetic G06 · قبل تغيّر الشريحة
+  ---
+  duration_ms: 2.85356
+  ...
+# Subtest: Synthetic G07 · عند تغيّر الشريحة
+ok 32 - Synthetic G07 · عند تغيّر الشريحة
+  ---
+  duration_ms: 3.378396
+  ...
+# Subtest: Synthetic G08 · بعد تغيّر الشريحة
+ok 33 - Synthetic G08 · بعد تغيّر الشريحة
+  ---
+  duration_ms: 2.485437
+  ...
+# Subtest: Synthetic G09 · عند السقف
+ok 34 - Synthetic G09 · عند السقف
+  ---
+  duration_ms: 2.590887
+  ...
+# Subtest: Synthetic G10 · بعد السقف
+ok 35 - Synthetic G10 · بعد السقف
+  ---
+  duration_ms: 3.072783
+  ...
+# Subtest: Synthetic G11 · رسم تابع
+ok 36 - Synthetic G11 · رسم تابع
+  ---
+  duration_ms: 3.796447
+  ...
+# Subtest: Synthetic G12 · كسور التقريب
+ok 37 - Synthetic G12 · كسور التقريب
+  ---
+  duration_ms: 2.848529
+  ...
+# Subtest: Synthetic G13 · إعفاء مثبت
+ok 38 - Synthetic G13 · إعفاء مثبت
+  ---
+  duration_ms: 2.391472
+  ...
+# Subtest: Synthetic G14 · إعفاء غير مثبت
+ok 39 - Synthetic G14 · إعفاء غير مثبت
+  ---
+  duration_ms: 1.831841
+  ...
+# Subtest: Synthetic G15 · مبلغ ثابت
+ok 40 - Synthetic G15 · مبلغ ثابت
+  ---
+  duration_ms: 2.269434
+  ...
+# Subtest: Synthetic G16 · نسخ متعددة
+ok 41 - Synthetic G16 · نسخ متعددة
+  ---
+  duration_ms: 2.754523
+  ...
+# Subtest: Synthetic G17 · وحدة بلا سعر
+ok 42 - Synthetic G17 · وحدة بلا سعر
+  ---
+  duration_ms: 4.723675
+  ...
+# Subtest: Synthetic G18 · اليوم السابق للتغيير
+ok 43 - Synthetic G18 · اليوم السابق للتغيير
+  ---
+  duration_ms: 3.178736
+  ...
+# Subtest: Synthetic G19 · يوم التغيير
+ok 44 - Synthetic G19 · يوم التغيير
+  ---
+  duration_ms: 2.325518
+  ...
+# Subtest: Synthetic G20 · تداخل أو غياب قاعدة
+ok 45 - Synthetic G20 · تداخل أو غياب قاعدة
+  ---
+  duration_ms: 2.420083
+  ...
+# Subtest: Centimes: decimal grammar, full domain, round-trip beyond Number.MAX_SAFE_INTEGER
+ok 46 - Centimes: decimal grammar, full domain, round-trip beyond Number.MAX_SAFE_INTEGER
+  ---
+  duration_ms: 0.362765
+  ...
+# Subtest: Exact DZD, AR dual/plural/centimes and FR plurals, conjunctions, million de
+ok 47 - Exact DZD, AR dual/plural/centimes and FR plurals, conjunctions, million de
+  ---
+  duration_ms: 0.54139
+  ...
+# Subtest: Effective date is calendar-checked and intervals are half-open; no fallback
+ok 48 - Effective date is calendar-checked and intervals are half-open; no fallback
+  ---
+  duration_ms: 0.257419
+  ...
+# Subtest: Closed schema: reject free code, cycles, bogus tiers, untrusted ref, wrong authority and bucket
+ok 49 - Closed schema: reject free code, cycles, bogus tiers, untrusted ref, wrong authority and bucket
+  ---
+  duration_ms: 1.237696
+  ...
+# Subtest: Missing lab unit price also fails closed; zero price not substituted
+ok 50 - Missing lab unit price also fails closed; zero price not substituted
+  ---
+  duration_ms: 3.772422
+  ...
+# Subtest: No UI price override, date override, fake digest, 51 units, bad type or role
+ok 51 - No UI price override, date override, fake digest, 51 units, bad type or role
+  ---
+  duration_ms: 14.177607
+  ...
+# Subtest: Pinned post requires explicit confirmation and current quote+head; unique per act
+ok 52 - Pinned post requires explicit confirmation and current quote+head; unique per act
+  ---
+  duration_ms: 10.822509
+  ...
+# Subtest: Cash 4,000 → pending 6,000 → rejected → replacement transfer → cleared → independent reversal
+ok 53 - Cash 4,000 → pending 6,000 → rejected → replacement transfer → cleared → independent reversal
+  ---
+  duration_ms: 41.327339
+  ...
+# Subtest: Hashed journal replay rejects prior byte changes, truncation in the middle, and rehashed bogus splits
+ok 54 - Hashed journal replay rejects prior byte changes, truncation in the middle, and rehashed bogus splits
+  ---
+  duration_ms: 7.65815
+  ...
+# Subtest: Pending can settle after cash reversal, retains original allocation, reservations stay separate
+ok 55 - Pending can settle after cash reversal, retains original allocation, reservations stay separate
+  ---
+  duration_ms: 13.164072
+  ...
+# Subtest: No ambiguous cash ref, pending without due, floating amount, premature settlement or stale duplicate
+ok 56 - No ambiguous cash ref, pending without due, floating amount, premature settlement or stale duplicate
+  ---
+  duration_ms: 11.54493
+  ...
+# Subtest: 250 deterministic incremental amounts: sums equal buckets; no decreasing totals and no floating point
+ok 57 - 250 deterministic incremental amounts: sums equal buckets; no decreasing totals and no floating point
+  ---
+  duration_ms: 16.719832
+  ...
+# Subtest: Signed statement: Algiers local midnight, period selection, reversal on another day, omitted pending
+ok 58 - Signed statement: Algiers local midnight, period selection, reversal on another day, omitted pending
+  ---
+  duration_ms: 14.691196
+  ...
+# Subtest: Payment card and words projection use the same amounts as the sealed event prefix
+ok 59 - Payment card and words projection use the same amounts as the sealed event prefix
+  ---
+  duration_ms: 14.248545
+  ...
+# Subtest: Audit bundle without names or source CDM reproduces historical receipt and current card offline
+ok 60 - Audit bundle without names or source CDM reproduces historical receipt and current card offline
+  ---
+  duration_ms: 25.900803
+  ...
+# Subtest: Audit verifier rejects a modified ledger, rehashed projection, duplicate key and truncated suffix against a held pin
+ok 61 - Audit verifier rejects a modified ledger, rehashed projection, duplicate key and truncated suffix against a held pin
+  ---
+  duration_ms: 14.834046
+  ...
+# Subtest: Offline cross-check of the matching statement rows, counterentry, sums and end-of-ledger proof
+ok 62 - Offline cross-check of the matching statement rows, counterentry, sums and end-of-ledger proof
+  ---
+  duration_ms: 14.951967
+  ...
+# Subtest: Arabic disambiguates 101 or 202 groups of thousands and millions; malformed tariff records rejected
+ok 63 - Arabic disambiguates 101 or 202 groups of thousands and millions; malformed tariff records rejected
+  ---
+  duration_ms: 0.464178
+  ...
+# Subtest: 3 property classes × 4 capacity scenarios: released templates always expand into distinct typed field references
+ok 64 - 3 property classes × 4 capacity scenarios: released templates always expand into distinct typed field references
+  ---
+  duration_ms: 48.620844
+  ...
+# Subtest: Unfinished recipes may be drafts only; no markup, broken braces, unsupported condition, missing required core token or unbalanced bold
+ok 65 - Unfinished recipes may be drafts only; no markup, broken braces, unsupported condition, missing required core token or unbalanced bold
+  ---
+  duration_ms: 5.661593
+  ...
+# Subtest: Extra fields: reserved ids, duplicate labels, duplicate keys and fields used only in conditional sections are rejected
+ok 66 - Extra fields: reserved ids, duplicate labels, duplicate keys and fields used only in conditional sections are rejected
+  ---
+  duration_ms: 1.548253
+  ...
+# Subtest: Independent publishing: author only, compare seq and event digest, no-op does not grow journal; reason mandatory for return
+ok 67 - Independent publishing: author only, compare seq and event digest, no-op does not grow journal; reason mandatory for return
+  ---
+  duration_ms: 2.972997
+  ...
+# Subtest: Immutable V1 execution after V2 publication: old content, role links, SHA-256, conditional text and DOCX bytes unchanged
+ok 68 - Immutable V1 execution after V2 publication: old content, role links, SHA-256, conditional text and DOCX bytes unchanged
+  ---
+  duration_ms: 24.199221
+  ...
+# Subtest: Publication is bound to a single office, exact snapshot and renderer profile
+ok 69 - Publication is bound to a single office, exact snapshot and renderer profile
+  ---
+  duration_ms: 1.502155
+  ...
+# Subtest: Template overrides: mandatory delivery, mandatory plan, typed integer and conditional representation; fractional value blocked
+ok 70 - Template overrides: mandatory delivery, mandatory plan, typed integer and conditional representation; fractional value blocked
+  ---
+  duration_ms: 6.074406
+  ...
+# Subtest: Protected authority and edition metadata, relations, references and system locks cannot be altered through PUT
+ok 71 - Protected authority and edition metadata, relations, references and system locks cannot be altered through PUT
+  ---
+  duration_ms: 7.996656
+  ...
+# Subtest: Representative has a separate version, principal name is preserved, changed power reference creates new mandate but not a new identity
+ok 72 - Representative has a separate version, principal name is preserved, changed power reference creates new mandate but not a new identity
+  ---
+  duration_ms: 7.005487
+  ...
+# Subtest: Up to five sellers plus a buyer can be represented separately; namesakes are not merged, agent has no ownership share
+ok 73 - Up to five sellers plus a buyer can be represented separately; namesakes are not merged, agent has no ownership share
+  ---
+  duration_ms: 11.92565
+  ...
+# Subtest: Entity representation cannot be skipped, role-specific scope, withdrawal, pending status and dates block Word even when a check is claimed
+ok 74 - Entity representation cannot be skipped, role-specific scope, withdrawal, pending status and dates block Word even when a check is claimed
+  ---
+  duration_ms: 24.905114
+  ...
+# Subtest: Effective checks use the newest verdict per role, revision and dossier generation
+ok 75 - Effective checks use the newest verdict per role, revision and dossier generation
+  ---
+  duration_ms: 0.393726
+  ...
+# Subtest: 12 training clauses × 12 form scenarios: eligibility, reasons, slot ownership, duplicate prevention and mandatory protected ending
+ok 76 - 12 training clauses × 12 form scenarios: eligibility, reasons, slot ownership, duplicate prevention and mandatory protected ending
+  ---
+  duration_ms: 220.977035
+  ...
+# Subtest: Inserted library section is editable but its source cannot be forged, and its linked text follows the contract
+ok 77 - Inserted library section is editable but its source cannot be forged, and its linked text follows the contract
+  ---
+  duration_ms: 13.83
+  ...
+# Subtest: Value compatibility: Arabic and Persian digits, grouped amounts, centimes, minimum and maximum sale price
+ok 78 - Value compatibility: Arabic and Persian digits, grouped amounts, centimes, minimum and maximum sale price
+  ---
+  duration_ms: 7.85434
+  ...
+# Subtest: Value compatibility: placeholder round trip, no rendered price in fresh template, unresolved references refused
+ok 79 - Value compatibility: placeholder round trip, no rendered price in fresh template, unresolved references refused
+  ---
+  duration_ms: 3.59754
+  ...
+# Subtest: Value compatibility: a pinned Word snapshot stays immutable after a price change; stale and incomplete inputs fail
+ok 80 - Value compatibility: a pinned Word snapshot stays immutable after a price change; stale and incomplete inputs fail
+  ---
+  duration_ms: 4.108426
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 80
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1921.03783
+# start of coverage report
+# --------------------------------------------------------------------------------
+# file                    | line % | branch % | funcs % | uncovered lines
+# --------------------------------------------------------------------------------
+# domain/amount.mjs       | 100.00 |    98.23 |  100.00 | 
+# domain/authority.mjs    | 100.00 |   100.00 |  100.00 | 
+# domain/canonical.cjs    | 100.00 |    91.67 |  100.00 | 
+# domain/core.cjs         |  97.30 |    74.67 |   98.55 | 5 69-74 122-125 261 333
+# domain/digest.cjs       | 100.00 |   100.00 |  100.00 | 
+# domain/document.mjs     | 100.00 |    90.48 |   96.72 | 
+# domain/docx.cjs         |  99.32 |    96.23 |   94.12 | 5
+# domain/engine.mjs       |  98.25 |    94.59 |  100.00 | 198-202
+# domain/finance.mjs      | 100.00 |    99.38 |  100.00 | 
+# domain/mandates.mjs     | 100.00 |    93.65 |   94.29 | 
+# domain/paper.mjs        | 100.00 |   100.00 |  100.00 | 
+# domain/statement.mjs    | 100.00 |    95.83 |  100.00 | 
+# domain/studio.mjs       |  97.75 |    92.40 |   90.32 | 72-78 201-206 381-382
+# domain/tariffs.mjs      | 100.00 |   100.00 |  100.00 | 
+# tests/domain.test.mjs   | 100.00 |   100.00 |  100.00 | 
+# tests/extract.test.mjs  | 100.00 |   100.00 |  100.00 | 
+# tests/finance.test.mjs  | 100.00 |   100.00 |  100.00 | 
+# tests/studio.test.mjs   | 100.00 |   100.00 |  100.00 | 
+# tests/values.test.mjs   | 100.00 |   100.00 |  100.00 | 
+# tools/check-finance.mjs |  30.99 |    66.67 |   20.00 | 13 17-19 26-63 65-71
+# tools/inspect-axf.mjs   | 100.00 |    96.55 |  100.00 | 
+# web/extract.mjs         | 100.00 |    88.61 |   90.00 | 
+# --------------------------------------------------------------------------------
+# all files               |  98.33 |    93.61 |   97.62 |
+# --------------------------------------------------------------------------------
+# end of coverage report

@@ -1,0 +1,9 @@
+{
+  "name": "actanext-matn-contract-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline design checks only, no web service",
+  "engines": {"node": ">=20"},
+  "scripts": {"test":"node --test tests/mapping.test.cjs tests/database.test.mjs"},
+  "devDependencies": {"@electric-sql/pglite": "0.3.15"}
+}

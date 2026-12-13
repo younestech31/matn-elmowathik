@@ -1,0 +1,108 @@
+{
+  "node": "v20.20.2",
+  "tests": 80,
+  "scope": "JS domain tests only, not PHP, UI, DB, auth pathways or combined coverage",
+  "percentByFile": {
+    "domain/amount.mjs": {
+      "lines": 100.0,
+      "branches": 98.23,
+      "functions": 100.0
+    },
+    "domain/authority.mjs": {
+      "lines": 100.0,
+      "branches": 100.0,
+      "functions": 100.0
+    },
+    "domain/canonical.cjs": {
+      "lines": 100.0,
+      "branches": 91.67,
+      "functions": 100.0
+    },
+    "domain/core.cjs": {
+      "lines": 97.3,
+      "branches": 74.67,
+      "functions": 98.55
+    },
+    "domain/digest.cjs": {
+      "lines": 100.0,
+      "branches": 100.0,
+      "functions": 100.0
+    },
+    "domain/document.mjs": {
+      "lines": 100.0,
+      "branches": 90.48,
+      "functions": 96.72
+    },
+    "domain/docx.cjs": {
+      "lines": 99.32,
+      "branches": 96.23,
+      "functions": 94.12
+    },
+    "domain/engine.mjs": {
+      "lines": 98.25,
+      "branches": 94.59,
+      "functions": 100.0
+    },
+    "domain/finance.mjs": {
+      "lines": 100.0,
+      "branches": 99.38,
+      "functions": 100.0
+    },
+    "domain/mandates.mjs": {
+      "lines": 100.0,
+      "branches": 93.65,
+      "functions": 94.29
+    },
+    "domain/paper.mjs": {
+      "lines": 100.0,
+      "branches": 100.0,
+      "functions": 100.0
+    },
+    "domain/statement.mjs": {
+      "lines": 100.0,
+      "branches": 95.83,
+      "functions": 100.0
+    },
+    "domain/studio.mjs": {
+      "lines": 97.75,
+      "branches": 92.4,
+      "functions": 90.32
+    },
+    "domain/tariffs.mjs": {
+      "lines": 100.0,
+      "branches": 100.0,
+      "functions": 100.0
+    },
+    "tools/check-finance.mjs": {
+      "lines": 30.99,
+      "branches": 66.67,
+      "functions": 20.0
+    },
+    "tools/inspect-axf.mjs": {
+      "lines": 100.0,
+      "branches": 96.55,
+      "functions": 100.0
+    },
+    "web/extract.mjs": {
+      "lines": 100.0,
+      "branches": 88.61,
+      "functions": 90.0
+    }
+  },
+  "lineGate70": [
+    "domain/amount.mjs",
+    "domain/authority.mjs",
+    "domain/canonical.cjs",
+    "domain/core.cjs",
+    "domain/digest.cjs",
+    "domain/document.mjs",
+    "domain/docx.cjs",
+    "domain/engine.mjs",
+    "domain/finance.mjs",
+    "domain/mandates.mjs",
+    "domain/paper.mjs",
+    "domain/statement.mjs",
+    "domain/studio.mjs",
+    "domain/tariffs.mjs"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "trainingOnly": true,
+  "currency": "DZD",
+  "office": "oran",
+  "zone": "Africa/Algiers",
+  "from": "2026-11-14",
+  "to": "2026-12-13",
+  "method": "transfer",
+  "rows": [
+    {
+      "dossier": "f_cbeab761fceab0457eecd265",
+      "ref": "ACT-2026-0014",
+      "actId": "act_63ed5a19f9eb07552902311e",
+      "day": "2026-12-13",
+      "at": "2026-12-13T00:52:07+00:00",
+      "seq": 11,
+      "by": "reviewer",
+      "method": "transfer",
+      "receiptNo": "RV-ORAN-2026-0014-011",
+      "against": "RC-ORAN-2026-0014-010",
+      "amount": "-600000",
+      "officeMinor": "-85000",
+      "thirdMinor": "-515000",
+      "sha": "1a0be8b948eaaa8cbbe0ba61a38b023f71f0cd304e075b17bc409cf3712f1622"
+    },
+    {
+      "dossier": "f_cbeab761fceab0457eecd265",
+      "ref": "ACT-2026-0014",
+      "actId": "act_63ed5a19f9eb07552902311e",
+      "day": "2026-12-13",
+      "at": "2026-12-13T00:52:02+00:00",
+      "seq": 10,
+      "by": "writer",
+      "method": "transfer",
+      "receiptNo": "RC-ORAN-2026-0014-010",
+      "against": null,
+      "amount": "600000",
+      "officeMinor": "85000",
+      "thirdMinor": "515000",
+      "sha": "7ce9721d6c01f10cab7edfed3f4be720c4bc36e486f70b5270b624ae02423ade"
+    }
+  ],
+  "sums": {
+    "gross": "600000",
+    "reversed": "600000",
+    "net": "0",
+    "office": "0",
+    "third": "0"
+  },
+  "sha": "2202292b85ed585495e71c8d57ab3f6dc4fe8aff59faac4061c0d2dfcdfa5692"
+}

@@ -1,0 +1,176 @@
+
+> actanext-matn-office@0.2.0 test
+> node --test tests/domain.test.mjs
+
+TAP version 13
+# Subtest: sale templates are distinct, well formed and pin their sources
+ok 1 - sale templates are distinct, well formed and pin their sources
+  ---
+  duration_ms: 15.730882
+  ...
+# Subtest: two people with equal names have distinct roles, versions and shares
+ok 2 - two people with equal names have distinct roles, versions and shares
+  ---
+  duration_ms: 0.829126
+  ...
+# Subtest: integer fraction algebra and invalid shares
+ok 3 - integer fraction algebra and invalid shares
+  ---
+  duration_ms: 0.644438
+  ...
+# Subtest: Arabic digits and centimes normalized without floats
+ok 4 - Arabic digits and centimes normalized without floats
+  ---
+  duration_ms: 0.238528
+  ...
+# Subtest: zero, invalid calendar day and reversed delivery fail readiness not draft
+ok 5 - zero, invalid calendar day and reversed delivery fail readiness not draft
+  ---
+  duration_ms: 9.936558
+  ...
+# Subtest: A: a single non-empty proposal updates three linked occurrences not its namesake
+ok 6 - A: a single non-empty proposal updates three linked occurrences not its namesake
+  ---
+  duration_ms: 2.288301
+  ...
+# Subtest: B and C: order-independent conflict; no unrelated value is applied
+ok 7 - B and C: order-independent conflict; no unrelated value is applied
+  ---
+  duration_ms: 1.019773
+  ...
+# Subtest: matching numerics coalesce; clearing is explicit and atomic
+ok 8 - matching numerics coalesce; clearing is explicit and atomic
+  ---
+  duration_ms: 5.636999
+  ...
+# Subtest: reject wrong key for known slot; stable slot may move, not be reused twice
+ok 9 - reject wrong key for known slot; stable slot may move, not be reused twice
+  ---
+  duration_ms: 4.213855
+  ...
+# Subtest: a fresh slot can reference an existing field without changing party data
+ok 10 - a fresh slot can reference an existing field without changing party data
+  ---
+  duration_ms: 2.877074
+  ...
+# Subtest: protected clause cannot be moved, removed, retitled or unlocked
+ok 11 - protected clause cannot be moved, removed, retitled or unlocked
+  ---
+  duration_ms: 8.532346
+  ...
+# Subtest: server owns model identity, metadata, generators and field definitions
+ok 12 - server owns model identity, metadata, generators and field definitions
+  ---
+  duration_ms: 7.094201
+  ...
+# Subtest: empty text, orphan field and raw braces cannot pass review
+ok 13 - empty text, orphan field and raw braces cannot pass review
+  ---
+  duration_ms: 4.152127
+  ...
+# Subtest: clause move and field update diff show semantic changes
+ok 14 - clause move and field update diff show semantic changes
+  ---
+  duration_ms: 3.314715
+  ...
+# Subtest: normalization, key sorting, ordered arrays and integer profile
+ok 15 - normalization, key sorting, ordered arrays and integer profile
+  ---
+  duration_ms: 2.225447
+  ...
+# Subtest: document transport controls and text boundaries
+ok 16 - document transport controls and text boundaries
+  ---
+  duration_ms: 3.382566
+  ...
+# Subtest: restore rehydrates the old projection and pins under its own digest
+ok 17 - restore rehydrates the old projection and pins under its own digest
+  ---
+  duration_ms: 7.22482
+  ...
+# Subtest: reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+ok 18 - reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+  ---
+  duration_ms: 15.871273
+  ...
+# Subtest: replay recorded input vectors A/B/C on a two-key demonstration
+ok 19 - replay recorded input vectors A/B/C on a two-key demonstration
+  ---
+  duration_ms: 7.304756
+  ...
+# Subtest: co-owned sale fractions are pinned projections, not arbitrary editable labels
+ok 20 - co-owned sale fractions are pinned projections, not arbitrary editable labels
+  ---
+  duration_ms: 6.592231
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 395.821026
+CREATE ROLE
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":94,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"sha256OrderedLeaves":"0edcdda3c6fbf7028aba2bbf32f4740dae6918105069182c4643e23fc5020470"}
+OK 01 Unauthenticated access, duplicate escaped JSON keys, non-profile numbers and NUL rejected
+OK 02 Two offices, active demo members, manifests, mandatory RLS and empty default scope
+OK 03 Replay create, different intent blocked and cross-file visibility absent
+OK 04 Intake version conflict, mismatched model, invalid shares and second act rejected
+OK 05 Two sellers with the same name, exact 1/3 + 2/3, three distinct party-version links
+OK 06 Strong If-Match enforced; read and no-op write add no revision
+OK 07 Protected clause, forged trust flag and repeated occurrence id cannot be persisted
+OK 08 Conflicting batch B/C rejected atomically in both orders
+OK 09 Required proof withdrawal blocks submission; detached item no longer downloadable
+OK 10 A: save despite missing evidence, linked changes, retry after lost reply and projection consistency
+OK 11 Revocation enforced even before replay; read-only grant never permits writing
+OK 12 Actual synthetic PNG ingress, MIME filtering, file ACL, byte hash and revalidation
+OK 13 Two observed simultaneous PostgreSQL writers from one head → one 200, one 412
+OK 14 Two observed simultaneous equivalent requests → one change and one immutable receipt
+OK 15 Injected receipt failure rolls back head, revision, projection, audit and outbox
+OK 16 Retry after rollback; append-only restore with older content digest, no history rewrite
+OK 17 Frozen review, writer self-approval refused, stale state refused, revision-bound comment and no final output
+OK 18 Pinned Word r7 executed after head r8: all 14 body paragraphs, XML, CRC, footer, RTL, hash and ACL
+OK 19 Artifact reuse and worker re-authorization after withdrawal, then controlled retry
+OK 20 Independent acceptance, explicit reopening, archive lock and return
+OK 21 Immutable revisions, decisions and audit events, one outbox item per event
+OK 22 Second office repeats missing proof, stale edit, revocation, review, acceptance, Word and reverse isolation
+OK 23 Logout invalidates server session
+23 groups passed
+{"sameLedgerAndArtifacts":true,"replayedSessions":0,"sourceAndRestored":{"offices":2,"files":18,"events":140,"revisions":32,"reviewDecisions":8,"attachments":44,"word":3,"sha256OrderedLeaves":"f02e0948a173f933fc158f665da4e5955484f1745b0512a99ce02706edf25869"}}
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":94,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"sha256OrderedLeaves":"873724ab4f0179a1d9b17c5a26e9a1510c98d3b781ff3cf6808cdc51cc2c539b"}
+PASS 01 Dashboard, notification queue, combined file filters and empty state
+PASS 02 Role directory, archive, activity, team, help and a 6-clause template preview
+PASS 03 Create: equal names, unequal exact shares, Arabic money/area and distinct party identities
+PASS 04 Focus and autosave: changing one name refreshes three slots, survives reopening, preserves namesake
+PASS 05 Conflicting batch visibly blocked, manual second choice and independent field committed atomically
+PASS 06 Tiptap multiline Arabic, bold and atomic insertion at the caret
+PASS 07 Chromium clipboard: copy allocates a fresh occurrence; cut/move retains uid through save/reload
+PASS 08 Plain-text-only external paste, clause add/move, undo/redo and protected closing clause
+PASS 09 Missing-proof gate and issue navigation, add/withdraw/reattach then server readiness
+PASS 10 Real download equals preview paragraphs incl. inserted bold, newline, Latin and XML characters; ordinary browser PDF emitted
+PASS 11 First committed HTTP reply deliberately lost: same key/tag/body retried, only one revision
+PASS 12 Two separate browser identities, stale 412, local snapshot download, explicit merge and durable choices
+PASS 13 Compare two saved editions; restoration appends and preserves provenance
+PASS 14 Send, read-only lock, role switching, pinned comment, return with reason, amend, approve
+PASS 15 Reader grant, audit details and switching office clears restricted search and file view
+PASS 16 Mobile navigation, token → drawer → edit → save → reload
+PASS 17 A delayed refresh cannot replace typing made while the document GET was pending
+PASS 18 New typing during an acknowledged-but-held PUT is saved in order with both fields and no duplication
+PASS 19 A late Word download cannot be dispatched with the reference of a different dossier
+PASS 20 An Oran workspace response arriving after the switch to Tlemcen cannot repopulate account or search
+PASS 21 No third-party requests, unexpected HTTP responses, uncaught exceptions or other console errors
+BROWSER PASS 21 140
+{"offices":2,"files":17,"events":128,"revisions":39,"reviewDecisions":7,"attachments":41,"word":2,"sha256OrderedLeaves":"ae798e8a598c7e7db2dfb08c6054134e383d108a152930bb3bf1119230a94a86"}
+PASS 1 Standalone file URL, seeded accounts and live Tiptap atoms
+PASS 2 Local IndexedDB persistence after reload
+PASS 3 Two local tabs compare a stale edit without implicit replacement
+PASS 4 Offline AXJ digest verified by Node; identical DOCX bytes
+PASS 5 Demo reviewer switch and approval lock
+PASS 6 Complete local intake, required samples and draft creation
+PASS 7 Opaque allow-scripts frame falls back to labelled RAM session and can edit
+PASS 8 No remote resources, network calls or page exceptions
+Acceptance complete. This run wrote local artifacts under qa/.

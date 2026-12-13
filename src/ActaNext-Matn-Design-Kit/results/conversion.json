@@ -1,0 +1,72 @@
+{
+  "sale": {
+    "version": 2,
+    "clauses": 6,
+    "fields": 8,
+    "slots": 12,
+    "sourceErrors": 0,
+    "sameArabicRuns": true,
+    "requiresReview": [
+      "MISSING_TEMPLATE_APPROVAL",
+      "ROLES_NOT_INFERRED",
+      "FRENCH_NOT_GENERATED",
+      "DRAFT_ONLY"
+    ]
+  },
+  "rent": {
+    "version": 2,
+    "clauses": 5,
+    "fields": 7,
+    "slots": 9,
+    "sourceErrors": 7,
+    "sameArabicRuns": true,
+    "requiresReview": [
+      "MISSING_TEMPLATE_APPROVAL",
+      "ROLES_NOT_INFERRED",
+      "FRENCH_NOT_GENERATED",
+      "DRAFT_ONLY"
+    ]
+  },
+  "debt": {
+    "version": 2,
+    "clauses": 4,
+    "fields": 5,
+    "slots": 7,
+    "sourceErrors": 5,
+    "sameArabicRuns": true,
+    "requiresReview": [
+      "MISSING_TEMPLATE_APPROVAL",
+      "ROLES_NOT_INFERRED",
+      "FRENCH_NOT_GENERATED",
+      "DRAFT_ONLY"
+    ]
+  },
+  "blank": {
+    "version": 2,
+    "clauses": 1,
+    "fields": 0,
+    "slots": 0,
+    "sourceErrors": 1,
+    "sameArabicRuns": true,
+    "requiresReview": [
+      "MISSING_TEMPLATE_APPROVAL",
+      "ROLES_NOT_INFERRED",
+      "FRENCH_NOT_GENERATED",
+      "DRAFT_ONLY"
+    ]
+  },
+  "lab": {
+    "version": 2,
+    "clauses": 3,
+    "fields": 2,
+    "slots": 4,
+    "sourceErrors": 0,
+    "sameArabicRuns": true,
+    "requiresReview": [
+      "MISSING_TEMPLATE_APPROVAL",
+      "ROLES_NOT_INFERRED",
+      "FRENCH_NOT_GENERATED",
+      "DRAFT_ONLY"
+    ]
+  }
+}

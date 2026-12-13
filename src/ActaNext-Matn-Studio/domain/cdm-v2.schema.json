@@ -1,0 +1,578 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActaNext / Matn CDM 2 — training sale profile",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "ref",
+    "title",
+    "testOnly",
+    "templateVersionId",
+    "roles",
+    "assets",
+    "fields",
+    "clauses"
+  ],
+  "properties": {
+    "format": {
+      "const": "actanext.cdm"
+    },
+    "version": {
+      "const": 2
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 60
+    },
+    "title": {
+      "type": "object",
+      "required": [
+        "ar"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 130
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 130
+        }
+      },
+      "additionalProperties": false
+    },
+    "testOnly": {
+      "type": "boolean"
+    },
+    "templateVersionId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "roles": {
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "partyVersionId",
+          "capacity",
+          "representsRoleId",
+          "mandateVersionId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "partyVersionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "capacity": {
+            "type": "string",
+            "enum": [
+              "self",
+              "representative",
+              "guardian",
+              "other"
+            ]
+          },
+          "representsRoleId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mandateVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "assetVersionId",
+          "scope",
+          "evidenceId",
+          "shares"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "assetVersionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "whole",
+              "partial",
+              "unspecified"
+            ]
+          },
+          "evidenceId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shares": {
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "required": [
+                "roleId",
+                "numerator",
+                "denominator"
+              ],
+              "properties": {
+                "roleId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                },
+                "numerator": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000
+                },
+                "denominator": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fields": {
+      "type": "array",
+      "maxItems": 350,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "required",
+          "group",
+          "value",
+          "labels",
+          "roleId",
+          "assetId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{0,79}$",
+            "not": {
+              "enum": [
+                "prototype",
+                "__proto__",
+                "constructor"
+              ]
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "person",
+              "text",
+              "code",
+              "money",
+              "area",
+              "number",
+              "duration",
+              "date"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "value": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 400
+          },
+          "labels": {
+            "type": "object",
+            "required": [
+              "ar"
+            ],
+            "properties": {
+              "ar": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 70
+              },
+              "fr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 70
+              }
+            },
+            "additionalProperties": false
+          },
+          "roleId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "maxItems": 150,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "originVersionId",
+          "lock",
+          "align",
+          "variants"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{0,79}$",
+            "not": {
+              "enum": [
+                "prototype",
+                "__proto__",
+                "constructor"
+              ]
+            }
+          },
+          "originVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lock": {
+            "type": "string",
+            "enum": [
+              "open",
+              "protected"
+            ]
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left",
+              "center",
+              "justify"
+            ]
+          },
+          "variants": {
+            "type": "object",
+            "required": [
+              "ar"
+            ],
+            "properties": {
+              "ar": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "runs"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 150
+                  },
+                  "runs": {
+                    "type": "array",
+                    "maxItems": 10000,
+                    "minItems": 0,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "text",
+                            "bold"
+                          ],
+                          "properties": {
+                            "type": {
+                              "const": "text"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 0,
+                              "maxLength": 30000
+                            },
+                            "bold": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "uid",
+                            "key",
+                            "bold",
+                            "format"
+                          ],
+                          "properties": {
+                            "type": {
+                              "const": "fieldRef"
+                            },
+                            "uid": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{0,79}$",
+                              "not": {
+                                "enum": [
+                                  "prototype",
+                                  "__proto__",
+                                  "constructor"
+                                ]
+                              }
+                            },
+                            "bold": {
+                              "type": "boolean"
+                            },
+                            "format": {
+                              "type": "string",
+                              "enum": [
+                                "display",
+                                "words-ar",
+                                "words-fr"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "fr": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "runs"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 150
+                  },
+                  "runs": {
+                    "type": "array",
+                    "maxItems": 10000,
+                    "minItems": 0,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "text",
+                            "bold"
+                          ],
+                          "properties": {
+                            "type": {
+                              "const": "text"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 0,
+                              "maxLength": 30000
+                            },
+                            "bold": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "uid",
+                            "key",
+                            "bold",
+                            "format"
+                          ],
+                          "properties": {
+                            "type": {
+                              "const": "fieldRef"
+                            },
+                            "uid": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{0,79}$",
+                              "not": {
+                                "enum": [
+                                  "prototype",
+                                  "__proto__",
+                                  "constructor"
+                                ]
+                              }
+                            },
+                            "bold": {
+                              "type": "boolean"
+                            },
+                            "format": {
+                              "type": "string",
+                              "enum": [
+                                "display",
+                                "words-ar",
+                                "words-fr"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "edition": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "assetType",
+        "plan",
+        "sourceSha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.[0-9]{1,6}\\.0$"
+        },
+        "assetType": {
+          "enum": [
+            "flat",
+            "land",
+            "house"
+          ]
+        },
+        "plan": {
+          "type": "boolean"
+        },
+        "sourceSha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Draft interchange, NOT an approval. Order of clauses = array order. No office, author, history, generated totals or signature in this payload. The server must also verify tenant references, stable IDs, protected clauses, authority, types, aggregate limits, workflow and locale-specific readiness."
+}

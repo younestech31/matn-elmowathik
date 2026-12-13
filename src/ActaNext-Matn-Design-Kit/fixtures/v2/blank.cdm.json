@@ -1,0 +1,27 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "DEMO-BLANK",
+  "title": {
+    "ar": "مسوّدة جديدة"
+  },
+  "testOnly": false,
+  "templateVersionId": null,
+  "roles": [],
+  "assets": [],
+  "fields": [],
+  "clauses": [
+    {
+      "uid": "first",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "موضوع العقد",
+          "runs": []
+        }
+      }
+    }
+  ]
+}
