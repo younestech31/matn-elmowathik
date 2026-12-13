@@ -1,0 +1,8 @@
+# Tested on Linux x86-64 / Python 3.13. Python packages are NOT included in the kit.
+# Local office rasterizer ONLY (see docs/NOTICE.txt for license considerations):
+Pillow==13.0.0
+PyMuPDF==1.26.7
+# Browser/API acceptance, PDF guide and XLSX review source tools only:
+requests==2.33.0
+playwright==1.63.0
+openpyxl==3.1.5

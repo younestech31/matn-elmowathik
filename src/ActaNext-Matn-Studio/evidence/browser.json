@@ -1,0 +1,72 @@
+{
+  "browser": "153.0.8010.12",
+  "tests": [
+    "Dashboard, notification queue, combined file filters and empty state",
+    "Role directory, archive, activity, team, help and a 6-clause template preview",
+    "Create: equal names, unequal exact shares, Arabic money/area and distinct party identities",
+    "Focus and autosave: changing one name refreshes three slots, survives reopening, preserves namesake",
+    "Conflicting batch visibly blocked, manual second choice and independent field committed atomically",
+    "Tiptap multiline Arabic, bold and atomic insertion at the caret",
+    "Chromium clipboard: copy allocates a fresh occurrence; cut/move retains uid through save/reload",
+    "Plain-text-only external paste, clause add/move, undo/redo and protected closing clause",
+    "Missing-proof gate and issue navigation, add/withdraw/reattach then server readiness",
+    "Real download equals preview paragraphs incl. inserted bold, newline, Latin and XML characters; ordinary browser PDF emitted",
+    "First committed HTTP reply deliberately lost: same key/tag/body retried, only one revision",
+    "Two separate browser identities, stale 412, local snapshot download, explicit merge and durable choices",
+    "Compare two saved editions; restoration appends and preserves provenance",
+    "Send, read-only lock, role switching, pinned comment, return with reason, amend, approve",
+    "Reader grant, audit details and switching office clears restricted search and file view",
+    "Mobile navigation, token → drawer → edit → save → reload",
+    "A delayed refresh cannot replace typing made while the document GET was pending",
+    "New typing during an acknowledged-but-held PUT is saved in order with both fields and no duplication",
+    "A late Word download cannot be dispatched with the reference of a different dossier",
+    "An Oran workspace response arriving after the switch to Tlemcen cannot repopulate account or search",
+    "No third-party requests, unexpected HTTP responses, uncaught exceptions or other console errors"
+  ],
+  "passed": 21,
+  "layout": {
+    "widths": [
+      320,
+      360,
+      390,
+      430,
+      560,
+      680,
+      768,
+      820,
+      960,
+      1024,
+      1160,
+      1280,
+      1440,
+      1680
+    ],
+    "areas": {
+      "dashboard": 14,
+      "files": 14,
+      "intake": 14,
+      "two-sellers": 14,
+      "model": 14,
+      "editor": 14,
+      "info": 14,
+      "review": 14,
+      "preview": 14,
+      "versions": 14
+    }
+  },
+  "document": {
+    "ordinal": 8,
+    "bytes": 23350,
+    "sha256": "bd38242037e6e903ed35a92d9f2fd00b802cee31b6e2979cb62e7f4330ad6db5",
+    "paragraphs": 16
+  },
+  "externalRequests": 0,
+  "uncaughtErrors": 0,
+  "expectedHttp": [
+    [
+      412,
+      "document"
+    ]
+  ],
+  "lostReplySimulated": true
+}

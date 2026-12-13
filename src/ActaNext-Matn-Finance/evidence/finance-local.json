@@ -1,0 +1,231 @@
+{
+  "profile": "finance-local",
+  "browser": "153.0.8010.12",
+  "passed": 18,
+  "tests": [
+    "Cheque reminders and settlement-only register with exact filtered CSV, totals and empty transfer filter",
+    "Reconciled active portfolio, upcoming cheques, search, pagination and filtered semicolon CSV",
+    "AR/FR converter, invalid fraction, LAB-A / LAB-B boundary data and non-postable study rule",
+    "Due-date deep link and payment chooser lead to the intended posted cards",
+    "Pinned training estimate, progressive slices and total in both languages",
+    "Arabic-digit edit flushed before tab switch; incomplete study blocks post and exports total:null",
+    "LAB-A two units; new date and price invalidate old estimates; LAB-B VAT depends on fee",
+    "Consent, single posting and protected price/date without locking other editor fields",
+    "Exact overpayment guard, confirmed 4000.00 cash, second-tab stale retry rejected and reload durable",
+    "Pending cheque reserves the final balance, does not reduce outstanding, no premature receipt",
+    "Reasoned rejection, normalized replacement transfer, settlement reference and bilingual receipt bytes",
+    "Independent reviewer reversal with proof; original receipt unchanged, distinct counter-entry, complete history",
+    "Payment card, 11-step journal and JSON projection agree: 850 office, 5150 third-party open",
+    "Settled transfer and later reversal remain separately visible with offsetting balances",
+    "Register opens the matching reversal, retains the filter, original reference and byte-identical DOCX",
+    "Reader restriction, office switch, zero-balance empty state and no leakage of prior movements",
+    "Opaque allow-scripts preview: RAM-labelled finance workflow, blocked study and no network",
+    "No external loads, unhandled errors or unexpected HTTP failures; one intentional stale-tab 409 on network profile"
+  ],
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    560,
+    680,
+    768,
+    820,
+    960,
+    1024,
+    1160,
+    1280,
+    1440,
+    1680
+  ],
+  "layoutChecks": 238,
+  "layouts": {
+    "board": 14,
+    "register": 14,
+    "words": 14,
+    "schedule": 14,
+    "due": 14,
+    "calculate": 14,
+    "blocked": 14,
+    "quote": 14,
+    "posting": 14,
+    "cash": 14,
+    "cheque": 14,
+    "reject": 14,
+    "paid": 14,
+    "reverse": 14,
+    "history": 14,
+    "paper": 14,
+    "journal": 14
+  },
+  "receiptRetained": true,
+  "lastObserved": "5cf2eee09374ceb9c21edc142d1dd2079f307a2a5302b1852de457c836b52e0b",
+  "expectedHttp": [],
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "example": {
+    "paid": "400000",
+    "balance": {
+      "total": {
+        "total": "1000000",
+        "paid": "400000",
+        "pending": "0",
+        "outstanding": "600000",
+        "available": "600000"
+      },
+      "office": {
+        "total": "485000",
+        "paid": "400000",
+        "pending": "0",
+        "outstanding": "85000",
+        "available": "85000"
+      },
+      "third": {
+        "total": "515000",
+        "paid": "0",
+        "pending": "0",
+        "outstanding": "515000",
+        "available": "515000"
+      }
+    },
+    "states": [
+      "reversed",
+      "rejected",
+      "cleared"
+    ],
+    "lines": [
+      {
+        "code": "fee",
+        "label": {
+          "ar": "الأتعاب",
+          "fr": "Honoraires"
+        },
+        "bucket": "office",
+        "ref": "LAB-B#fee",
+        "basis": "price",
+        "floor": "200000",
+        "op": "progressive",
+        "tiers": [
+          {
+            "to": "100000000",
+            "bps": 200
+          },
+          {
+            "to": null,
+            "bps": 150
+          }
+        ],
+        "basisMinor": "22500000",
+        "units": null,
+        "steps": [
+          {
+            "sliceMinor": "22500000",
+            "bps": 200
+          }
+        ],
+        "roundedMinor": "450000",
+        "limit": null,
+        "amountMinor": "450000"
+      },
+      {
+        "code": "tva",
+        "label": {
+          "ar": "القيمة المضافة",
+          "fr": "TVA"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#tva",
+        "basis": "fee",
+        "op": "percent",
+        "bps": 1000,
+        "basisMinor": "450000",
+        "units": null,
+        "steps": [],
+        "roundedMinor": "45000",
+        "limit": null,
+        "amountMinor": "45000"
+      },
+      {
+        "code": "stamp",
+        "label": {
+          "ar": "الطابع",
+          "fr": "Timbre"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#stamp",
+        "op": "flat",
+        "amount": "20000",
+        "basisMinor": null,
+        "units": null,
+        "steps": [],
+        "roundedMinor": "20000",
+        "limit": null,
+        "amountMinor": "20000"
+      },
+      {
+        "code": "registration",
+        "label": {
+          "ar": "التسجيل",
+          "fr": "Enregistrement"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#registration",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "cap": "15000000",
+        "basisMinor": "22500000",
+        "units": null,
+        "steps": [],
+        "roundedMinor": "225000",
+        "limit": null,
+        "amountMinor": "225000"
+      },
+      {
+        "code": "publication",
+        "label": {
+          "ar": "الشهر العقاري",
+          "fr": "Publicité foncière"
+        },
+        "bucket": "third",
+        "ref": "LAB-B#publication",
+        "op": "percent",
+        "basis": "price",
+        "bps": 100,
+        "floor": "200000",
+        "basisMinor": "22500000",
+        "units": null,
+        "steps": [],
+        "roundedMinor": "225000",
+        "limit": null,
+        "amountMinor": "225000"
+      },
+      {
+        "code": "unit",
+        "label": {
+          "ar": "وحدات العمل",
+          "fr": "Unités de travail"
+        },
+        "bucket": "office",
+        "ref": "LAB-B#unit",
+        "op": "units",
+        "price": "35000",
+        "basisMinor": null,
+        "units": 1,
+        "steps": [],
+        "roundedMinor": "35000",
+        "limit": null,
+        "amountMinor": "35000"
+      }
+    ],
+    "words": {
+      "ar": "عشرة آلاف دينار",
+      "fr": "dix mille dinars"
+    },
+    "method": [
+      "transfer",
+      "cheque",
+      "cash"
+    ]
+  }
+}

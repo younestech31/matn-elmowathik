@@ -1,0 +1,30 @@
+{
+  "name": "actanext-matn-office",
+  "version": "0.3.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test tests/domain.test.mjs tests/studio.test.mjs tests/extract.test.mjs",
+    "domain": "node domain/server.mjs",
+    "portable": "node tools/portable.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1",
+    "@tiptap/core": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "@tiptap/vue-3": "3.35.2",
+    "ajv": "8.17.1",
+    "lucide-vue-next": "0.562.0",
+    "pinia": "3.0.4",
+    "vue": "3.5.25"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.2",
+    "vite": "7.3.1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "browser": "153.0.8010.12",
+  "tests": [
+    "Standalone file URL, seeded accounts and live Tiptap atoms",
+    "Local IndexedDB persistence after reload",
+    "Two local tabs compare a stale edit without implicit replacement",
+    "Offline AXJ digest verified by Node; identical DOCX bytes",
+    "Demo reviewer switch and approval lock",
+    "Complete local intake, required samples and draft creation",
+    "Opaque allow-scripts frame falls back to labelled RAM session and can edit",
+    "No remote resources, network calls or page exceptions"
+  ],
+  "passed": 8,
+  "portableSha256": "a925fa5d8919fdbe00b211982df971ada5f718c7ddcf9dee0b563e2f7ca3e770",
+  "testedDocxSha256": "cc81e1ddc702ba3d7ae6f1f203c122ddadbf9817dbf84d4b78e6a5a7038db159"
+}

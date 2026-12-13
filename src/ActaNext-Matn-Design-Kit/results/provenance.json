@@ -1,0 +1,59 @@
+{
+  "scope": "Trace only. Text submitted for ActaNext, prior behavioral evidence and released Matn code are different sources. No production credentials or client files. Prior bundles not required to run this design kit.",
+  "references": {
+    "ActaNext": {
+      "filename": "00-deep-study-and-architecture.md",
+      "sha256": "238df96a1f72ee9ee95c20de91638edefd6f2e02f1ec61c6d1e6db55a5bb07da",
+      "reported_reference_edition": "v2.6.49"
+    },
+    "LocalNotaire-Architecture-Kit.zip": {
+      "sha256": "c70cbd9adc823e175de2a74411e3621a5bb01349131128f3c8a667785584bb49",
+      "observed_ui_family": "4.x",
+      "evidence": "E01-E07, one synthetic sale draft"
+    },
+    "Matn-Engineering-Kit.zip": {
+      "release_sha256": "51b3634edbb3b135fa7e909b44b78ed8d42c9442cb9d39a4f697e05f1f6d392c",
+      "application_sha256": "bdfdc2dfeacd934fab6ffecd78a33a72b4d400c76ca5098fa6b592545ce18817",
+      "core_session": 32,
+      "engine": 16,
+      "previous_browser": "Chromium 153.0.8010.12",
+      "browser_checks": 20,
+      "matched_paragraphs": 36,
+      "not_a_fresh_execution_of_the_previous_release": true
+    }
+  },
+  "verbatim_matn_files": {
+    "reference/v1/core.js": {
+      "original": "Matn-Engineering/src/core.js",
+      "sha256": "90afc1575ec92faa0ed50b03ca1acb0b245a6fa04b64e36f527e6bc5e6a6c3bb"
+    },
+    "reference/v1/docx.js": {
+      "original": "Matn-Engineering/src/docx.js",
+      "sha256": "6ef7446017b1ec75ef54c62eb6874f65570c0ed8fe44fa076bb94b3b6c552879"
+    },
+    "fixtures/cases.json": {
+      "original": "Matn-Engineering/tests/binding-cases.json",
+      "sha256": "02f36bb988360adf6154729bf97df9e0d89c318cf7b2e1ac33c9cce8a52aecd9"
+    },
+    "fixtures/v1/lab.matn.json": {
+      "original": "Matn-Engineering/examples/lab.matn.json",
+      "sha256": "fea038980731d680d3df87b534daaba45af0a86b221c065b3f4f30cf94c0616f"
+    },
+    "fixtures/v1/blank.matn.json": {
+      "original": "Matn-Engineering/examples/blank.matn.json",
+      "sha256": "231816a9eeb4dd5d108b15f4dfcb5909d4dd8d0faa221ab064eca900c822c194"
+    },
+    "fixtures/v1/rent.matn.json": {
+      "original": "Matn-Engineering/examples/rent.matn.json",
+      "sha256": "768f1eb59bd9eca6df275614152be699151181f2c0e8d338c0c779cd98502bac"
+    },
+    "fixtures/v1/debt.matn.json": {
+      "original": "Matn-Engineering/examples/debt.matn.json",
+      "sha256": "cd814b6fffb6aba2cfca2c1b0e8e3ae4325c93f9bc3724e6aff6f7cf9b4999b7"
+    },
+    "fixtures/v1/sale.matn.json": {
+      "original": "Matn-Engineering/examples/sale.matn.json",
+      "sha256": "4dac86439b4598748b49e2b8f2a28e72490b5e731e8babf94c88c50fa1eaae08"
+    }
+  }
+}

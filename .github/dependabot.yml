@@ -1,0 +1,11 @@
+version: 2
+# تحديث إصدارات Actions فقط. لا نفتح تحديثات لتبعيات src/ لأنها مرآة
+# مطابقة بايتًا للحزم، وأي تغيير فيها يكسر فحص المزامنة.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"

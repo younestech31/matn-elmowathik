@@ -1,0 +1,232 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "DEMO-DEBT",
+  "title": {
+    "ar": "إقرار بدين"
+  },
+  "testOnly": false,
+  "templateVersionId": null,
+  "roles": [],
+  "assets": [],
+  "fields": [
+    {
+      "id": "debtor",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "",
+      "labels": {
+        "ar": "اسم المدين"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "lender",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "",
+      "labels": {
+        "ar": "اسم الدائن"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "total",
+      "kind": "money",
+      "required": true,
+      "group": "الدين",
+      "value": "",
+      "labels": {
+        "ar": "قيمة الدين"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "due",
+      "kind": "date",
+      "required": true,
+      "group": "الدين",
+      "value": "",
+      "labels": {
+        "ar": "الأجل المقترح"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "ref",
+      "kind": "code",
+      "required": true,
+      "group": "المرفقات",
+      "value": "",
+      "labels": {
+        "ar": "مرجع المستند"
+      },
+      "roleId": null,
+      "assetId": null
+    }
+  ],
+  "clauses": [
+    {
+      "uid": "persons",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "الأطراف",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تتعلّق مسوّدة الإقرار بكلّ من ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.1",
+              "key": "debtor",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " بصفته المدين و",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.2",
+              "key": "lender",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " بصفته الدائن.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "amount",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "مبلغ الدين",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تبلغ قيمة الدين محلّ المراجعة ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.3",
+              "key": "total",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " وفق المستند ذي المرجع ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.4",
+              "key": "ref",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "due",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "الأجل والوفاء",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تاريخ الوفاء المقترح هو ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.5",
+              "key": "due",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ". تُستكمل كيفية الأداء بين ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.6",
+              "key": "debtor",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " و",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.7",
+              "key": "lender",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " قبل اعتماد أي اتفاق.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "review",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "المراجعة",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تُراجع هوية الطرفين وأصل الدين والمستندات المؤيدة قبل توقيع أي محرّر.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "profile": "studio-shared",
+  "browser": "153.0.8010.12",
+  "passed": 14,
+  "tests": [
+    "Initial catalog: 3 fixed templates, 1 office release, 12 searchable clauses with property filters",
+    "Conditional preview with linked values, split seller shares, agent and entity; no dossiers created by preview",
+    "Company principal plus buyer agent; intake retains both and dynamically switches between 6 and 7 proofs",
+    "Locked representation section displays linked values, integer normalizes, wrong buyer scope blocks Word, selecting a locked value focuses its field",
+    "Role-aware shelf, excluded and duplicate clauses, value preview, insertion position, source retained; submission navigates to pending checks",
+    "Independent veto with required reason, role-specific rechecks and history, source edit invalidates both prior decisions",
+    "Two-side approval and actual DOCX download verified against the independent Node view, digest and paragraph list",
+    "Revision editor: duplicate variable key blocked, required field inserted at caret, condition copied, reorder, live diff, leave guard and Ctrl+S",
+    "Two-tab template conflict preserves the local branch; independent return, resubmission, publication and two visible releases",
+    "V1 approved document, head, history and Word stay byte-stable after V2; new V2 dossier gets its own policy, title and extra field",
+    "Clause authoring: save unfinished draft, block invalid submission, bind, publish as reviewer and insert eligible office release into a real draft",
+    "Clause proposal: blocked protected or private fields, explicit free-text check, generic linked draft, source contract and history intact",
+    "New land template and reader restrictions; Tlemcen cannot see Oran drafts, office snippets or the replacement release",
+    "Zero external requests, page exceptions, console alerts or unexpected HTTP responses; stale 409 is intentional on shared server"
+  ],
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    560,
+    680,
+    768,
+    820,
+    960,
+    1024,
+    1160,
+    1280,
+    1440,
+    1680
+  ],
+  "layoutChecks": 168,
+  "layouts": {
+    "studio": 14,
+    "catalog": 14,
+    "simulation": 14,
+    "agency": 14,
+    "proofs": 14,
+    "contract": 14,
+    "shelf": 14,
+    "mandates": 14,
+    "fields": 14,
+    "editing": 14,
+    "diff": 14,
+    "proposal": 14
+  },
+  "word": {
+    "exactAfterPublication": true,
+    "paragraphs": 22,
+    "sha256": "32f75d3a5ae70cde0735ac58a5956e5dca0034e17b1ce9c04d98a824d2144a79",
+    "bytes": 34159,
+    "ordinal": 6
+  },
+  "oldRelease": "1.0.0",
+  "newRelease": "1.1.0",
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "expectedHttp": [
+    [
+      409,
+      "changes"
+    ]
+  ]
+}

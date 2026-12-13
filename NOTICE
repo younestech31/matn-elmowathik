@@ -1,0 +1,35 @@
+إشعار المكوّنات الخارجية — NOTICE
+مَتْن × ActaNext · 2026-12-13
+
+البرنامج نفسه مرخّص برخصة خاصة (انظر LICENSE). المكوّنات التالية مملوكة
+لأطراف ثالثة وتخضع لرخصها الأصلية، ولا تتأثر برخصة البرنامج.
+
+1) الخطوط
+   • Amiri — The Amiri Project Authors — SIL Open Font License 1.1
+     النصّ الكامل: src/ActaNext-Matn-Desk/assets/fonts/amiri-OFL.txt
+   • IBM Plex Sans Arabic — IBM Corp. — SIL Open Font License 1.1
+     النصّ الكامل: src/ActaNext-Matn-Desk/assets/fonts/ibmplexsansarabic-OFL.txt
+   الخطوط مضمّنة داخل ملفات HTML المحمولة (base64) لتشغيل بلا شبكة، ويجيز
+   ذلك شرط OFL مع عدم بيع الخطوط منفردة.
+
+2) مكتبات JavaScript (تُبنى داخل الملفات المحمولة)
+   Vue 3 · Pinia · TipTap (ProseMirror) · Lucide · AJV · @noble/hashes ·
+   fflate · bidi-js · harfbuzzjs · Vite — كلها برخصة MIT أو ISC كما في
+   package-lock.json داخل الحزم. قائمة التبعيات الدقيقة وأشجار التراخيص:
+   src/ActaNext-Matn-Finance/docs/THIRD_PARTY_NOTICES.txt
+   src/ActaNext-Matn-Press/tools/notices.py (مولّد الإشعارات)
+
+3) حزم PHP
+   Laravel 13 ومكوّناتها — MIT — مثبّتة عبر composer.lock في حزمة المكتب،
+   ولا تُوزَّع داخل هذا المستودع (تُجلب عند البناء).
+
+4) أدوات الفحص والتوثيق
+   veraPDF (GPL-3.0، أداة خارجية لا تُوزَّع هنا) · Playwright (Apache-2.0) ·
+   PyMuPDF (AGPL-3.0، للفحص فقط) — تُثبَّت على جهاز الفحص ولا تُشحن.
+
+5) بيانات وأمثلة
+   كل الأسماء والأرقام والملفات في العيّنات اصطناعية، مولّدة للتدريب، ولا
+   تشير إلى أشخاص أو وقائع حقيقية.
+
+للتصحيح: إن كنت مالك حقّ وتعتقد أن مكوّنًا هنا يستخدم دون التزام، راسل مالك
+المستودع وسيُعالج في إصدار لاحق.

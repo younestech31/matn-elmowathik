@@ -1,0 +1,27 @@
+{
+  "name": "actanext-matn-press",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "press": "node tools/press.mjs",
+    "vault": "node tools/vault.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1",
+    "vue": "3.5.25",
+    "lucide-vue-next": "0.562.0",
+    "bidi-js": "1.1.0",
+    "fflate": "0.8.4",
+    "harfbuzzjs": "1.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.2",
+    "vite": "7.3.1"
+  }
+}

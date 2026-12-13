@@ -1,0 +1,384 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "MTN-2026-001",
+  "title": {
+    "ar": "عقد بيع عقار"
+  },
+  "testOnly": true,
+  "templateVersionId": null,
+  "roles": [],
+  "assets": [],
+  "fields": [
+    {
+      "id": "seller",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "سمير نوري",
+      "labels": {
+        "ar": "اسم البائع"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "buyer",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "ليلى مراد",
+      "labels": {
+        "ar": "اسم المشتري"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "city",
+      "kind": "text",
+      "required": true,
+      "group": "بيانات العقد",
+      "value": "وهران",
+      "labels": {
+        "ar": "مدينة التحرير"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "date",
+      "kind": "date",
+      "required": true,
+      "group": "بيانات العقد",
+      "value": "2026-12-12",
+      "labels": {
+        "ar": "تاريخ التحرير"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "address",
+      "kind": "text",
+      "required": true,
+      "group": "العقار",
+      "value": "حيّ الصفاء، وهران",
+      "labels": {
+        "ar": "عنوان العقار"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "area",
+      "kind": "area",
+      "required": true,
+      "group": "العقار",
+      "value": "125",
+      "labels": {
+        "ar": "المساحة"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "price",
+      "kind": "money",
+      "required": true,
+      "group": "تفاصيل البيع",
+      "value": "12500000",
+      "labels": {
+        "ar": "ثمن البيع"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "delivery",
+      "kind": "date",
+      "required": true,
+      "group": "تفاصيل البيع",
+      "value": "2027-01-15",
+      "labels": {
+        "ar": "تاريخ التسليم"
+      },
+      "roleId": null,
+      "assetId": null
+    }
+  ],
+  "clauses": [
+    {
+      "uid": "parties",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "أطراف العقد",
+          "runs": [
+            {
+              "type": "text",
+              "text": "حُرّرت هذه المسوّدة بمدينة ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.1",
+              "key": "city",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " بتاريخ ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.2",
+              "key": "date",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، بين كلّ من:\n",
+              "bold": false
+            },
+            {
+              "type": "text",
+              "text": "الطرف الأول:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.3",
+              "key": "seller",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، ويُشار إليه فيما يلي بـ«البائع».\n",
+              "bold": false
+            },
+            {
+              "type": "text",
+              "text": "الطرف الثاني:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.4",
+              "key": "buyer",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، ويُشار إليه فيما يلي بـ«المشتري».",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "purpose",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "موضوع البيع",
+          "runs": [
+            {
+              "type": "text",
+              "text": "اتّفق ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.5",
+              "key": "seller",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " و",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.6",
+              "key": "buyer",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " على بيع العقار المبيّن في البند التالي، وفق الشروط الواردة في هذه المسوّدة.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "property",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "تعيين العقار",
+          "runs": [
+            {
+              "type": "text",
+              "text": "يتعلّق البيع بشقّة سكنية تقع في ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.7",
+              "key": "address",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، تبلغ مساحتها الإجمالية ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.8",
+              "key": "area",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ". تُراجع بيانات التعيين على ضوء مستندات الملكية.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "payment",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "الثمن وطريقة الدفع",
+          "runs": [
+            {
+              "type": "text",
+              "text": "حُدّد الثمن الإجمالي للعقار بمبلغ ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.9",
+              "key": "price",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ". يتعيّن على الطرفين تحديد طريقة الدفع وإرفاق ما يثبتها قبل اعتماد الصيغة النهائية.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "handover",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "تسليم العقار",
+          "runs": [
+            {
+              "type": "text",
+              "text": "يُقترح أن يسلّم ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.10",
+              "key": "seller",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " مفاتيح العقار إلى ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.11",
+              "key": "buyer",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " بتاريخ ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.12",
+              "key": "delivery",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، مع إثبات حالة العقار عند التسليم.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "review",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "أحكام ختامية",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تُعرض هذه الصيغة على الطرفين للمراجعة. لا تمثّل هذه المسوّدة توثيقًا للبيع ولا إثباتًا لانتقال الملكية.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

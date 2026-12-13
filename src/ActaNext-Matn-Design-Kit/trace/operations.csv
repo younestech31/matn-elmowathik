@@ -1,0 +1,34 @@
+﻿العملية,الفعل,المسار بعد ‎/api/v1,الغرض المقترح,الوحدة,جسم الطلب,شرط الترويسة,نجاح,صلة
+listActTypes,GET,/act-types,قائمة إصدارات أنواع العقود ومتطلبات الوثائق,Catalog,—,—,200,F-03
+listTemplates,GET,/act-types/{typeId}/templates,نماذج المحتوى المعتمدة لهذا النوع,Catalog,—,—,200,F-03
+createPartyVersion,POST,/persons,إنشاء نسخة طرف داخل المكتب,Directory,PartyVersion,Key,201,F-02
+createAssetVersion,POST,/assets,إنشاء نسخة أصل عقاري أو مركبة,Directory,AssetVersion,Key,201,F-02
+openDossier,POST,/dossiers,استقبال ملف باشتراطات نوع مثبتة,Dossier,CreateDossier,Key,201,F-04
+openAct,POST,/dossiers/{dossierId}/acts,إنشاء مسودة أولى تحت ملف واحد,Dossier,CreateAct,Key,201,F-04
+readAct,GET,/acts/{actId},حالة المسودة وآخر مراجعة ورقم الحالة لاتخاذ القرار,Dossier,—,—,200,F-04
+readDocument,GET,/acts/{actId}/document,قراءة شجرة العقد الحالية دون تاريخ أو حقول صلاحية,Matn,—,—,200,F-05;F-06
+replaceDocument,PUT,/acts/{actId}/document,تغيير المحتوى دون السماح بتجاوز قفل بند,Matn,CDM,If-Match + Key,200,F-05;F-06
+applyBindings,PATCH,/acts/{actId}/document,توحيد القيم أو رفض الدفعة كاملة,Matn,BindingBatch,If-Match + Key,200,F-05;F-06
+validateDocument,POST,/acts/{actId}/document/validate,تقرير تحقق لمراجعة محدّدة,Matn,Check,—,200,F-05;F-06
+listRevisions,GET,/acts/{actId}/revisions,عرض معلومات الإصدارات دون النصوص,Matn,—,—,200,F-05;F-06
+readRevision,GET,/acts/{actId}/revisions/{revisionId},استرجاع المحتوى التاريخي المصرّح به,Matn,—,—,200,F-05;F-06
+restoreAsNew,POST,/acts/{actId}/restorations,إنشاء مراجعة جديدة من محتوى سابق,Matn,inline,Key,200,F-05;F-06
+reviewDocument,POST,/acts/{actId}/reviews,إرسال أو إعادة أو اعتماد داخلي أو فتح مسودة لاحقة,Review,Review,Key,200,F-06;F-16
+addComment,POST,/acts/{actId}/comments,تعليق مرتبط بمراجعة وبند وموضع اختياري,Review,inline,Key,201,F-06;F-16
+authorizeException,POST,/acts/{actId}/lock-exceptions,استثناء محدود بسبب وبصمة تغيير متوقع,Review,inline,Key,201,F-06;F-16
+priceRevision,POST,/acts/{actId}/quotes,احتساب من الحقل المثبت وإصدار القواعد النافذ,Finance,QuoteInput,Key,201,F-07;F-08
+postQuote,POST,/acts/{actId}/quotes/{quoteId}/postings,ترحيل تقدير مكتمل للمحاسبة بعد المراجعة,Finance,inline,Key,201,F-07;F-08
+registerPayment,POST,/acts/{actId}/payments,تسجيل تحصيل لا يضاعف الرصيد عند إعادة الإرسال,Finance,Payment,Key,201,F-07;F-08
+readPayment,GET,/payments/{paymentId},حالة دفعة مسجلة ورقمها المشروط,Finance,—,—,200,F-07;F-08
+decidePayment,POST,/payments/{paymentId}/transitions,تسوية أو رفض أو عكس بقيد مقابل,Finance,PaymentTransition,Key,200,F-07;F-08
+requestRender,POST,/acts/{actId}/renders,تثبيت مهمة إخراج لمراجعة ولغة وتخطيط,Documents,OutputRequest,Key,202,F-09
+readJob,GET,/jobs/{jobId},التحقق من حالة مهمة ضمن المكتب,Documents,—,—,200,F-09
+downloadArtifact,GET,/artifacts/{artifactId},تنزيل بعد إعادة التفويض وفحص البصمة,Documents,—,—,200,F-09
+requestAttestation,POST,/artifacts/{artifactId}/attestations,طلب اعتماد خارجي مشروط بموافقة وتكامل رسمي مفعّل,Documents,ArtifactAttestation,Key,202,F-09
+recordFiling,POST,/acts/{actId}/filings,تسجيل عمل إداري مستقل مع دليله وإرجاعاته,Formalities,Filing,Key,201,F-10;F-11
+requestUpload,POST,/dossiers/{dossierId}/uploads,حجز رفع معزول مرتبط بملف الاستقبال,Archive,inline,Key,201,F-04;F-12
+verifyUpload,POST,/uploads/{uploadId}/checks,فحص مرفق معزول قبل الفهرسة,Archive,inline,Key,202,F-04;F-12
+queueAnalysis,POST,/acts/{actId}/analysis-jobs,اقتراح غير ملزم لا يُدمج في العقد تلقائيًا,AI,Analysis,Key,202,F-14
+decideAnalysis,POST,/analysis-jobs/{jobId}/decisions,قرار إنساني لا يغيّر المراجعة بذاته,AI,inline,Key,200,F-14
+readAudit,GET,/acts/{actId}/audit,أثر محجوب القيم الحساسة لمستخدم مخول,Governance,—,—,200,F-15
+requestBundle,POST,/portability-jobs,نقل بيانات ضمن النطاق المصرح به,Governance,inline,Key,202,N-08

@@ -1,0 +1,16 @@
+{
+  "illustrativeOnly": true,
+  "currency": "DZD",
+  "basisMinor": "850000000",
+  "lines": {
+    "fee": "12750000",
+    "tva": "2422500",
+    "stamp": "20000",
+    "registration": "8500000",
+    "publication": "8500000"
+  },
+  "unitPriceMinor": null,
+  "subtotalMinor": "32192500",
+  "totalMinor": null,
+  "status": "BLOCKED_MISSING_UNIT_PRICE"
+}

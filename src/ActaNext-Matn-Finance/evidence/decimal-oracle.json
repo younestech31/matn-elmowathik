@@ -1,0 +1,19 @@
+{
+  "trainingOnly": true,
+  "independentFormula": "Python Decimal HALF_UP, precision 42",
+  "uniquePrices": 2048,
+  "scenarios": 6144,
+  "perRule": {
+    "LAB-A": 2048,
+    "LAB-B": 2048,
+    "STUDY-3.5": 2048
+  },
+  "units": [
+    1,
+    50
+  ],
+  "linesCompared": 36864,
+  "mismatches": 0,
+  "numericGVectors": 16,
+  "resultSHA256": "d1f1adaca5e42f1850058b80b56d8ba9d6b12d1e6d33688f983ecbb12bcf593c"
+}

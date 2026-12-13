@@ -1,0 +1,2420 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "مَتْن × ActaNext · الأرشيف التدريبي",
+    "version": "1.0.0",
+    "description": "امتداد لواجهة المختبر لا خدمة رسمية. النطاق من الجلسة. UTF-8، لا مفاتيح مكررة، ولا كسور. القواعد الدلالية والتجزئة في core/ledger.mjs. قيود السلاسل في التنفيذ بوحدات UTF-16."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "training": []
+    }
+  ],
+  "paths": {
+    "/archive/search": {
+      "post": {
+        "operationId": "arFind",
+        "summary": "بحث في الوثائق المكلّف بها المستخدم؛ لا يصنع إيصالًا",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "بحث في الوثائق المكلّف بها المستخدم؛ لا يصنع إيصالًا",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "مفتاح أو وسم أو ترميز مرفوض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الدور أو إدخال الملفات غير مسموح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "غير موجود في نطاق التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "تعارض الحالة أو تكرار أو مصدر سابق أو إحلال نية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "حجم الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "نوع الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "حقول أو ملف غير صالح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "الخدمة المحلية غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dossiers/{dossier}/scans": {
+      "post": {
+        "operationId": "arAdd",
+        "summary": "أصل واحد وطابور قراءة. القبول ليس اعتمادًا.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dossier",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "description": "مفتاح فريد للأمر. يعيد التكرار الدقيق الإيصال الأصلي، لا الحالة الحالية."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "أصل واحد وطابور قراءة. القبول ليس اعتمادًا.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Command-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                }
+              },
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "مفتاح أو وسم أو ترميز مرفوض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الدور أو إدخال الملفات غير مسموح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "غير موجود في نطاق التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "تعارض الحالة أو تكرار أو مصدر سابق أو إحلال نية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "حجم الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "نوع الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "حقول أو ملف غير صالح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "الخدمة المحلية غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Intake"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dossiers/{dossier}/scans/{paper}": {
+      "get": {
+        "operationId": "arOpen",
+        "summary": "القيود والمعاينات الحالية. تحقّق من stale قبل أي تصرّف.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dossier",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "paper",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "القيود والمعاينات الحالية. تحقّق من stale قبل أي تصرّف.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Open"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "مفتاح أو وسم أو ترميز مرفوض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الدور أو إدخال الملفات غير مسموح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "غير موجود في نطاق التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "تعارض الحالة أو تكرار أو مصدر سابق أو إحلال نية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "الخدمة المحلية غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dossiers/{dossier}/scans/{paper}/original": {
+      "get": {
+        "operationId": "arBytes",
+        "summary": "بايتات الأصل المسموح به دون تحويل",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dossier",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "paper",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "بايتات الأصل المسموح به دون تحويل",
+            "content": {
+              "application/pdf": {},
+              "image/jpeg": {},
+              "image/png": {}
+            },
+            "headers": {
+              "X-Bytes-SHA256": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "Content-Disposition": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "مفتاح أو وسم أو ترميز مرفوض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الدور أو إدخال الملفات غير مسموح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "غير موجود في نطاق التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "تعارض الحالة أو تكرار أو مصدر سابق أو إحلال نية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "الخدمة المحلية غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dossiers/{dossier}/scans/{paper}/events": {
+      "post": {
+        "operationId": "arEdit",
+        "summary": "إضافة قيد بشري مشروط بآخر وسم",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dossier",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "paper",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "description": "مفتاح فريد للأمر. يعيد التكرار الدقيق الإيصال الأصلي، لا الحالة الحالية."
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "إضافة قيد بشري مشروط بآخر وسم",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "headers": {
+              "X-Command-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                }
+              },
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "مفتاح أو وسم أو ترميز مرفوض",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "الجلسة غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "الدور أو إدخال الملفات غير مسموح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "غير موجود في نطاق التكليف",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "تعارض الحالة أو تكرار أو مصدر سابق أو إحلال نية",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "تغيّر آخر قيد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "حجم الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "نوع الطلب",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "حقول أو ملف غير صالح",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "شرط المراجعة مفقود",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "الخدمة المحلية غير متاحة",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "training": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "جلسة المكتب الموروثة. لا تضع رمزًا في العنوان."
+      }
+    },
+    "schemas": {
+      "Settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lang",
+          "layout",
+          "turn",
+          "deskew"
+        ],
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ara+fra",
+              "ara",
+              "fra"
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "block"
+            ]
+          },
+          "turn": {
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ]
+          },
+          "deskew": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Query": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "phrase"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 110,
+            "description": "حتى 12 كلمة بعد التطبيع، أو سلسلة فارغة. لا يُقبل سطر ثانٍ."
+          },
+          "phrase": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Intake": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "source",
+              "title",
+              "kind",
+              "settings"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "sample",
+                  "evidence"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 90,
+                "description": "عنوان وصفي في سطر واحد دون < أو >، يتضمن حرفاً أو رقماً."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "property",
+                  "deposit",
+                  "money",
+                  "notice",
+                  "other"
+                ]
+              },
+              "settings": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "source",
+              "title",
+              "kind",
+              "settings"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "refs",
+                  "work"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 90,
+                "description": "عنوان وصفي في سطر واحد دون < أو >، يتضمن حرفاً أو رقماً."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "property",
+                  "deposit",
+                  "money",
+                  "notice",
+                  "other"
+                ]
+              },
+              "settings": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "source",
+              "title",
+              "kind",
+              "settings"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "scan"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 56,
+                "maxLength": 5333336,
+                "contentEncoding": "base64",
+                "description": "Base64 قياسي، من 40 إلى 4000000 بايت بعد الفك، في المختبر الخاص فقط."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 90,
+                "description": "عنوان وصفي في سطر واحد دون < أو >، يتضمن حرفاً أو رقماً."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "property",
+                  "deposit",
+                  "money",
+                  "notice",
+                  "other"
+                ]
+              },
+              "settings": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          }
+        ]
+      },
+      "Edit": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "data"
+            ],
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "submit"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "checked",
+                  "pages"
+                ],
+                "properties": {
+                  "checked": {
+                    "const": true
+                  },
+                  "pages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 14000
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "data"
+            ],
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "approve"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "checked"
+                ],
+                "properties": {
+                  "checked": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "data"
+            ],
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "cancel",
+                  "return",
+                  "hold",
+                  "restore",
+                  "reopen"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 180,
+                    "description": "حرف واحد على الأقل؛ دون محددات وسوم أو محارف تحكم."
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "data"
+            ],
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "retry"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "settings",
+                  "reason"
+                ],
+                "properties": {
+                  "settings": {
+                    "$ref": "#/components/schemas/Settings"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 180,
+                    "description": "حرف واحد على الأقل؛ دون محددات وسوم أو محارف تحكم."
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "n",
+          "state",
+          "tag"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "draft",
+              "review",
+              "approved",
+              "returned",
+              "failed",
+              "held"
+            ]
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "trace",
+          "fields"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "trace": {
+            "type": "string"
+          },
+          "fields": {
+            "oneOf": [
+              {
+                "type": "array"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        }
+      },
+      "Source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "key",
+          "pin"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "scan",
+              "evidence",
+              "refs",
+              "work"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "pin": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Metadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "id",
+          "folder",
+          "ref",
+          "office",
+          "title",
+          "kind",
+          "type",
+          "bytes",
+          "sha",
+          "source"
+        ],
+        "properties": {
+          "schema": {
+            "const": "AXR-DOC/1"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "folder": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^ACT-[0-9]{4}-[0-9]{4,10}$"
+          },
+          "office": {
+            "type": "string",
+            "enum": [
+              "oran",
+              "tlemcen"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 90,
+            "description": "عنوان وصفي في سطر واحد دون < أو >، يتضمن حرفاً أو رقماً."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "property",
+              "deposit",
+              "money",
+              "notice",
+              "other"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpg",
+              "pdf"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 4000000
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "Hit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "folder",
+          "ref",
+          "office",
+          "title",
+          "kind",
+          "type",
+          "bytes",
+          "sha",
+          "source",
+          "n",
+          "tag",
+          "at",
+          "state",
+          "settings",
+          "count",
+          "tries",
+          "problem",
+          "stats",
+          "corrected",
+          "stale",
+          "rank",
+          "snippet",
+          "page"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "folder": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^ACT-[0-9]{4}-[0-9]{4,10}$"
+          },
+          "office": {
+            "type": "string",
+            "enum": [
+              "oran",
+              "tlemcen"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 90,
+            "description": "عنوان وصفي في سطر واحد دون < أو >، يتضمن حرفاً أو رقماً."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "property",
+              "deposit",
+              "money",
+              "notice",
+              "other"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpg",
+              "pdf"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 4000000
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "draft",
+              "review",
+              "approved",
+              "returned",
+              "failed",
+              "held"
+            ]
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "tries": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "problem": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "words",
+              "low",
+              "empty",
+              "quality"
+            ],
+            "properties": {
+              "words": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "low": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "empty": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "quality": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "corrected": {
+            "type": "boolean"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "صفر لأول صفحة؛ قد تكون المطابقة في العنوان فقط."
+          }
+        }
+      },
+      "Folder": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "required",
+          "missing",
+          "id",
+          "ref",
+          "address",
+          "archived",
+          "evidence",
+          "flow"
+        ],
+        "properties": {
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "id",
+                "name",
+                "sha"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "minItems": 0
+          },
+          "flow": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "last",
+                  "seq",
+                  "kinds"
+                ],
+                "properties": {
+                  "last": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "kinds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "refs",
+                        "work"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 2
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Board": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "folders",
+          "reminders",
+          "scannerConfigured",
+          "allowFiles",
+          "office",
+          "actor",
+          "duty"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hit"
+            },
+            "minItems": 0,
+            "maxItems": 32
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Folder"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "reminders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "folder",
+                "kind",
+                "due",
+                "late"
+              ],
+              "properties": {
+                "folder": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "late": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "minItems": 0
+          },
+          "scannerConfigured": {
+            "type": "boolean"
+          },
+          "allowFiles": {
+            "type": "boolean"
+          },
+          "office": {
+            "type": "string",
+            "enum": [
+              "oran",
+              "tlemcen"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "duty": {
+            "type": "string",
+            "enum": [
+              "writer",
+              "reviewer"
+            ]
+          }
+        }
+      },
+      "Word": {
+        "type": "array",
+        "minItems": 6,
+        "maxItems": 6,
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1969
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1969
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1970
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1970
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        ],
+        "items": false,
+        "description": "[texte, x, y, largeur, hauteur, confiance] — image redressée, origine en haut à gauche."
+      },
+      "Reading": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "engine",
+          "sha",
+          "pages"
+        ],
+        "properties": {
+          "engine": {
+            "type": "string"
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "w",
+                "h",
+                "angle",
+                "image",
+                "lines"
+              ],
+              "properties": {
+                "w": {
+                  "type": "integer",
+                  "minimum": 64,
+                  "maximum": 1970
+                },
+                "h": {
+                  "type": "integer",
+                  "minimum": 64,
+                  "maximum": 1970
+                },
+                "angle": {
+                  "type": "integer",
+                  "minimum": -500,
+                  "maximum": 500
+                },
+                "image": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Word"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1600
+                  },
+                  "minItems": 0,
+                  "maxItems": 1600
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        }
+      },
+      "Event": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "writer",
+                  "writer2"
+                ]
+              },
+              "role": {
+                "const": "writer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "settings"
+                ],
+                "properties": {
+                  "settings": {
+                    "$ref": "#/components/schemas/Settings"
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "retry"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "writer",
+                  "writer2"
+                ]
+              },
+              "role": {
+                "const": "writer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "settings",
+                  "reason"
+                ],
+                "properties": {
+                  "settings": {
+                    "$ref": "#/components/schemas/Settings"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 180,
+                    "description": "حرف واحد على الأقل؛ دون محددات وسوم أو محارف تحكم."
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "cancel"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "writer",
+                  "writer2"
+                ]
+              },
+              "role": {
+                "const": "writer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 180,
+                    "description": "حرف واحد على الأقل؛ دون محددات وسوم أو محارف تحكم."
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "submit"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "writer",
+                  "writer2"
+                ]
+              },
+              "role": {
+                "const": "writer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "checked",
+                  "pages"
+                ],
+                "properties": {
+                  "checked": {
+                    "const": true
+                  },
+                  "pages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 14000
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "approve"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "reviewer"
+                ]
+              },
+              "role": {
+                "const": "reviewer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "checked"
+                ],
+                "properties": {
+                  "checked": {
+                    "const": true
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "return",
+                  "hold",
+                  "restore",
+                  "reopen"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "reviewer"
+                ]
+              },
+              "role": {
+                "const": "reviewer"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 180,
+                    "description": "حرف واحد على الأقل؛ دون محددات وسوم أو محارف تحكم."
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "read"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "engine"
+                ]
+              },
+              "role": {
+                "const": "worker"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "$ref": "#/components/schemas/Reading"
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "meta",
+              "seq",
+              "prev",
+              "op",
+              "at",
+              "by",
+              "role",
+              "command",
+              "data",
+              "sha"
+            ],
+            "properties": {
+              "meta": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 52
+              },
+              "prev": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "fail"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "engine"
+                ]
+              },
+              "role": {
+                "const": "worker"
+              },
+              "command": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  }
+                }
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        ]
+      },
+      "Record": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "meta",
+          "events"
+        ],
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "minItems": 1,
+            "maxItems": 52
+          }
+        }
+      },
+      "Open": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record",
+          "photos",
+          "stale",
+          "tag"
+        ],
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/Record"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "contentEncoding": "base64",
+              "contentMediaType": "image/jpeg"
+            },
+            "minItems": 0,
+            "maxItems": 5
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^\"axr1\\.[a-f0-9]{64}\"$"
+          }
+        }
+      }
+    }
+  }
+}

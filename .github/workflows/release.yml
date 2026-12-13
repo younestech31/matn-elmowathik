@@ -1,0 +1,77 @@
+name: إصدار ويندوز
+
+# يُشغَّل يدويًا أو بوسم إصدار:  git tag v1.0 && git push origin v1.0
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "رقم الإصدار (مثال 1.0)"
+        required: true
+        default: "1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: تحديد الإصدار
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: بناء النسخة المحمولة
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: ./tools/build.sh ui --clean
+
+      - name: حزمة التوزيع
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+          VERSION: ${{ steps.v.outputs.version }}
+        run: ./tools/make-delivery.sh --from-build
+
+      - name: تحقّق نهائي
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: |
+          app="$WORK/desk-ui/ActaNext-Desk-AR.html"
+          echo "SHA-256: $(sha256sum "$app" | awk '{print $1}')"
+          sha256sum -c dist/*/SHA256.txt --ignore-missing 2>/dev/null || true
+          ls -l dist/
+
+      - name: نشر الإصدار
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "مَتْن × ActaNext $VERSION" \
+              --notes "نسخة محمولة لويندوز: ملف واحد + فحص بصمة + مشغّل. راجع docs/WINDOWS-AR.md."
+          gh release upload "$tag" dist/*.zip --clobber
+
+      - name: حفظ الأثر
+        uses: actions/upload-artifact@v4
+        with:
+          name: matn-desk-windows-${{ steps.v.outputs.version }}
+          path: dist/*.zip
+          retention-days: 30

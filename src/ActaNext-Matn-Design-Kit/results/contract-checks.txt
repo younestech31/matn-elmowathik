@@ -1,0 +1,7 @@
+OK: 8 Matn reference files match the recorded release hashes
+OK: OpenAPI 3.1, 31 paths, 33 operations; strong precondition + key policy and CSV match
+OK: JSON Schema 2020-12; identical embedded CDM; five migrated drafts + role/share demonstrator
+OK: 10 synthetic HTTP exchanges; cross-runtime content digests of r1 and r2
+OK: 13 body cases and 4 invalid tag cases; structural checks only
+OK: 16 F, 9 N, 25 MT; 13 design decisions; 8 milestones/31 baseline weeks; 25 mappings, 20 unapproved fee scenarios, 12 gates
+OK: report facts, 3 parseable SVGs and 10 RTL OOXML worksheets; no live calls

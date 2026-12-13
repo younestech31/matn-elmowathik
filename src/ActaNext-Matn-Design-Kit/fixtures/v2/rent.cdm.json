@@ -1,0 +1,298 @@
+{
+  "format": "actanext.cdm",
+  "version": 2,
+  "ref": "DEMO-RENT",
+  "title": {
+    "ar": "عقد إيجار سكني"
+  },
+  "testOnly": false,
+  "templateVersionId": null,
+  "roles": [],
+  "assets": [],
+  "fields": [
+    {
+      "id": "owner",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "",
+      "labels": {
+        "ar": "اسم المؤجر"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "tenant",
+      "kind": "person",
+      "required": true,
+      "group": "الأطراف",
+      "value": "",
+      "labels": {
+        "ar": "اسم المستأجر"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "address",
+      "kind": "text",
+      "required": true,
+      "group": "العين المؤجرة",
+      "value": "",
+      "labels": {
+        "ar": "عنوان السكن"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "rooms",
+      "kind": "number",
+      "required": true,
+      "group": "العين المؤجرة",
+      "value": "",
+      "labels": {
+        "ar": "عدد الغرف"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "start",
+      "kind": "date",
+      "required": true,
+      "group": "مدة الإيجار",
+      "value": "",
+      "labels": {
+        "ar": "بداية الإيجار"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "duration",
+      "kind": "duration",
+      "required": true,
+      "group": "مدة الإيجار",
+      "value": "",
+      "labels": {
+        "ar": "مدة الإيجار"
+      },
+      "roleId": null,
+      "assetId": null
+    },
+    {
+      "id": "rent",
+      "kind": "money",
+      "required": true,
+      "group": "الأجرة",
+      "value": "",
+      "labels": {
+        "ar": "الإيجار الشهري"
+      },
+      "roleId": null,
+      "assetId": null
+    }
+  ],
+  "clauses": [
+    {
+      "uid": "parties",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "أطراف الإيجار",
+          "runs": [
+            {
+              "type": "text",
+              "text": "تتعلّق هذه المسوّدة بالمؤجر ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.1",
+              "key": "owner",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " والمستأجر ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.2",
+              "key": "tenant",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "place",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "وصف السكن",
+          "runs": [
+            {
+              "type": "text",
+              "text": "محلّ الإيجار سكن بعنوان ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.3",
+              "key": "address",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": "، وعدد غرفه ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.4",
+              "key": "rooms",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "duration",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "مدة الإيجار",
+          "runs": [
+            {
+              "type": "text",
+              "text": "يقترح الطرفان مدة قدرها ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.5",
+              "key": "duration",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " تبدأ بتاريخ ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.6",
+              "key": "start",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "rent",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "الأجرة",
+          "runs": [
+            {
+              "type": "text",
+              "text": "الأجرة الشهرية المقترحة هي ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.7",
+              "key": "rent",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": ". تُستكمل شروط الأداء والضمان بعد المراجعة.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "handover",
+      "originVersionId": null,
+      "lock": "open",
+      "align": "right",
+      "variants": {
+        "ar": {
+          "title": "حالة السكن",
+          "runs": [
+            {
+              "type": "text",
+              "text": "يُعدّ ",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.8",
+              "key": "owner",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " و",
+              "bold": false
+            },
+            {
+              "type": "fieldRef",
+              "uid": "occ.9",
+              "key": "tenant",
+              "bold": false,
+              "format": "display"
+            },
+            {
+              "type": "text",
+              "text": " محضرًا يصف حالة السكن عند التسليم.",
+              "bold": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

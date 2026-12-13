@@ -1,0 +1,496 @@
+/* Only the thin bridge and explicit entry points. The tools have isolated styles. */
+.docs-center.navlink:not(.active) svg,
+.documentbar .desk-draft svg,
+.desk-version svg,
+.desk-slip svg {
+  color: var(--pine);
+}
+.docs-center .count {
+  background: var(--pine-soft);
+  color: var(--pine-deep);
+}
+.desk-finance.btn,
+.desk-draft.btn,
+.desk-version.btn,
+.desk-slip.btn {
+  background: #eaf7f3;
+  border-color: #c6e4dd;
+  color: #076258;
+}
+.desk-finance.btn:not(:disabled):hover,
+.desk-draft.btn:not(:disabled):hover,
+.desk-version.btn:not(:disabled):hover,
+.desk-slip.btn:not(:disabled):hover {
+  background: #d5eee7;
+  border-color: #9fd2c5;
+}
+.book-title .actions {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.documentbar .desk-draft.btn {
+  padding-inline: 12px;
+  gap: 6px;
+}
+.dialog:has(.money-paper) footer {
+  flex-wrap: wrap;
+}
+html:has(.toolroom[open]) {
+  overflow: hidden;
+}
+.toolroom {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  max-height: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #f5f7f8;
+  overflow: hidden;
+  color: var(--ink);
+  --s: 50px;
+  --bar: #0a4745;
+}
+.toolroom[open] {
+  display: flex;
+  flex-direction: column;
+}
+.toolroom::backdrop {
+  background: #143f41a6;
+}
+.room-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  min-height: var(--s);
+  background: var(--bar);
+  color: white;
+  padding: 6px 21px;
+  flex: none;
+  font-size: 13px;
+  z-index: 5;
+}
+.room-bar button,
+.room-tabs,
+.room-edge,
+.room-heading,
+.held {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: inherit;
+  white-space: nowrap;
+}
+.room-tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 3px;
+  padding: 3px;
+  background: #082f3091;
+  border-radius: 10px;
+}
+.room-tabs button {
+  padding: 4px 17px;
+  min-height: 29px;
+  border-radius: 7px;
+  color: #cbe6df;
+  font-weight: 500;
+}
+.room-tabs button.present {
+  background: #f1fbf7;
+  color: var(--pine-deep);
+  font-weight: 600;
+}
+.room-tabs button.present:disabled {
+  opacity: 1;
+}
+.room-heading {
+  border-inline-start: 1px solid #e0faf72e;
+  padding-inline-start: 14px;
+  gap: 10px;
+  color: #b5d8d4;
+  justify-content: flex-start;
+  font-size: 12px;
+  min-width: 0;
+  max-width: calc(50% - 273px);
+}
+.room-heading bdi {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+}
+.room-heading span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.room-edge {
+  margin-inline-start: auto;
+  gap: 13px;
+}
+.room-bar .room-back,
+.room-info {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 33px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: white;
+  flex: none;
+}
+.room-info {
+  width: 34px;
+  border: 1px solid #e6fffb2a;
+}
+.room-bar .room-back:not(:disabled):hover,
+.room-info:hover,
+.room-tabs button:not(:disabled):not(.present):hover,
+.room-info[aria-expanded='true'] {
+  background: #f4ffff1c;
+}
+.room-bar button:focus-visible {
+  outline: 2px solid #ffe79c;
+  outline-offset: 1px;
+}
+.room-shade {
+  position: absolute;
+  inset: var(--s) 0 0;
+  display: block;
+  width: 100%;
+  background: #16353f34;
+  z-index: 3;
+  cursor: default;
+}
+.room-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.room-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+.room-wait {
+  position: absolute;
+  inset: var(--s) 0 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--ground);
+  padding: 18px;
+  z-index: 2;
+}
+.room-wait > div {
+  width: min(100%, 450px);
+  padding: 26px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--elevated);
+}
+.room-wait > div > svg {
+  color: var(--pine);
+  margin: 0 auto 10px;
+}
+.room-wait h2,
+.room-help h2 {
+  font-size: 17px;
+}
+.room-wait p,
+.room-help p {
+  margin: 7px 0 13px;
+  font-size: 13px;
+  line-height: 1.77;
+  color: var(--secondary);
+}
+.room-wait .btn {
+  display: inline-flex;
+  margin-top: 4px;
+}
+.room-help {
+  position: absolute;
+  top: calc(var(--s) + 8px);
+  inset-inline-end: 16px;
+  width: min(415px, calc(100% - 32px));
+  background: white;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 21px;
+  border-radius: 15px;
+  box-shadow: var(--elevated);
+  border: 1px solid var(--line);
+  z-index: 4;
+  max-height: calc(100dvh - var(--s) - 22px);
+  overflow: auto;
+}
+.room-icon {
+  background: var(--pine-soft);
+  color: var(--pine);
+  padding: 9px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.room-help .btn {
+  font-size: 12px;
+  min-height: 34px;
+  display: inline-flex;
+  padding: 7px 12px;
+}
+.room-help .finish-room {
+  margin-top: 13px;
+  color: var(--red);
+  font-size: 12px;
+}
+.room-help .room-warning {
+  margin-top: 12px;
+  padding: 13px;
+  background: #fff2e3;
+  color: #7a4817;
+  border-radius: 10px;
+}
+.room-warning strong {
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.room-warning button + button {
+  margin-inline-start: 8px;
+}
+@media (max-width: 1150px) {
+  .room-heading span:not(:only-child) {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  .room-heading {
+    display: none;
+  }
+  .room-bar {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .documentbar .desk-draft.btn svg {
+    display: none;
+  }
+  .documentbar .desk-draft.btn {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 553px) and (max-width: 850px) {
+  .documentbar .word span {
+    font-size: 0;
+  }
+  .documentbar .word span:before {
+    content: 'Word';
+    font-size: 13px;
+  }
+  .documentbar .actions .savebtn span {
+    display: none;
+  }
+  .documentbar .actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .documentbar .word svg {
+    display: none;
+  }
+  .documentbar .actions .btn {
+    padding-inline: 9px;
+  }
+  .document-identity {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+@media (max-width: 700px) {
+  .room-tabs button {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+  .room-edge {
+    gap: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .toolroom {
+    --s: 46px;
+  }
+  .room-bar {
+    gap: 2px;
+    padding: 5px 9px;
+  }
+  .room-bar .room-back {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .room-tabs button {
+    padding-inline: 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .room-tabs {
+    gap: 0;
+  }
+  .room-info {
+    border: none;
+  }
+  .held svg {
+    width: 14px;
+  }
+  .room-heading {
+    display: none;
+  }
+  .room-help {
+    padding: 17px;
+    gap: 10px;
+  }
+}
+@media (max-width: 552px) {
+  .documentbar .actions {
+    min-width: 0;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .documentbar .btn {
+    padding-inline: 9px;
+  }
+  .book-title .actions .btn {
+    padding-inline: 7px;
+    white-space: nowrap;
+    flex: 1 1 auto;
+    gap: 5px;
+  }
+  .book-title .actions {
+    gap: 6px;
+  }
+  .documentbar .actions .savebtn span {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .room-tabs button svg,
+  .room-back span {
+    display: none;
+  }
+  .room-bar {
+    gap: 0;
+    padding-inline: 5px;
+  }
+  .room-edge .held {
+    display: none;
+  }
+  .documentbar .word svg,
+  .book-title .actions .btn svg:not(.desk-finance svg) {
+    display: none;
+  }
+  .dialog:has(.money-paper) footer {
+    gap: 6px;
+  }
+  .dialog:has(.money-paper) footer .btn {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .dialog:has(.money-paper) footer .btn svg {
+    display: none;
+  }
+}
+@media (max-width: 403px) {
+  .book-title .actions .desk-finance svg,
+  .documentbar .actions .solid svg {
+    display: none;
+  }
+  .documentbar .word span {
+    font-size: 0;
+  }
+  .documentbar .word span:before {
+    content: 'Word';
+    font-size: 12px;
+  }
+  .documentbar .word svg {
+    display: none;
+  }
+  .documentbar .actions {
+    gap: 5px;
+  }
+  .documentbar .actions .btn {
+    padding-inline: 7px;
+  }
+  .book-title .actions {
+    gap: 5px;
+  }
+  .book-title .actions .btn {
+    font-size: 11.6px;
+    padding-inline: 5px;
+  }
+  .room-back {
+    min-width: 35px;
+  }
+  .room-icon {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .room-tabs button {
+    font-size: 11.6px;
+    padding-inline: 9px;
+  }
+  .room-bar .room-info {
+    width: 31px;
+  }
+  .documentbar .actions .btn {
+    font-size: 11.5px;
+    padding-inline: 6px;
+  }
+  .book-title .actions .btn {
+    font-size: 11.4px;
+    min-width: auto;
+    padding-inline: 4px;
+  }
+}
+@media print {
+  .toolroom:not([open]) {
+    display: none !important;
+  }
+}
+.other-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  font-size: 12.5px;
+  padding: 6px 10px;
+  background: #fff0d4;
+  color: #703c0e;
+  border-bottom: 1px solid #ebd6b2;
+}
+.other-selection button {
+  color: #6d3503;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  padding: 2px 3px;
+  flex: none;
+}
+@media (max-width: 430px) {
+  .other-selection {
+    font-size: 11.8px;
+    gap: 5px;
+  }
+  .other-selection svg {
+    display: none;
+  }
+}

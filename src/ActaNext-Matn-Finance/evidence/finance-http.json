@@ -1,0 +1,53 @@
+{
+  "passed": 21,
+  "tests": [
+    "Authorized amount-to-words service and three immutable training schedules",
+    "Assigned readers, reviewers, other office, overrides, unknown schedule and quantity limits",
+    "Study §3.5: 321925.00 subtotal, no unit price, idempotent estimate, posting forbidden",
+    "Effective-date boundary and historical pin: old estimate preserved, stale post and recalculation refused",
+    "Two-server concurrent posting: exactly one 200, one 409; explicit training consent and quote digest",
+    "Posting freezes price and date including restore but not other edits; open balance prevents archive",
+    "Invalid payments leave no audit, balance or sequence change; exact unit, positive and allocation guards",
+    "Simultaneous cash retry, same identity and key: exactly one movement and one receipt",
+    "Concurrent cheque with distinct keys: one reservation, no receipt and no reduction of outstanding",
+    "Rejection needs evidence, reason and version; permanent instrument uniqueness despite rejection",
+    "Same normalized tool across files rejected atomically, separate tenant allowed to reuse its own namespace",
+    "Replacement transfer needs clearing proof; receipt replay survives newer ledger versions; no silent rejection",
+    "Reauthorization before money replay, statement, dashboard and binary receipt download",
+    "Archived settlement remains in the Algiers register, while only entitled profiles can export its full journal",
+    "Archive blocks new write; reviewer-only signed counter-entry, preserved historical bytes and reopened balance",
+    "Bilingual DOCX card and reversal match every source paragraph and split 850.00 / 5150.00 outstanding",
+    "Concurrent final reservation and concurrent cheque clearing each commit once",
+    "Database append-only facts, projection-only updates, overlap guard, empty default tenant and six payment events",
+    "Signed settlement register, range validation, method filter, role restrictions, reminders and tenant separation",
+    "Independent dossier ACL also filters the register on every read",
+    "Authorized export contains a verifiable prefix, projection and unchanged archive history without CDM or party names"
+  ],
+  "example": {
+    "total": "1000000",
+    "paid": "400000",
+    "outstanding": "600000",
+    "officeOpen": "85000",
+    "thirdOpen": "515000",
+    "seq": 10,
+    "revision": 2,
+    "head": 3
+  },
+  "artifacts": {
+    "receipt": {
+      "sha256": "4ef0ed7221e37e227ff379748fe5fc5edb8c69e82d24f55de3aff594d0a090fe",
+      "bytes": 24857,
+      "paragraphs": 10
+    },
+    "reversal": {
+      "sha256": "9d754b999cf5ec83505cf864af9b211fa3f3cc04603cac3ccc173e04c4791c97",
+      "bytes": 27217,
+      "paragraphs": 10
+    },
+    "card": {
+      "sha256": "5fca5592688370d9000966c303b6381c2611693f94586c8fd39d99c11003f389",
+      "bytes": 34836,
+      "paragraphs": 12
+    }
+  }
+}

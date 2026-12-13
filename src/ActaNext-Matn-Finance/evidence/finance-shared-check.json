@@ -1,0 +1,37 @@
+{
+  "consistency": true,
+  "trainingOnly": true,
+  "pinMatched": true,
+  "signatureVerified": false,
+  "reference": "ACT-2026-0014",
+  "count": 11,
+  "last": "1a0be8b948eaaa8cbbe0ba61a38b023f71f0cd304e075b17bc409cf3712f1622",
+  "totalsMinor": {
+    "total": "1000000",
+    "paid": "400000",
+    "pending": "0",
+    "outstanding": "600000",
+    "available": "600000"
+  },
+  "outputs": [
+    {
+      "type": "receipt:10",
+      "sha256": "10cca0847e370d76458747be5209c1cddb3b216fe37bef7669007afd897a2e12"
+    },
+    {
+      "type": "receipt:11",
+      "sha256": "cd642f8d5f65b42b7a898d4682ce79be364000dcdebbd068af0f0f733cba391b"
+    },
+    {
+      "type": "card:11",
+      "sha256": "06871fe922a86a4e6f9bda31a18d0d230946237758ef1472b1634a5600c2477a"
+    }
+  ],
+  "registers": [
+    {
+      "matched": 2,
+      "statementRows": 2,
+      "matchedNet": "0"
+    }
+  ]
+}

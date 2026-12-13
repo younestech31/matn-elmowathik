@@ -1,0 +1,67 @@
+تحديد محاولات الدخول ببعدين: الحساب + مصدر الشبكة (CR-02)
+Two-dimension login throttling: account + network source (CR-02)
+
+--- a/app/Services/Sessions.php
++++ b/app/Services/Sessions.php
+@@ -16,17 +16,20 @@
+             : [];
+         return ['demo' => self::demo(), 'users' => $items];
+     }
+-    public function login(array $data): array
++    public function login(array $data, string $ip = ''): array
+     {
+         $uid = strtolower(trim(is_string($data['login'] ?? null) ? $data['login'] : ''));
+         $pwd = is_string($data['password'] ?? null) ? $data['password'] : '';
+         Problem::require(strlen($uid) <= 100 && strlen($pwd) <= 300);
+-        $bucket = hash('sha256', $uid);
+-        $n = $this->db->val(
+-            "INSERT INTO ax_auth.throttle AS t VALUES (?,1,now()+interval '1 minute') ON CONFLICT(bucket) DO UPDATE SET count=case when t.until_at<now() then 1 else t.count+1 end, until_at=case when t.until_at<now() then now()+interval '1 minute' else t.until_at end RETURNING count",
+-            [$bucket],
+-        );
++        // بُعدان مستقلّان: لكل حساب ولكل مصدر شبكي — محاولات كثيرة على حسابات
++        // متفرّقة من جهاز واحد (spraying) تُوقف أيضًا.
++        $n = $this->bump('u|' . $uid);
+         Problem::require($n <= (self::demo() ? 180 : 10), 'طلبات دخول كثيرة. انتظر دقيقة.', 'THROTTLED', 429);
++        $peer = $this->peer($ip);
++        if ($peer !== '') {
++            $m = $this->bump('ip|' . $peer);
++            Problem::require($m <= (self::demo() ? 600 : 40), 'محاولات دخول كثيرة من هذا الجهاز. انتظر دقيقة.', 'THROTTLED', 429);
++        }
+         $account = $this->db->one('SELECT * FROM ax_auth.identities WHERE login=?', [$uid]);
+         $valid =
+             $account &&
+@@ -45,6 +48,21 @@
+             return ['token' => $raw, 'login' => $uid, 'ttl' => 7200];
+         });
+     }
++    /** يزيد عدّاد النافذة (دقيقة) ويعيد القيمة الحالية. */
++    private function bump(string $key): int
++    {
++        return (int) $this->db->val(
++            "INSERT INTO ax_auth.throttle AS t VALUES (?,1,now()+interval '1 minute') ON CONFLICT(bucket) DO UPDATE SET count=case when t.until_at<now() then 1 else t.count+1 end, until_at=case when t.until_at<now() then now()+interval '1 minute' else t.until_at end RETURNING count",
++            [hash('sha256', $key)],
++        );
++    }
++
++    /** عنوان صالح فقط؛ أي شكل آخر ⇒ لا بُعد IP (لا يفتح الباب ولا يمنع الدخول الشرعي). */
++    private function peer(string $raw): string
++    {
++        return $raw !== '' && filter_var($raw, FILTER_VALIDATE_IP) ? $raw : '';
++    }
++
+     private function active(array $r): array
+     {
+         $this->db->tenant($r['office_id']);
+--- a/app/Http/OfficeGateway.php
++++ b/app/Http/OfficeGateway.php
+@@ -71,7 +71,9 @@
+             if ($op === 'session') {
+                 $value = $s->choices() + ['allowFiles' => getenv('AX_ALLOW_FILES') === '1'];
+             } elseif ($op === 'login') {
+-                $value = $s->login($body);
++                // عنوان المصدر من الطلب نفسه (يحترم trusted proxies في Laravel)،
++                // ولا يُقرأ من جسم الطلب أبدًا.
++                $value = $s->login($body, (string) $r->ip());
+             } elseif ($op === 'logout') {
+                 $value = $s->logout($token);
+             } else {

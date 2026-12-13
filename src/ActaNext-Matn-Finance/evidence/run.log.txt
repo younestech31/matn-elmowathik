@@ -1,0 +1,601 @@
+
+> actanext-matn-office@0.4.0 test
+> node --test tests/domain.test.mjs tests/studio.test.mjs tests/extract.test.mjs tests/finance.test.mjs tests/values.test.mjs
+
+TAP version 13
+# Subtest: sale templates are distinct, well formed and pin their sources
+ok 1 - sale templates are distinct, well formed and pin their sources
+  ---
+  duration_ms: 14.102652
+  ...
+# Subtest: two people with equal names have distinct roles, versions and shares
+ok 2 - two people with equal names have distinct roles, versions and shares
+  ---
+  duration_ms: 1.031962
+  ...
+# Subtest: integer fraction algebra and invalid shares
+ok 3 - integer fraction algebra and invalid shares
+  ---
+  duration_ms: 0.71319
+  ...
+# Subtest: Arabic digits and centimes normalized without floats
+ok 4 - Arabic digits and centimes normalized without floats
+  ---
+  duration_ms: 0.259308
+  ...
+# Subtest: zero, invalid calendar day and reversed delivery fail readiness not draft
+ok 5 - zero, invalid calendar day and reversed delivery fail readiness not draft
+  ---
+  duration_ms: 13.384146
+  ...
+# Subtest: A: a single non-empty proposal updates three linked occurrences not its namesake
+ok 6 - A: a single non-empty proposal updates three linked occurrences not its namesake
+  ---
+  duration_ms: 3.646985
+  ...
+# Subtest: B and C: order-independent conflict; no unrelated value is applied
+ok 7 - B and C: order-independent conflict; no unrelated value is applied
+  ---
+  duration_ms: 1.264331
+  ...
+# Subtest: matching numerics coalesce; clearing is explicit and atomic
+ok 8 - matching numerics coalesce; clearing is explicit and atomic
+  ---
+  duration_ms: 10.522324
+  ...
+# Subtest: reject wrong key for known slot; stable slot may move, not be reused twice
+ok 9 - reject wrong key for known slot; stable slot may move, not be reused twice
+  ---
+  duration_ms: 5.459602
+  ...
+# Subtest: a fresh slot can reference an existing field without changing party data
+ok 10 - a fresh slot can reference an existing field without changing party data
+  ---
+  duration_ms: 2.750409
+  ...
+# Subtest: protected clause cannot be moved, removed, retitled or unlocked
+ok 11 - protected clause cannot be moved, removed, retitled or unlocked
+  ---
+  duration_ms: 3.775497
+  ...
+# Subtest: server owns model identity, metadata, generators and field definitions
+ok 12 - server owns model identity, metadata, generators and field definitions
+  ---
+  duration_ms: 4.627317
+  ...
+# Subtest: empty text, orphan field and raw braces cannot pass review
+ok 13 - empty text, orphan field and raw braces cannot pass review
+  ---
+  duration_ms: 4.21903
+  ...
+# Subtest: clause move and field update diff show semantic changes
+ok 14 - clause move and field update diff show semantic changes
+  ---
+  duration_ms: 3.074347
+  ...
+# Subtest: normalization, key sorting, ordered arrays and integer profile
+ok 15 - normalization, key sorting, ordered arrays and integer profile
+  ---
+  duration_ms: 2.791555
+  ...
+# Subtest: document transport controls and text boundaries
+ok 16 - document transport controls and text boundaries
+  ---
+  duration_ms: 3.696922
+  ...
+# Subtest: restore rehydrates the old projection and pins under its own digest
+ok 17 - restore rehydrates the old projection and pins under its own digest
+  ---
+  duration_ms: 4.052003
+  ...
+# Subtest: reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+ok 18 - reject swapped renderer or foreign digest; draft bytes are stable, revision-specific
+  ---
+  duration_ms: 11.897723
+  ...
+# Subtest: replay recorded input vectors A/B/C on a two-key demonstration
+ok 19 - replay recorded input vectors A/B/C on a two-key demonstration
+  ---
+  duration_ms: 2.177428
+  ...
+# Subtest: co-owned sale fractions are pinned projections, not arbitrary editable labels
+ok 20 - co-owned sale fractions are pinned projections, not arbitrary editable labels
+  ---
+  duration_ms: 3.280263
+  ...
+# Subtest: Portable proposal uses structural placeholders, not file values or identities; it can bind to a new property
+ok 21 - Portable proposal uses structural placeholders, not file values or identities; it can bind to a new property
+  ---
+  duration_ms: 26.045136
+  ...
+# Subtest: Co-owner references are abstracted only for complete ordered name and share groups, independent of namesakes
+ok 22 - Co-owner references are abstracted only for complete ordered name and share groups, independent of namesakes
+  ---
+  duration_ms: 3.813309
+  ...
+# Subtest: Reject protected sections, edition-only and mandate-only keys, and typed pseudo-tokens instead of leaking a literal
+ok 23 - Reject protected sections, edition-only and mandate-only keys, and typed pseudo-tokens instead of leaking a literal
+  ---
+  duration_ms: 2.409771
+  ...
+# Subtest: Known values in free title or text block proposals, including split bold runs, folded Arabic and localised digits
+ok 24 - Known values in free title or text block proposals, including split bold runs, folded Arabic and localised digits
+  ---
+  duration_ms: 3.481782
+  ...
+# Subtest: Re-proposing a linked snippet keeps bold bindings and the original condition without the release or occurrence IDs
+ok 25 - Re-proposing a linked snippet keeps bold bindings and the original condition without the release or occurrence IDs
+  ---
+  duration_ms: 8.069913
+  ...
+# Subtest: Synthetic G01 · أساس صفري
+ok 26 - Synthetic G01 · أساس صفري
+  ---
+  duration_ms: 11.2002
+  ...
+# Subtest: Synthetic G02 · قيمة عادية
+ok 27 - Synthetic G02 · قيمة عادية
+  ---
+  duration_ms: 5.337942
+  ...
+# Subtest: Synthetic G03 · دون الحد الأدنى
+ok 28 - Synthetic G03 · دون الحد الأدنى
+  ---
+  duration_ms: 6.629867
+  ...
+# Subtest: Synthetic G04 · عند الحد الأدنى
+ok 29 - Synthetic G04 · عند الحد الأدنى
+  ---
+  duration_ms: 3.777263
+  ...
+# Subtest: Synthetic G05 · فوق الحد الأدنى
+ok 30 - Synthetic G05 · فوق الحد الأدنى
+  ---
+  duration_ms: 4.263259
+  ...
+# Subtest: Synthetic G06 · قبل تغيّر الشريحة
+ok 31 - Synthetic G06 · قبل تغيّر الشريحة
+  ---
+  duration_ms: 2.789995
+  ...
+# Subtest: Synthetic G07 · عند تغيّر الشريحة
+ok 32 - Synthetic G07 · عند تغيّر الشريحة
+  ---
+  duration_ms: 2.737976
+  ...
+# Subtest: Synthetic G08 · بعد تغيّر الشريحة
+ok 33 - Synthetic G08 · بعد تغيّر الشريحة
+  ---
+  duration_ms: 2.579921
+  ...
+# Subtest: Synthetic G09 · عند السقف
+ok 34 - Synthetic G09 · عند السقف
+  ---
+  duration_ms: 3.225495
+  ...
+# Subtest: Synthetic G10 · بعد السقف
+ok 35 - Synthetic G10 · بعد السقف
+  ---
+  duration_ms: 3.208691
+  ...
+# Subtest: Synthetic G11 · رسم تابع
+ok 36 - Synthetic G11 · رسم تابع
+  ---
+  duration_ms: 5.425715
+  ...
+# Subtest: Synthetic G12 · كسور التقريب
+ok 37 - Synthetic G12 · كسور التقريب
+  ---
+  duration_ms: 2.621856
+  ...
+# Subtest: Synthetic G13 · إعفاء مثبت
+ok 38 - Synthetic G13 · إعفاء مثبت
+  ---
+  duration_ms: 5.408903
+  ...
+# Subtest: Synthetic G14 · إعفاء غير مثبت
+ok 39 - Synthetic G14 · إعفاء غير مثبت
+  ---
+  duration_ms: 1.985062
+  ...
+# Subtest: Synthetic G15 · مبلغ ثابت
+ok 40 - Synthetic G15 · مبلغ ثابت
+  ---
+  duration_ms: 2.804779
+  ...
+# Subtest: Synthetic G16 · نسخ متعددة
+ok 41 - Synthetic G16 · نسخ متعددة
+  ---
+  duration_ms: 2.778368
+  ...
+# Subtest: Synthetic G17 · وحدة بلا سعر
+ok 42 - Synthetic G17 · وحدة بلا سعر
+  ---
+  duration_ms: 4.466467
+  ...
+# Subtest: Synthetic G18 · اليوم السابق للتغيير
+ok 43 - Synthetic G18 · اليوم السابق للتغيير
+  ---
+  duration_ms: 2.205089
+  ...
+# Subtest: Synthetic G19 · يوم التغيير
+ok 44 - Synthetic G19 · يوم التغيير
+  ---
+  duration_ms: 2.113966
+  ...
+# Subtest: Synthetic G20 · تداخل أو غياب قاعدة
+ok 45 - Synthetic G20 · تداخل أو غياب قاعدة
+  ---
+  duration_ms: 2.237638
+  ...
+# Subtest: Centimes: decimal grammar, full domain, round-trip beyond Number.MAX_SAFE_INTEGER
+ok 46 - Centimes: decimal grammar, full domain, round-trip beyond Number.MAX_SAFE_INTEGER
+  ---
+  duration_ms: 0.45408
+  ...
+# Subtest: Exact DZD, AR dual/plural/centimes and FR plurals, conjunctions, million de
+ok 47 - Exact DZD, AR dual/plural/centimes and FR plurals, conjunctions, million de
+  ---
+  duration_ms: 0.45142
+  ...
+# Subtest: Effective date is calendar-checked and intervals are half-open; no fallback
+ok 48 - Effective date is calendar-checked and intervals are half-open; no fallback
+  ---
+  duration_ms: 0.341222
+  ...
+# Subtest: Closed schema: reject free code, cycles, bogus tiers, untrusted ref, wrong authority and bucket
+ok 49 - Closed schema: reject free code, cycles, bogus tiers, untrusted ref, wrong authority and bucket
+  ---
+  duration_ms: 1.104462
+  ...
+# Subtest: Missing lab unit price also fails closed; zero price not substituted
+ok 50 - Missing lab unit price also fails closed; zero price not substituted
+  ---
+  duration_ms: 3.506291
+  ...
+# Subtest: No UI price override, date override, fake digest, 51 units, bad type or role
+ok 51 - No UI price override, date override, fake digest, 51 units, bad type or role
+  ---
+  duration_ms: 16.672533
+  ...
+# Subtest: Pinned post requires explicit confirmation and current quote+head; unique per act
+ok 52 - Pinned post requires explicit confirmation and current quote+head; unique per act
+  ---
+  duration_ms: 10.582685
+  ...
+# Subtest: Cash 4,000 → pending 6,000 → rejected → replacement transfer → cleared → independent reversal
+ok 53 - Cash 4,000 → pending 6,000 → rejected → replacement transfer → cleared → independent reversal
+  ---
+  duration_ms: 39.328102
+  ...
+# Subtest: Hashed journal replay rejects prior byte changes, truncation in the middle, and rehashed bogus splits
+ok 54 - Hashed journal replay rejects prior byte changes, truncation in the middle, and rehashed bogus splits
+  ---
+  duration_ms: 7.225404
+  ...
+# Subtest: Pending can settle after cash reversal, retains original allocation, reservations stay separate
+ok 55 - Pending can settle after cash reversal, retains original allocation, reservations stay separate
+  ---
+  duration_ms: 10.107906
+  ...
+# Subtest: No ambiguous cash ref, pending without due, floating amount, premature settlement or stale duplicate
+ok 56 - No ambiguous cash ref, pending without due, floating amount, premature settlement or stale duplicate
+  ---
+  duration_ms: 10.022071
+  ...
+# Subtest: 250 deterministic incremental amounts: sums equal buckets; no decreasing totals and no floating point
+ok 57 - 250 deterministic incremental amounts: sums equal buckets; no decreasing totals and no floating point
+  ---
+  duration_ms: 17.006103
+  ...
+# Subtest: Signed statement: Algiers local midnight, period selection, reversal on another day, omitted pending
+ok 58 - Signed statement: Algiers local midnight, period selection, reversal on another day, omitted pending
+  ---
+  duration_ms: 8.435444
+  ...
+# Subtest: Payment card and words projection use the same amounts as the sealed event prefix
+ok 59 - Payment card and words projection use the same amounts as the sealed event prefix
+  ---
+  duration_ms: 10.020716
+  ...
+# Subtest: Audit bundle without names or source CDM reproduces historical receipt and current card offline
+ok 60 - Audit bundle without names or source CDM reproduces historical receipt and current card offline
+  ---
+  duration_ms: 22.956318
+  ...
+# Subtest: Audit verifier rejects a modified ledger, rehashed projection, duplicate key and truncated suffix against a held pin
+ok 61 - Audit verifier rejects a modified ledger, rehashed projection, duplicate key and truncated suffix against a held pin
+  ---
+  duration_ms: 13.32339
+  ...
+# Subtest: Offline cross-check of the matching statement rows, counterentry, sums and end-of-ledger proof
+ok 62 - Offline cross-check of the matching statement rows, counterentry, sums and end-of-ledger proof
+  ---
+  duration_ms: 12.200475
+  ...
+# Subtest: Arabic disambiguates 101 or 202 groups of thousands and millions; malformed tariff records rejected
+ok 63 - Arabic disambiguates 101 or 202 groups of thousands and millions; malformed tariff records rejected
+  ---
+  duration_ms: 0.395064
+  ...
+# Subtest: 3 property classes × 4 capacity scenarios: released templates always expand into distinct typed field references
+ok 64 - 3 property classes × 4 capacity scenarios: released templates always expand into distinct typed field references
+  ---
+  duration_ms: 60.053914
+  ...
+# Subtest: Unfinished recipes may be drafts only; no markup, broken braces, unsupported condition, missing required core token or unbalanced bold
+ok 65 - Unfinished recipes may be drafts only; no markup, broken braces, unsupported condition, missing required core token or unbalanced bold
+  ---
+  duration_ms: 5.356086
+  ...
+# Subtest: Extra fields: reserved ids, duplicate labels, duplicate keys and fields used only in conditional sections are rejected
+ok 66 - Extra fields: reserved ids, duplicate labels, duplicate keys and fields used only in conditional sections are rejected
+  ---
+  duration_ms: 1.563285
+  ...
+# Subtest: Independent publishing: author only, compare seq and event digest, no-op does not grow journal; reason mandatory for return
+ok 67 - Independent publishing: author only, compare seq and event digest, no-op does not grow journal; reason mandatory for return
+  ---
+  duration_ms: 2.815972
+  ...
+# Subtest: Immutable V1 execution after V2 publication: old content, role links, SHA-256, conditional text and DOCX bytes unchanged
+ok 68 - Immutable V1 execution after V2 publication: old content, role links, SHA-256, conditional text and DOCX bytes unchanged
+  ---
+  duration_ms: 23.371307
+  ...
+# Subtest: Publication is bound to a single office, exact snapshot and renderer profile
+ok 69 - Publication is bound to a single office, exact snapshot and renderer profile
+  ---
+  duration_ms: 1.800689
+  ...
+# Subtest: Template overrides: mandatory delivery, mandatory plan, typed integer and conditional representation; fractional value blocked
+ok 70 - Template overrides: mandatory delivery, mandatory plan, typed integer and conditional representation; fractional value blocked
+  ---
+  duration_ms: 5.276165
+  ...
+# Subtest: Protected authority and edition metadata, relations, references and system locks cannot be altered through PUT
+ok 71 - Protected authority and edition metadata, relations, references and system locks cannot be altered through PUT
+  ---
+  duration_ms: 8.704261
+  ...
+# Subtest: Representative has a separate version, principal name is preserved, changed power reference creates new mandate but not a new identity
+ok 72 - Representative has a separate version, principal name is preserved, changed power reference creates new mandate but not a new identity
+  ---
+  duration_ms: 6.62539
+  ...
+# Subtest: Up to five sellers plus a buyer can be represented separately; namesakes are not merged, agent has no ownership share
+ok 73 - Up to five sellers plus a buyer can be represented separately; namesakes are not merged, agent has no ownership share
+  ---
+  duration_ms: 11.851857
+  ...
+# Subtest: Entity representation cannot be skipped, role-specific scope, withdrawal, pending status and dates block Word even when a check is claimed
+ok 74 - Entity representation cannot be skipped, role-specific scope, withdrawal, pending status and dates block Word even when a check is claimed
+  ---
+  duration_ms: 22.414056
+  ...
+# Subtest: Effective checks use the newest verdict per role, revision and dossier generation
+ok 75 - Effective checks use the newest verdict per role, revision and dossier generation
+  ---
+  duration_ms: 0.320508
+  ...
+# Subtest: 12 training clauses × 12 form scenarios: eligibility, reasons, slot ownership, duplicate prevention and mandatory protected ending
+ok 76 - 12 training clauses × 12 form scenarios: eligibility, reasons, slot ownership, duplicate prevention and mandatory protected ending
+  ---
+  duration_ms: 192.200236
+  ...
+# Subtest: Inserted library section is editable but its source cannot be forged, and its linked text follows the contract
+ok 77 - Inserted library section is editable but its source cannot be forged, and its linked text follows the contract
+  ---
+  duration_ms: 7.141844
+  ...
+# Subtest: Value compatibility: Arabic and Persian digits, grouped amounts, centimes, minimum and maximum sale price
+ok 78 - Value compatibility: Arabic and Persian digits, grouped amounts, centimes, minimum and maximum sale price
+  ---
+  duration_ms: 8.1735
+  ...
+# Subtest: Value compatibility: placeholder round trip, no rendered price in fresh template, unresolved references refused
+ok 79 - Value compatibility: placeholder round trip, no rendered price in fresh template, unresolved references refused
+  ---
+  duration_ms: 11.296604
+  ...
+# Subtest: Value compatibility: a pinned Word snapshot stays immutable after a price change; stale and incomplete inputs fail
+ok 80 - Value compatibility: a pinned Word snapshot stays immutable after a price change; stale and incomplete inputs fail
+  ---
+  duration_ms: 4.807893
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 80
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1774.862696
+DECIMAL PASS: 2048 prices across 3 training rules = 6144 computations, 36864 lines, 0 differences. d1f1adaca5e42f1850058b80b56d8ba9d6b12d1e6d33688f983ecbb12bcf593c
+CREATE ROLE
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":120,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"e8462c85e207170b565fe15fa1451dc4bd3e6eecedd35bbb61e01643d5013e82"}
+OK 01 Unauthenticated access, duplicate escaped JSON keys, non-profile numbers and NUL rejected
+OK 02 Two offices, active demo members, manifests, mandatory RLS and empty default scope
+OK 03 Replay create, different intent blocked and cross-file visibility absent
+OK 04 Intake version conflict, mismatched model, invalid shares and second act rejected
+OK 05 Two sellers with the same name, exact 1/3 + 2/3, three distinct party-version links
+OK 06 Strong If-Match enforced; read and no-op write add no revision
+OK 07 Protected clause, forged trust flag and repeated occurrence id cannot be persisted
+OK 08 Conflicting batch B/C rejected atomically in both orders
+OK 09 Required proof withdrawal blocks submission; detached item no longer downloadable
+OK 10 A: save despite missing evidence, linked changes, retry after lost reply and projection consistency
+OK 11 Revocation enforced even before replay; read-only grant never permits writing
+OK 12 Actual synthetic PNG ingress, MIME filtering, file ACL, byte hash and revalidation
+OK 13 Two observed simultaneous PostgreSQL writers from one head → one 200, one 412
+OK 14 Two observed simultaneous equivalent requests → one change and one immutable receipt
+OK 15 Injected receipt failure rolls back head, revision, projection, audit and outbox
+OK 16 Retry after rollback; append-only restore with older content digest, no history rewrite
+OK 17 Frozen review, writer self-approval refused, stale state refused, revision-bound comment and no final output
+OK 18 Pinned Word r7 executed after head r8: all 14 body paragraphs, XML, CRC, footer, RTL, hash and ACL
+OK 19 Artifact reuse and worker re-authorization after withdrawal, then controlled retry
+OK 20 Independent acceptance, explicit reopening, archive lock and return
+OK 21 Immutable revisions, decisions and audit events, one outbox item per event
+OK 22 Second office repeats missing proof, stale edit, revocation, review, acceptance, Word and reverse isolation
+OK 23 Logout invalidates server session
+OK 24 Journal, mandates and checks enforce tenant RLS; only published snapshots are returned to readers
+OK 25 New clause: replay, intent mismatch, creator-only, cross-office, stale seq/hash, no-op and unknown-token publication gate
+OK 26 Frozen submission, return reason, resubmit and two HTTP publishers yield one durable office clause
+OK 27 Wrong class, non-template, unavailable office release and orphan evidence refused; changed intake detaches old authority samples
+OK 28 New contract materializes template, immutable role edges and protected authority; no spoofed origin, rules or incomplete Word
+OK 29 Typed inputs and scope guards; correcting scope reuses immutable mandate digest while document revision increases
+OK 30 Published office clause: source, specified position, idempotent insert, duplicate/locked/mismatched and stale pin rejected
+OK 31 V1 head SHA, revision list and complete CDM unchanged after V2 publication; queued Word still matches every V1 paragraph
+OK 32 A new contract pins V2, renders its changed title and uses the new 5-proof policy while V1 still needs 6
+OK 33 Evidence is necessary but not sufficient: independent rejection/reason, latest-decision CAS and exact retry, per-role readiness
+OK 34 Sample replacement, any text revision and exact restore invalidate prior checks; locked on submission and linked to final internal decision
+OK 35 Two represented sides with namesake agents, mixed sellers and shares require two independent role-specific checks
+OK 36 Append-only studio and mandate records, command-to-journal coverage; all are included in the backup comparison
+36 groups passed
+OK 01 Authorized amount-to-words service and three immutable training schedules
+OK 02 Assigned readers, reviewers, other office, overrides, unknown schedule and quantity limits
+OK 03 Study §3.5: 321925.00 subtotal, no unit price, idempotent estimate, posting forbidden
+OK 04 Effective-date boundary and historical pin: old estimate preserved, stale post and recalculation refused
+OK 05 Two-server concurrent posting: exactly one 200, one 409; explicit training consent and quote digest
+OK 06 Posting freezes price and date including restore but not other edits; open balance prevents archive
+OK 07 Invalid payments leave no audit, balance or sequence change; exact unit, positive and allocation guards
+OK 08 Simultaneous cash retry, same identity and key: exactly one movement and one receipt
+OK 09 Concurrent cheque with distinct keys: one reservation, no receipt and no reduction of outstanding
+OK 10 Rejection needs evidence, reason and version; permanent instrument uniqueness despite rejection
+OK 11 Same normalized tool across files rejected atomically, separate tenant allowed to reuse its own namespace
+OK 12 Replacement transfer needs clearing proof; receipt replay survives newer ledger versions; no silent rejection
+OK 13 Reauthorization before money replay, statement, dashboard and binary receipt download
+OK 14 Archived settlement remains in the Algiers register, while only entitled profiles can export its full journal
+OK 15 Archive blocks new write; reviewer-only signed counter-entry, preserved historical bytes and reopened balance
+OK 16 Bilingual DOCX card and reversal match every source paragraph and split 850.00 / 5150.00 outstanding
+OK 17 Concurrent final reservation and concurrent cheque clearing each commit once
+OK 18 Database append-only facts, projection-only updates, overlap guard, empty default tenant and six payment events
+OK 19 Signed settlement register, range validation, method filter, role restrictions, reminders and tenant separation
+OK 20 Independent dossier ACL also filters the register on every read
+OK 21 Authorized export contains a verifiable prefix, projection and unchanged archive history without CDM or party names
+Finance HTTP: 21 groups passed
+{"sameLedgerAndArtifacts":true,"replayedSessions":0,"sourceAndRestored":{"offices":2,"files":24,"events":236,"revisions":45,"reviewDecisions":9,"attachments":58,"word":4,"studioEvents":17,"published":4,"mandateVersions":6,"mandateChecks":6,"rules":6,"quotes":15,"postings":9,"payments":14,"payment_events":19,"money_journal":43,"moneyPrints":17,"sha256OrderedLeaves":"07b8e4336115c155b7dcb865824e8f38f3ecc459c4b60afd70c561817b211bc7"}}
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":120,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"91b9060388de901b0c33d5b7039263467976d8e51eead8dff0012f17b4b99cbd"}
+PASS 01 Dashboard, notification queue, combined file filters and empty state
+PASS 02 Role directory, archive, activity, team, help and a 6-clause template preview
+PASS 03 Create: equal names, unequal exact shares, Arabic money/area and distinct party identities
+PASS 04 Focus and autosave: changing one name refreshes three slots, survives reopening, preserves namesake
+PASS 05 Conflicting batch visibly blocked, manual second choice and independent field committed atomically
+PASS 06 Tiptap multiline Arabic, bold and atomic insertion at the caret
+PASS 07 Chromium clipboard: copy allocates a fresh occurrence; cut/move retains uid through save/reload
+PASS 08 Plain-text-only external paste, clause add/move, undo/redo and protected closing clause
+PASS 09 Missing-proof gate and issue navigation, add/withdraw/reattach then server readiness
+PASS 10 Real download equals preview paragraphs incl. inserted bold, newline, Latin and XML characters; ordinary browser PDF emitted
+PASS 11 First committed HTTP reply deliberately lost: same key/tag/body retried, only one revision
+PASS 12 Two separate browser identities, stale 412, local snapshot download, explicit merge and durable choices
+PASS 13 Compare two saved editions; restoration appends and preserves provenance
+PASS 14 Send, read-only lock, role switching, pinned comment, return with reason, amend, approve
+PASS 15 Reader grant, audit details and switching office clears restricted search and file view
+PASS 16 Mobile navigation, token → drawer → edit → save → reload
+PASS 17 A delayed refresh cannot replace typing made while the document GET was pending
+PASS 18 New typing during an acknowledged-but-held PUT is saved in order with both fields and no duplication
+PASS 19 A late Word download cannot be dispatched with the reference of a different dossier
+PASS 20 An Oran workspace response arriving after the switch to Tlemcen cannot repopulate account or search
+PASS 21 No third-party requests, unexpected HTTP responses, uncaught exceptions or other console errors
+BROWSER PASS 21 140
+{"offices":2,"files":17,"events":155,"revisions":39,"reviewDecisions":7,"attachments":41,"word":2,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"d33bbdc3f4a0130df46e66624854c552326dcce66613c3e6b5ee6669f865edaf"}
+PASS 1 Standalone file URL, seeded accounts and live Tiptap atoms
+PASS 2 Local IndexedDB persistence after reload
+PASS 3 Two local tabs compare a stale edit without implicit replacement
+PASS 4 Offline AXJ digest verified by Node; identical DOCX bytes
+PASS 5 Demo reviewer switch and approval lock
+PASS 6 Complete local intake, required samples and draft creation
+PASS 7 Opaque allow-scripts frame falls back to labelled RAM session and can edit
+PASS 8 No remote resources, network calls or page exceptions
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":120,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"ffbbdcb169a2f2198bbe54e698e9d6efe9268f246ce24a5440f693bb7828f5bd"}
+studio-shared OK 1 Initial catalog: 3 fixed templates, 1 office release, 12 searchable clauses with property filters
+studio-shared OK 2 Conditional preview with linked values, split seller shares, agent and entity; no dossiers created by preview
+studio-shared OK 3 Company principal plus buyer agent; intake retains both and dynamically switches between 6 and 7 proofs
+studio-shared OK 4 Locked representation section displays linked values, integer normalizes, wrong buyer scope blocks Word, selecting a locked value focuses its field
+studio-shared OK 5 Role-aware shelf, excluded and duplicate clauses, value preview, insertion position, source retained; submission navigates to pending checks
+studio-shared OK 6 Independent veto with required reason, role-specific rechecks and history, source edit invalidates both prior decisions
+studio-shared OK 7 Two-side approval and actual DOCX download verified against the independent Node view, digest and paragraph list
+studio-shared OK 8 Revision editor: duplicate variable key blocked, required field inserted at caret, condition copied, reorder, live diff, leave guard and Ctrl+S
+studio-shared OK 9 Two-tab template conflict preserves the local branch; independent return, resubmission, publication and two visible releases
+studio-shared OK 10 V1 approved document, head, history and Word stay byte-stable after V2; new V2 dossier gets its own policy, title and extra field
+studio-shared OK 11 Clause authoring: save unfinished draft, block invalid submission, bind, publish as reviewer and insert eligible office release into a real draft
+studio-shared OK 12 Clause proposal: blocked protected or private fields, explicit free-text check, generic linked draft, source contract and history intact
+studio-shared OK 13 New land template and reader restrictions; Tlemcen cannot see Oran drafts, office snippets or the replacement release
+studio-shared OK 14 Zero external requests, page exceptions, console alerts or unexpected HTTP responses; stale 409 is intentional on shared server
+STUDIO PASS studio-shared 14 168
+{"offices":2,"files":18,"events":147,"revisions":30,"reviewDecisions":6,"attachments":44,"word":1,"studioEvents":20,"published":4,"mandateVersions":5,"mandateChecks":5,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"79ee453779f68919945237a1c22a7dbb326804639df47ef31cff72bc4d856c01"}
+studio-local OK 1 Initial catalog: 3 fixed templates, 1 office release, 12 searchable clauses with property filters
+studio-local OK 2 Conditional preview with linked values, split seller shares, agent and entity; no dossiers created by preview
+studio-local OK 3 Company principal plus buyer agent; intake retains both and dynamically switches between 6 and 7 proofs
+studio-local OK 4 Locked representation section displays linked values, integer normalizes, wrong buyer scope blocks Word, selecting a locked value focuses its field
+studio-local OK 5 Role-aware shelf, excluded and duplicate clauses, value preview, insertion position, source retained; submission navigates to pending checks
+studio-local OK 6 Independent veto with required reason, role-specific rechecks and history, source edit invalidates both prior decisions
+studio-local OK 7 Two-side approval and actual DOCX download verified against the independent Node view, digest and paragraph list
+studio-local OK 8 Revision editor: duplicate variable key blocked, required field inserted at caret, condition copied, reorder, live diff, leave guard and Ctrl+S
+studio-local OK 9 Two-tab template conflict preserves the local branch; independent return, resubmission, publication and two visible releases
+studio-local OK 10 V1 approved document, head, history and Word stay byte-stable after V2; new V2 dossier gets its own policy, title and extra field
+studio-local OK 11 Clause authoring: save unfinished draft, block invalid submission, bind, publish as reviewer and insert eligible office release into a real draft
+studio-local OK 12 Clause proposal: blocked protected or private fields, explicit free-text check, generic linked draft, source contract and history intact
+studio-local OK 13 New land template and reader restrictions; Tlemcen cannot see Oran drafts, office snippets or the replacement release
+studio-local OK 14 Opaque no-network sandbox opens studio, revises and saves in explicitly temporary memory
+studio-local OK 15 Zero external requests, page exceptions, console alerts or unexpected HTTP responses; stale 409 is intentional on shared server
+STUDIO PASS studio-local 15 168
+Word parity: identical bytes and paragraph lists across office and portable.
+Seeded two fictional workspaces.
+{"offices":2,"files":16,"events":120,"revisions":22,"reviewDecisions":5,"attachments":37,"word":0,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":10,"postings":6,"payments":9,"payment_events":10,"money_journal":26,"moneyPrints":10,"sha256OrderedLeaves":"347646dcd5f7253431329e23dea7407910cd8c2032d41f1a8edf3e77f8be423f"}
+finance-shared OK 1 Cheque reminders and settlement-only register with exact filtered CSV, totals and empty transfer filter
+finance-shared OK 2 Reconciled active portfolio, upcoming cheques, search, pagination and filtered semicolon CSV
+finance-shared OK 3 AR/FR converter, invalid fraction, LAB-A / LAB-B boundary data and non-postable study rule
+finance-shared OK 4 Due-date deep link and payment chooser lead to the intended posted cards
+finance-shared OK 5 Pinned training estimate, progressive slices and total in both languages
+finance-shared OK 6 Arabic-digit edit flushed before tab switch; incomplete study blocks post and exports total:null
+finance-shared OK 7 LAB-A two units; new date and price invalidate old estimates; LAB-B VAT depends on fee
+finance-shared OK 8 Consent, single posting and protected price/date without locking other editor fields
+finance-shared OK 9 Exact overpayment guard, confirmed 4000.00 cash, second-tab stale retry rejected and reload durable
+finance-shared OK 10 Pending cheque reserves the final balance, does not reduce outstanding, no premature receipt
+finance-shared OK 11 Reasoned rejection, normalized replacement transfer, settlement reference and bilingual receipt bytes
+finance-shared OK 12 Independent reviewer reversal with proof; original receipt unchanged, distinct counter-entry, complete history
+finance-shared OK 13 Payment card, 11-step journal and JSON projection agree: 850 office, 5150 third-party open
+finance-shared OK 14 Settled transfer and later reversal remain separately visible with offsetting balances
+finance-shared OK 15 Register opens the matching reversal, retains the filter, original reference and byte-identical DOCX
+finance-shared OK 16 Reader restriction, office switch, zero-balance empty state and no leakage of prior movements
+finance-shared OK 17 No external loads, unhandled errors or unexpected HTTP failures; one intentional stale-tab 409 on network profile
+FINANCE PASS finance-shared 17 238
+{"offices":2,"files":16,"events":132,"revisions":24,"reviewDecisions":5,"attachments":37,"word":0,"studioEvents":6,"published":2,"mandateVersions":0,"mandateChecks":0,"rules":6,"quotes":13,"postings":7,"payments":12,"payment_events":16,"money_journal":36,"moneyPrints":14,"sha256OrderedLeaves":"02449ec0a957f6e246a8d79b6d6425080c6e13af91d6f6ee1f34743fe25287ad"}
+finance-local OK 1 Cheque reminders and settlement-only register with exact filtered CSV, totals and empty transfer filter
+finance-local OK 2 Reconciled active portfolio, upcoming cheques, search, pagination and filtered semicolon CSV
+finance-local OK 3 AR/FR converter, invalid fraction, LAB-A / LAB-B boundary data and non-postable study rule
+finance-local OK 4 Due-date deep link and payment chooser lead to the intended posted cards
+finance-local OK 5 Pinned training estimate, progressive slices and total in both languages
+finance-local OK 6 Arabic-digit edit flushed before tab switch; incomplete study blocks post and exports total:null
+finance-local OK 7 LAB-A two units; new date and price invalidate old estimates; LAB-B VAT depends on fee
+finance-local OK 8 Consent, single posting and protected price/date without locking other editor fields
+finance-local OK 9 Exact overpayment guard, confirmed 4000.00 cash, second-tab stale retry rejected and reload durable
+finance-local OK 10 Pending cheque reserves the final balance, does not reduce outstanding, no premature receipt
+finance-local OK 11 Reasoned rejection, normalized replacement transfer, settlement reference and bilingual receipt bytes
+finance-local OK 12 Independent reviewer reversal with proof; original receipt unchanged, distinct counter-entry, complete history
+finance-local OK 13 Payment card, 11-step journal and JSON projection agree: 850 office, 5150 third-party open
+finance-local OK 14 Settled transfer and later reversal remain separately visible with offsetting balances
+finance-local OK 15 Register opens the matching reversal, retains the filter, original reference and byte-identical DOCX
+finance-local OK 16 Reader restriction, office switch, zero-balance empty state and no leakage of prior movements
+finance-local OK 17 Opaque allow-scripts preview: RAM-labelled finance workflow, blocked study and no network
+finance-local OK 18 No external loads, unhandled errors or unexpected HTTP failures; one intentional stale-tab 409 on network profile
+FINANCE PASS finance-local 18 238
+Finance parity: same 6 lines, words, states, payments and remaining amounts.
+OFFLINE CHECK shared 11 entries, 2 matched receipts and 3 exact Word documents.
+OFFLINE CHECK local 11 entries, 2 matched receipts and 3 exact Word documents.
+inspector OK 1 Offline start without previous data and disabled actions until a supported file is chosen
+inspector OK 2 Built-in example: incomplete quote, 11 events, 2 matching register rows, 3 exact Word files, partial report and no assumed pin
+inspector OK 3 Live downloads from shared: ledger alone then separately held end hash, statement and Word outputs match CLI
+inspector OK 4 Live downloads from local: ledger alone then separately held end hash, statement and Word outputs match CLI
+inspector OK 5 Invalid / mismatched pin blocks export; removing a file clears the result and requires a new match
+inspector OK 6 One surplus byte in a card is detected; unchanged renamed Word passes and exact duplicates are refused
+inspector OK 7 Modified balance, duplicate JSON field, missing or ambiguous ledger and statement from another run refused
+inspector OK 8 Extension and size guards, multi-file drag and drop, explicit clearing and empty reload without stored data
+inspector OK 9 CLI help plus nine rejection cases: missing/unknown arguments, pin, damaged Word, foreign statement, malformed JSON and altered amounts
+inspector OK 10 Opaque allow-scripts frame: embedded case still verifies with no external requests, page exceptions or console warnings
+INSPECTOR PASS 10 56
+Acceptance complete. This run wrote local artifacts under qa/.

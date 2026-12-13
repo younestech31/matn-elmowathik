@@ -1,0 +1,16 @@
+.env
+node_modules/
+vendor/
+bootstrap/cache/*.php
+storage/*
+*.sock
+__pycache__/
+.DS_Store
+qa/
+public/desk/
+ActaNext-Local-AR.html
+domain/portable-shape.cjs
+
+.venv/
+.ruff_cache/
+*.pyc
