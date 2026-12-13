@@ -1,0 +1,21 @@
+منع تشغيل وضع العرض خارج مختبر مُعلَّم (CR-03)
+Prevent demo mode outside an explicitly marked lab
+
+diff --git a/app/Services/Sessions.php b/app/Services/Sessions.php
+--- a/app/Services/Sessions.php
++++ b/app/Services/Sessions.php
+@@ -5,7 +5,13 @@
+     public function __construct(private Db $db) {}
+     public static function demo(): bool
+     {
+-        return getenv('AX_DEMO') === '1';
++        if (getenv('AX_DEMO') !== '1') {
++            return false;
++        }
++        // وضع العرض يفتح الدخول بلا كلمة مرور: لا يُسمح به إلا لقاعدة تحمل
++        // لاحقة _lab أو عند وجود علامة صريحة في storage/LAB.
++        $db = (string) (getenv('AX_PG_DATABASE') ?: '');
++        return str_ends_with($db, '_lab') || is_file(dirname(__DIR__, 2) . '/storage/LAB');
+     }
+     public function choices(): array
+     {

@@ -1,0 +1,23 @@
+حدّ معدل رسائل الإطار المستضاف (CR-10)
+Rate-limit messages accepted from the embedded frame
+
+diff --git a/overlay/inbox.js b/overlay/inbox.js
+--- a/overlay/inbox.js
++++ b/overlay/inbox.js
+@@ -18,7 +18,16 @@
+     return;
+   window.removeEventListener('message', attach);
+   port = event.ports[0];
++  // الإطار المستضاف قد يكون قد استُخترق: لا نقبل أكثر من 10 رسائل في الثانية.
++  let windowStart = 0,
++    accepted = 0;
+   port.onmessage = async ({ data }) => {
++    const now = Date.now();
++    if (now - windowStart > 1000) {
++      windowStart = now;
++      accepted = 0;
++    }
++    if (++accepted > 10) return;
+     if (!handler || data?.kind !== 'show' || !Number.isSafeInteger(data.request)) return;
+     const request = data.request;
+     try {

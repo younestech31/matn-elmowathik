@@ -108,7 +108,18 @@ else
   warn "tools/src-unpack.py غير موجود"
 fi
 
-say "== 9) بناء أداة الفحص نفسها (syntax) =="
+say "== 9) صلاحية رقع التحصين (patches/) =="
+if [ -f tools/apply-patches.sh ]; then
+  if out=$(bash tools/apply-patches.sh --check 2>&1); then
+    printf '%s\n' "$out" | sed 's/^/  /'
+  else
+    bad "رقعة لا تُطبَّق"; printf '%s\n' "$out" | sed 's/^/      /'
+  fi
+else
+  warn "tools/apply-patches.sh غير موجود"
+fi
+
+say "== 10) بناء أداة الفحص نفسها (syntax) =="
 for s in tools/*.sh tools/windows/*.ps1; do
   [ -e "$s" ] || continue
   case "$s" in

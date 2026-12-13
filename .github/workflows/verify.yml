@@ -40,6 +40,9 @@ jobs:
       - name: انحراف الجذر عن الحزم
         run: python3 tools/check-sync.py
 
+      - name: صلاحية رقع التحصين
+        run: ./tools/apply-patches.sh --check
+
       - name: بصمات الحزم القديمة
         run: for f in *-SHA256.txt; do sha256sum -c "$f" || exit 1; done
 
@@ -69,6 +72,11 @@ jobs:
         env:
           WORK: ${{ runner.temp }}/matn-build
         run: ./tools/build.sh ui --clean
+
+      - name: اختبارات الوحدة (domain)
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: ./tools/build.sh test
 
       - name: بصمة الناتج
         if: always()

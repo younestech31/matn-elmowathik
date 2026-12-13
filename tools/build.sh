@@ -6,6 +6,7 @@
 #   tools/build.sh verify    # فحص سلامة الحزمة كما هي (بلا شبكة)
 #   tools/build.sh ui        # بناء النسخة المحمولة (ملف HTML واحد) — يحتاج npm فقط
 #   tools/build.sh all       # بناء نسخة الخادم الكاملة — يحتاج php+composer+psql
+#   tools/build.sh test      # اختبارات الوحدة (domain) بعد البناء
 #   tools/build.sh serve     # تقديم النسخة المحمولة على 127.0.0.1:8080
 #
 # خيارات: --clean (إعادة فكّ الأرشيف)، WORK=/path (مجلد العمل، افتراضيًا /tmp/matn-build)
@@ -77,6 +78,16 @@ case "$MODE" in
     ok "تمّ البناء. للتشغيل:"
     printf '  cd %s/office && python3 tools/lab.py demo --port 8092\n' "$TARGET"
     printf '  ثم افتح http://127.0.0.1:8092 من الجهاز نفسه\n'
+    ;;
+
+  test)
+    need npm
+    for d in "$WORK/desk-ui/office" "$WORK/desk-ui/press"; do
+      [ -d "$d" ] || die "ابنِ أولًا: tools/build.sh ui"
+      say "اختبارات $(basename "$d")"
+      (cd "$d" && npm test)
+    done
+    ok "اختبارات الوحدة ناجحة"
     ;;
 
   serve)

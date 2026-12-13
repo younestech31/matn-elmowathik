@@ -22,6 +22,7 @@
 ```bash
 tools/build.sh verify   # فحص الحزمة الموقّعة
 tools/build.sh ui       # بناء النسخة المحمولة (npm فقط)
+tools/build.sh test     # اختبارات الوحدة بعد البناء (80 + 51)
 tools/build.sh serve    # معاينة على 127.0.0.1:8080
 ```
 
@@ -42,4 +43,5 @@ tools/build.sh serve    # معاينة على 127.0.0.1:8080
 ./tools/verify-repo.sh          # 9 فحوص: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة
 ./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ56
 python3 tools/check-sync.py     # لا انحراف بين الجذر والحزم
+./tools/apply-patches.sh --check # رقع التحصين تُطبَّق على المصادر الحالية
 ```
