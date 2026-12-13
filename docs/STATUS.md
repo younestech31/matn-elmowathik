@@ -3,7 +3,7 @@
 **آخر تحديث:** 13 ديسمبر 2026 (UTC)  
 **المستودع:** `younestech31/matn-elmowathik`  
 **الفرع المرجعي:** `main`  
-**آخر HEAD تحققنا منه:** `239852c361d04d415aeae2d56ca455234ed39b0b` (بعد دمج PR #10).
+**آخر HEAD تحققنا منه:** `4dcc88f84d5ce6e9fbdeb21797e340f344e1d179` (بعد دمج PR #11).
 
 > هذا السجل يصف حالة المستودع والأدلة المتاحة، ولا يحوّل النسخة التدريبية إلى منتج إنتاجي أو نظام معتمد.
 
@@ -31,6 +31,7 @@
 | [#6](https://github.com/younestech31/matn-elmowathik/pull/6) | مدمج | تصحيح معنى SHA-256، وحدود Roadmap 0.3، وتوثيق موانع الإنتاج والبيع |
 | [#9](https://github.com/younestech31/matn-elmowathik/pull/9) | مدمج | إظهار الدراسة المعمارية الأحدث وتحديث مرجع التصحيح الحسابي |
 | [#10](https://github.com/younestech31/matn-elmowathik/pull/10) | مدمج | إضافة سجلات STATUS وDECISIONS وTEST-EVIDENCE وربطها من README |
+| [#11](https://github.com/younestech31/matn-elmowathik/pull/11) | مدمج | تحديث HEAD المرجعي ودليل CI بعد إضافة سجلات الحالة |
 
 ## العمل التالي حسب الأولوية
 
