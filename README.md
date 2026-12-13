@@ -16,6 +16,7 @@
 | أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
 | أُدير إصدارًا أو أتراجع عنه | [`docs/MAINTENANCE-AR.md`](docs/MAINTENANCE-AR.md) |
 | أعرف ما القادم في 0.3 | [`docs/ROADMAP-AR.md`](docs/ROADMAP-AR.md) |
+| أُصدر نسخة لمكتب | [`docs/RELEASE-CHECKLIST-AR.md`](docs/RELEASE-CHECKLIST-AR.md) |
 | أراجع جودة كود النواة | [`docs/CODE-REVIEW-AR.md`](docs/CODE-REVIEW-AR.md) |
 | أعرف ما نحميه وممّن | [`docs/THREAT-MODEL-AR.md`](docs/THREAT-MODEL-AR.md) |
 | أبلّغ عن ثغرة | [`SECURITY.md`](SECURITY.md) |
