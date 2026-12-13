@@ -17,6 +17,7 @@
 | أُدير إصدارًا أو أتراجع عنه | [`docs/MAINTENANCE-AR.md`](docs/MAINTENANCE-AR.md) |
 | أعرف ما القادم في 0.3 | [`docs/ROADMAP-AR.md`](docs/ROADMAP-AR.md) |
 | أراجع جودة كود النواة | [`docs/CODE-REVIEW-AR.md`](docs/CODE-REVIEW-AR.md) |
+| أعرف ما نحميه وممّن | [`docs/THREAT-MODEL-AR.md`](docs/THREAT-MODEL-AR.md) |
 | أبلّغ عن ثغرة | [`SECURITY.md`](SECURITY.md) |
 
 ## البناء في ثلاثة أوامر
@@ -26,6 +27,17 @@ tools/build.sh verify   # فحص الحزمة الموقّعة
 tools/build.sh ui       # بناء النسخة المحمولة (npm فقط)
 tools/build.sh test     # اختبارات الوحدة بعد البناء (80 + 51)
 tools/build.sh serve    # معاينة على 127.0.0.1:8080
+```
+
+### أو اختصارًا عبر `make`
+
+```bash
+make help              # قائمة الأهداف
+make verify            # 13 فحصًا إلزاميًا
+make build             # بناء مطابق بايتيًا ثم cmp
+make delivery          # حزمة Windows القابلة للتوزيع (dist/)
+make audits            # تدقيق الأرشيفات وتطبيقات HTML
+make clean             # حذف dist/ ومخرجات العمل المؤقتة
 ```
 
 الناتج المتوقّع: `ActaNext-Desk-AR.html` بحجم 4,503,127 بايت وبصمة
@@ -42,7 +54,7 @@ tools/build.sh serve    # معاينة على 127.0.0.1:8080
 ## التحقّق
 
 ```bash
-./tools/verify-repo.sh          # 9 فحوص: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة
+./tools/verify-repo.sh          # 13 فحصًا: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة، رقع، تدقيق، اختبار ذاتي
 ./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ56
 python3 tools/check-sync.py     # لا انحراف بين الجذر والحزم
 ./tools/apply-patches.sh --check # رقع التحصين تُطبَّق على المصادر الحالية

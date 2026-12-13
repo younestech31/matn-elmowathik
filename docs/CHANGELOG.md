@@ -8,9 +8,11 @@
 ## [0.2.0] — 2026-12-13
 
 ### أُضيف
+- **نموذج تهديد** `docs/THREAT-MODEL-AR.md`: 23 تهديدًا مصنّفًا على 4 حدود ثقة، مع الضابط الحالي والفجوة والأولوية.
+- **واجهة `Makefile`**: `make help/verify/build/test/delivery/audits/selftest/patches/src-check/serve/clean`.
 - **تدقيق أمني للأرشيفات** `tools/audit-zips.py`: 14 أرشيفًا · 1,620 ملفًا · 0 عيب (لا zip-slip/تشفير/روابط رمزية).
 - **تدقيق تطبيقات HTML** `tools/audit-html.py`: 11 تطبيقًا · 0 عيب حرج · 11 تنبيهًا، مع `--strict` للإصدار القادم.
-- **اختبار ذاتي للأدوات** `tests/tools-selftest.sh`: 9/9 (نجاح + كشف تلاعب + عودة).
+- **اختبار ذاتي للأدوات** `tests/tools-selftest.sh`: 13/13 (نجاح + كشف تلاعب + عودة) تغطي seal/check-sync/src-unpack/apply-patches/audit-zips/audit-html.
 - **فحص مجلد الحزمة على ويندوز**: `verify-and-open.ps1` يتحقق الآن من بصمات كل ملفات الحزمة لا التطبيق وحده.
 - **خارطة 0.3** `docs/ROADMAP-AR.md`: CR-01/02/04 + دمج Flow/Archive + إغلاق P2.
 - **مراجعة كود النواة** `docs/CODE-REVIEW-AR.md`: 12 نقطة قوة موثّقة + 4 ملاحظات متوسطة (CR-01…CR-04) + 7 منخفضة، مع خطة معالجة H1–H4.
@@ -26,7 +28,7 @@
 - **حزمة توزيع ويندوز**: `docs/WINDOWS-AR.md` · `tools/windows/verify-and-open.ps1` · `START-AR.bat` · `tools/make-delivery.sh`.
 
 ### تغيّر
-- `tools/verify-repo.sh` أعيد بناؤه: 9 فحوص، منها ختم البصمات والمزامنة وصياغة الأدوات؛ صار رمز الخروج 0 على الشجرة النظيفة.
+- `tools/verify-repo.sh` أعيد بناؤه: صار **13 فحصًا** (ختم البصمات، المزامنة، الصياغة، الرقع، تدقيق الأرشيفات، تدقيق HTML، الاختبار الذاتي)؛ رمز الخروج 0 على الشجرة النظيفة.
 - الدراسة `uploads/00-deep-study-and-architecture.md`: حاشيتا تصحيح للفرق المالي (321 925 مقابل 312 750) وتصحيح مسارات مخططات `blueprint/`.
 
 ### أُزيل
