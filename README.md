@@ -14,6 +14,8 @@
 | أتحقق من سلامة ما لديّ | `tools/verify-repo.sh` |
 | أراجع الكود في Git | `src/` (مرآة نصّية للحزم) — [`src/README-AR.md`](src/README-AR.md) |
 | أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
+| أراجع جودة كود النواة | [`docs/CODE-REVIEW-AR.md`](docs/CODE-REVIEW-AR.md) |
+| أبلّغ عن ثغرة | [`SECURITY.md`](SECURITY.md) |
 
 ## البناء في ثلاثة أوامر
 

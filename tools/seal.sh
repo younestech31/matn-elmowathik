@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 SUMS=SHA256SUMS
 list() {
   git ls-files 2>/dev/null | grep -v '/' \
-    | grep -vE '^(SHA256SUMS|README\.md|LICENSE[^/]*|NOTICE[^/]*|\.gitignore|\.gitattributes|.*-SHA256\.txt)$' \
+    | grep -vE '^(SHA256SUMS|[A-Za-z0-9._-]+\.md|LICENSE[^/]*|NOTICE[^/]*|\.gitignore|\.gitattributes|.*-SHA256\.txt)$' \
     | sort
 }
 generate() { while IFS= read -r f; do printf '%s  %s\n' "$(sha256sum "$f" | awk '{print $1}')" "$f"; done; }
