@@ -1,0 +1,85 @@
+name: تحقّق التسليم
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    name: سلامة المستودع والبصمات
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: أدوات النظام
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq unzip >/dev/null
+
+      - name: الفحص الشامل
+        run: ./tools/verify-repo.sh
+
+      - name: ختم المخرجات (SHA256SUMS)
+        run: ./tools/seal.sh --check
+
+      - name: مرآة المصادر src/
+        run: python3 tools/src-unpack.py --check
+
+      - name: انحراف الجذر عن الحزم
+        run: python3 tools/check-sync.py
+
+      - name: بصمات الحزم القديمة
+        run: for f in *-SHA256.txt; do sha256sum -c "$f" || exit 1; done
+
+  build-portable:
+    name: بناء النسخة المحمولة (معلوماتي)
+    # لا يُسقط الدمج إذا اختلف الناتج: التطابق البايتي يعتمد على إصدار Node/npm.
+    # الهدف إظهار أن البناء يعمل، والتنبيه عند انحراف الأداة.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            src/ActaNext-Matn-Finance/package-lock.json
+            src/ActaNext-Matn-Press/package-lock.json
+
+      - name: بناء
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: ./tools/build.sh ui --clean
+
+      - name: بصمة الناتج
+        if: always()
+        env:
+          WORK: ${{ runner.temp }}/matn-build
+        run: |
+          app="$WORK/desk-ui/ActaNext-Desk-AR.html"
+          if [ -f "$app" ]; then
+            sha256sum "$app"
+            stat -c%s "$app"
+          else
+            echo "لم يُنتج ملف التطبيق" >&2
+            exit 1
+          fi

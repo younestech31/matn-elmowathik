@@ -13,6 +13,7 @@
 | أفهم حالة المستودع ومشاكله | [`docs/REVIEW-AR.md`](docs/REVIEW-AR.md) |
 | أتحقق من سلامة ما لديّ | `tools/verify-repo.sh` |
 | أراجع الكود في Git | `src/` (مرآة نصّية للحزم) — [`src/README-AR.md`](src/README-AR.md) |
+| أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
 
 ## البناء في ثلاثة أوامر
 
@@ -31,4 +32,12 @@ tools/build.sh serve    # معاينة على 127.0.0.1:8080
 
 ## الرخصة
 
-لم تُحدَّد بعد — راجع `docs/REVIEW-AR.md` (P0-1).
+**خاصة — جميع الحقوق محفوظة** (2026 younestech31): التشغيل والنسخ الاحتياطي وإعادة البناء للتشغيل الداخلي مسموحة؛ البيع أو النشر العام ممنوعان. النصّ الكامل: [`LICENSE`](LICENSE) · المكوّنات الخارجية: [`NOTICE`](NOTICE).
+
+## التحقّق
+
+```bash
+./tools/verify-repo.sh          # 9 فحوص: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة
+./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ56
+python3 tools/check-sync.py     # لا انحراف بين الجذر والحزم
+```

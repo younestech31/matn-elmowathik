@@ -1,0 +1,22 @@
+# ملفات ثنائية: لا تُقارن سطريًا ولا يُحوَّل نهايات أسطرها
+*.pdf   binary
+*.zip   binary
+*.docx  binary
+*.xlsx  binary
+*.png   binary
+*.jpg   binary
+*.woff2 binary
+*.ttf   binary
+
+# سطور أوامر: LF دائمًا
+*.sh    text eol=lf
+*.py    text eol=lf
+*.mjs   text eol=lf
+
+# ملفات PowerShell: CRLF لتوافق ويندوز
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+
+# ملفات مولّدة يجب ألّا تظهر في فروق المراجعة
+SHA256SUMS      -diff
+src/MANIFEST.json -diff
