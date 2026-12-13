@@ -33,7 +33,7 @@ tools/build.sh serve    # معاينة على 127.0.0.1:8080
 
 ```bash
 make help              # قائمة الأهداف
-make verify            # 13 فحصًا إلزاميًا
+make verify            # 14 فحصًا إلزاميًا
 make build             # بناء مطابق بايتيًا ثم cmp
 make delivery          # حزمة Windows القابلة للتوزيع (dist/)
 make audits            # تدقيق الأرشيفات وتطبيقات HTML
@@ -54,8 +54,8 @@ make clean             # حذف dist/ ومخرجات العمل المؤقتة
 ## التحقّق
 
 ```bash
-./tools/verify-repo.sh          # 13 فحصًا: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة، رقع، تدقيق، اختبار ذاتي
-./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ56
+./tools/verify-repo.sh          # 14 فحصًا: بصمات، أرشيفات، PDF، ختم، انحراف، أسرار، حزم، src، صياغة، رقع، تدقيق، اختبار ذاتي، روابط
+./tools/seal.sh --check         # SHA256SUMS مقابل المخرجات الـ57
 python3 tools/check-sync.py     # لا انحراف بين الجذر والحزم
 ./tools/apply-patches.sh --check # رقع التحصين تُطبَّق على المصادر الحالية
 python3 tools/audit-zips.py     # أمن الأرشيفات (zip-slip/تشفير/روابط)

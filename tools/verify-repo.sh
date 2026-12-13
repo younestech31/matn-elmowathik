@@ -162,6 +162,17 @@ else
   warn "tests/tools-selftest.sh غير موجود"
 fi
 
+say "== 14) سلامة الروابط الداخلية في الوثائق =="
+if [ -f tools/check-links.py ]; then
+  if out=$(python3 tools/check-links.py --quiet 2>&1); then
+    pass "$(printf '%s\n' "$out" | tail -1 | sed 's/^النتيجة: //')"
+  else
+    bad "رابط داخلي مكسور"; python3 tools/check-links.py 2>&1 | sed 's/^/      /' | head -12
+  fi
+else
+  warn "tools/check-links.py غير موجود"
+fi
+
 printf '\n'
 if [ "$fail" -eq 0 ]; then
   printf '\033[32mالنتيجة: كل الفحوص الإلزامية ناجحة\033[0m\n'

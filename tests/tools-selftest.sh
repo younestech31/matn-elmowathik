@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # اختبار ذاتي لأدوات الحوكمة على مستودعات وهمية:
-#   seal.sh · check-sync.py · src-unpack.py · apply-patches.sh · audit-zips.py · audit-html.py
+#   seal.sh · check-sync.py · src-unpack.py · apply-patches.sh · audit-zips.py · audit-html.py · check-links.py
 # لا يلمس مستودع المشروع، ولا يحتاج شبكة. يعمل في CI.
 set -uo pipefail
 
@@ -25,7 +25,7 @@ printf '<!doctype html><title>x</title>\n' > "$R/artifact.html"
 cp "$R/artifact.html" "$R/kits/artifact.html"
 ( cd "$R/kits" && zip -q "$R/kit.zip" artifact.html )
 cp "$SRC"/tools/seal.sh "$SRC"/tools/check-sync.py "$SRC"/tools/src-unpack.py \
-   "$SRC"/tools/audit-zips.py "$SRC"/tools/audit-html.py "$R/tools/"
+   "$SRC"/tools/audit-zips.py "$SRC"/tools/audit-html.py "$SRC"/tools/check-links.py "$R/tools/"
 cp "$SRC"/tools/apply-patches.sh "$R/tools/" 2>/dev/null || true
 git -C "$R" init -q
 git -C "$R" add -A >/dev/null 2>&1
@@ -92,6 +92,17 @@ cat > "$H/bad.html" <<'HTML'
 <!doctype html><html><head><title>t</title><script src="https://evil.example/x.js"></script></head><body></body></html>
 HTML
 ( cd "$H" && python3 tools/audit-html.py --quiet >/dev/null 2>&1 ); check "كشف غياب CSP والمورد الشبكي" 1 $?
+
+# ---------------------------------------------------------------- روابط الوثائق
+echo "== check-links.py =="
+L="$TMP/links"; mkdir -p "$L/tools" "$L/docs"; cp "$SRC/tools/check-links.py" "$L/tools/"
+printf '# د\n\n[ملف](docs/موجود.md) · [خارجي](https://example.org/x) · [مرساة](#قسم)\n' > "$L/README.md"
+printf '# موجود\n' > "$L/docs/موجود.md"
+( cd "$L" && python3 tools/check-links.py --quiet >/dev/null 2>&1 ); check "روابط سليمة ⇒ نجاح" 0 $?
+printf '# د\n\n[مفقود](docs/غائب.md)\n' > "$L/README.md"
+( cd "$L" && python3 tools/check-links.py --quiet >/dev/null 2>&1 ); check "كشف رابط داخلي مكسور" 1 $?
+printf '# د\n\n[هروب](../../etc/passwd)\n' > "$L/README.md"
+( cd "$L" && python3 tools/check-links.py --quiet >/dev/null 2>&1 ); check "كشف رابط خارج المستودع" 1 $?
 
 printf '\nالنتيجة: %d ناجح · %d فاشل\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
