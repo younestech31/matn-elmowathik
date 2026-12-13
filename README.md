@@ -15,6 +15,9 @@
 | أتحقق من سلامة ما لديّ | `tools/verify-repo.sh` |
 | أراجع الكود في Git | `src/` (مرآة نصّية للحزم) — [`src/README-AR.md`](src/README-AR.md) |
 | أرى ما تغيّر ومتى | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
+| أتابع حالة التنفيذ والموانع | [`docs/STATUS.md`](docs/STATUS.md) |
+| أراجع القرارات الهندسية | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+| أراجع أدلة الاختبارات | [`docs/TEST-EVIDENCE.md`](docs/TEST-EVIDENCE.md) |
 | أُدير إصدارًا أو أتراجع عنه | [`docs/MAINTENANCE-AR.md`](docs/MAINTENANCE-AR.md) |
 | أعرف ما القادم في 0.3 | [`docs/ROADMAP-AR.md`](docs/ROADMAP-AR.md) |
 | أُصدر نسخة لمكتب | [`docs/RELEASE-CHECKLIST-AR.md`](docs/RELEASE-CHECKLIST-AR.md) |
