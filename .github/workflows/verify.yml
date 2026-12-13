@@ -58,12 +58,19 @@ jobs:
             exit 1
           fi
           unzip -l dist/*.zip
+          stage=$(find dist -mindepth 1 -maxdepth 1 -type d -name 'Matn-Desk-Windows-v*' -print -quit)
+          test -n "$stage"
+          (
+            cd "$stage"
+            sha256sum --check --strict SHA256.txt
+          )
+          archive="${stage}.zip"
+          test -s "$archive"
+          unzip -tqq "$archive"
 
   build-portable:
-    name: بناء النسخة المحمولة (معلوماتي)
-    # لا يُسقط الدمج إذا اختلف الناتج: التطابق البايتي يعتمد على إصدار Node/npm.
-    # الهدف إظهار أن البناء يعمل، والتنبيه عند انحراف الأداة.
-    continue-on-error: true
+    name: بناء النسخة المحمولة والاختبارات
+    # فشل البناء أو اختبارات الوحدات يجب أن يفشل سير CI.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
