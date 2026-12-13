@@ -8,7 +8,7 @@
 |---|---|
 | أجرّب البرنامج فورًا بلا تثبيت | `ActaNext-Desk-AR.html` (افتحه في متصفح حديث) |
 | أبني البرنامج من المصدر | `tools/build.sh ui` ثم `tools/build.sh serve` |
-| أركّب على ويندوز مكتب واحد | [`docs/WINDOWS-AR.md`](docs/WINDOWS-AR.md) — ثم `tools/make-delivery.sh` |
+| أركّب على ويندوز مكتب واحد | [`docs/WINDOWS-AR.md`](docs/WINDOWS-AR.md) — ثم `make delivery` (حزمة قابلة لإعادة الإنتاج) |
 | أركّب نسخة خادم متعددة المستخدمين | [`docs/INSTALL-PLAN-AR.md`](docs/INSTALL-PLAN-AR.md) §7 |
 | أفهم حالة المستودع ومشاكله | [`docs/REVIEW-AR.md`](docs/REVIEW-AR.md) |
 | أتحقق من سلامة ما لديّ | `tools/verify-repo.sh` |

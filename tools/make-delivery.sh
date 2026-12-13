@@ -100,20 +100,8 @@ TXT
 ( cd "$STAGE" && find . -type f ! -name SHA256.txt -printf '%P\n' | sort | xargs -d '\n' sha256sum > SHA256.txt )
 say "بصمات الحزمة: $(wc -l < "$STAGE/SHA256.txt") ملفًا"
 
-say "ضغط الحزمة"
-python3 - "$STAGE" "$DIST/$NAME.zip" <<'PY'
-import os, sys, zipfile
-stage, out = sys.argv[1], sys.argv[2]
-base = os.path.dirname(stage)
-with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for root, dirs, files in os.walk(stage):
-        dirs.sort()
-        for f in sorted(files):
-            full = os.path.join(root, f)
-            arc = os.path.relpath(full, base)
-            z.write(full, arc)
-print(out)
-PY
+say "ضغط الحزمة (قابل لإعادة الإنتاج)"
+python3 tools/make-zip.py "$STAGE" "$DIST/$NAME.zip" >/dev/null
 
 ZIP="$DIST/$NAME.zip"
 ok "الحزمة: $ZIP"
