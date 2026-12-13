@@ -199,8 +199,8 @@ python3 tools/lab.py demo --port 8092
 | البوابة | الأمر | معيار النجاح |
 |---|---|---|
 | **G0** سلامة النشر | `tools/build.sh verify` | `PASS saved integrity evidence` |
-| **G1** إعادة إنتاج البناء | `tools/build.sh ui` | مطابقة بايتية (`cmp`) للبصمة `168a9363…` |
-| **G2** اختبارات الوحدة | داخل `office`: `npm test` (domain/studio/extract/finance/values) | كل الاختبارات خضراء |
+| **G1** إعادة إنتاج البناء | `tools/build.sh ui` | مطابقة بايتية (`cmp`) للبصمة `168a9363…` — **تحقّقت أيضًا على GitHub Actions** |
+| **G2** اختبارات الوحدة | `tools/build.sh test` (80 اختبارًا office + 51 press) | كل الاختبارات خضراء |
 | **G3** القبول الشامل | `python -B tools/proof.py ../desk-qa --out ../desk-results --full --compare` | مطابقة تُحفظ في تقرير |
 | **G4** الإثبات الخارجي | `replay.py --compare` · `case_proof.py --compare` · veraPDF 1.30.4 | ملفات PDF/A مقبولة + الحافظة تمرّ |
 
