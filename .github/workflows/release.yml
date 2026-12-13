@@ -37,12 +37,21 @@ jobs:
 
       - name: تحديد الإصدار
         id: v
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            version="$REQUESTED_VERSION"
           else
-            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+            case "$GITHUB_REF_NAME" in
+              v*) version="${GITHUB_REF_NAME#v}" ;;
+              *) echo "وسم الإصدار يجب أن يبدأ بحرف v" >&2; exit 1 ;;
+            esac
           fi
+          validated_version=$(./tools/validate-release-version.sh "$version")
+          printf 'version=%s\\n' "$validated_version" >> "$GITHUB_OUTPUT"
 
       - name: بناء النسخة المحمولة
         env:

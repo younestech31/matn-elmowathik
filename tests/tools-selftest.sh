@@ -18,6 +18,16 @@ check(){ # check <وصف> <رمز متوقع> <رمز فعلي>
 need(){ command -v "$1" >/dev/null 2>&1 || { echo "الأمر $1 مطلوب" >&2; exit 2; }; }
 need git; need python3; need zip
 
+echo "== validate-release-version.sh =="
+VALIDATOR="$SRC/tools/validate-release-version.sh"
+"$VALIDATOR" "1.0" >/dev/null 2>&1; check "قبول major.minor" 0 $?
+"$VALIDATOR" "1.0.3" >/dev/null 2>&1; check "قبول major.minor.patch" 0 $?
+for bad_version in "v1.0" "1" "1.0.0.0" "01.0" "1.00" '1.0"; touch /tmp/matn-release-injection; #'; do
+  "$VALIDATOR" "$bad_version" >/dev/null 2>&1
+  check "رفض إصدار غير صالح" 1 $?
+done
+"$VALIDATOR" "" >/dev/null 2>&1; check "رفض الإصدار الفارغ" 1 $?
+
 # ---------------------------------------------------------------- مستودع وهمي
 R="$TMP/repo"
 mkdir -p "$R/kits" "$R/tools"
