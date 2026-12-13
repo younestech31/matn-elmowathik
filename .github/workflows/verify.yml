@@ -46,6 +46,19 @@ jobs:
       - name: بصمات الحزم القديمة
         run: for f in *-SHA256.txt; do sha256sum -c "$f" || exit 1; done
 
+      - name: حزمة توزيع قابلة لإعادة الإنتاج
+        run: |
+          tools/make-delivery.sh >/dev/null
+          a=$(sha256sum dist/*.zip | awk '{print $1}')
+          tools/make-delivery.sh >/dev/null
+          b=$(sha256sum dist/*.zip | awk '{print $1}')
+          printf 'dist zip sha256 = %s\n' "$a"
+          if [ "$a" != "$b" ]; then
+            echo "الحزمة غير قابلة لإعادة الإنتاج: $a ≠ $b" >&2
+            exit 1
+          fi
+          unzip -l dist/*.zip
+
   build-portable:
     name: بناء النسخة المحمولة (معلوماتي)
     # لا يُسقط الدمج إذا اختلف الناتج: التطابق البايتي يعتمد على إصدار Node/npm.
