@@ -80,12 +80,22 @@ case "$MODE" in
     ;;
 
   serve)
-    APP="$WORK/desk-ui/ActaNext-Desk-AR.html"
-    [ -f "$APP" ] || die "ابنِ أولًا: tools/build.sh ui"
-    mkdir -p "$WORK/serve"
-    cp "$APP" "$WORK/serve/index.html"
-    say "تقديم النسخة المحمولة على http://127.0.0.1:8080 (Ctrl+C للإيقاف)"
-    exec python3 -m http.server 8080 --bind 127.0.0.1 --directory "$WORK/serve"
+    # يفضّل الملف المنشور في المستودع (يبقى مع الـsnapshot)، وإلا مخرج البناء.
+    APP="$ROOT/ActaNext-Desk-AR.html"
+    [ -f "$APP" ] || APP="$WORK/desk-ui/ActaNext-Desk-AR.html"
+    [ -f "$APP" ] || die "لا يوجد ملف تطبيق. ابنِ أولًا: tools/build.sh ui"
+    if [ -f "$WORK/desk-ui/ActaNext-Desk-AR.html" ] && ! cmp -s "$APP" "$WORK/desk-ui/ActaNext-Desk-AR.html"; then
+      say "تنبيه: مخرج البناء يختلف عن الملف المنشور — تُقدَّم النسخة المنشورة"
+    fi
+    DIR="$ROOT/.preview"
+    mkdir -p "$DIR"
+    ln -sfn "$APP" "$DIR/index.html"     # رابط رمزي: لا نسخة ثانية من 4.3 MiB
+    HOST=${HOST:-0.0.0.0}                # 0.0.0.0 مطلوب للمعاينة المستضافة
+    PORT=${PORT:-8080}
+    ok "الملف: $APP"
+    printf '  SHA-256: %s\n' "$(digest "$APP")"
+    say "تقديم على http://${HOST}:${PORT} — أوقف بـ Ctrl+C"
+    exec python3 -m http.server "$PORT" --bind "$HOST" --directory "$DIR"
     ;;
 
   *)
